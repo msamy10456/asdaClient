@@ -19,6 +19,7 @@
 #include "Components/PanelWidget.h"
 #include "UI/AsdaJuiComboBox.h"
 #include "UI/AsdaUiHelpers.h"
+#include "UI/AsdaVoiceSubsystem.h"   // ★ голос (заглушка): состояние микрофонов
 #include "UI/AsdaWindowSubsystem.h"
 #include "UI/AsdaMinimapSubsystem.h"      // ★ волна 1-Б: отметки соотрядников (EAsdaMapMark::Party, §10 заголовка)
 #include "World/AsdaLoadManagerSubsystem.h" // ★ волна 1-Б: моя карта (g_nCurMapId) — признак +272 «на моей карте»
@@ -324,6 +325,19 @@ void UAsdaPartySubsystem::SetupRosterControls()
 	if (BtnLeaveText)  { BtnLeaveText->SetText(FText::FromString(Loc(PartyLoc::kBtnLeave))); }
 	if (BtnBanishText) { BtnBanishText->SetText(FText::FromString(Loc(PartyLoc::kBtnBanish))); }
 
+	// ★ Голос (заглушка, без звука): кнопки `PARTY_MIC{NN}` строк. Их кладут в редакторе; нет кнопки — строка работает как раньше.
+	for (int32 R = 0; R < Rows.Num(); ++R)
+	{
+		FAsdaPartyRowUi& Row = Rows[R];
+		const FString NN = FString::Printf(TEXT("%02d"), R);
+		Row.MicBtn  = Cast<UButton>(AsdaUi::FindNodeByPrefix(RosterWidget, *(FString(TEXT("PARTY_MIC")) + NN)));
+		Row.MicText = Cast<UTextBlock>(AsdaUi::FindNodeByPrefix(RosterWidget, *(FString(TEXT("PARTY_MIC")) + NN + TEXT("_Text"))));
+		if (Row.MicBtn)
+		{
+			AsdaUi::BindButton(this, Row.MicBtn, R, [this](int32 Slot) { OnMicClicked(Slot); }, RosterRelays);
+		}
+	}
+
 	int32 RowsOk = 0;
 	for (const FAsdaPartyRowUi& Rw : Rows) { if (Rw.Root && Rw.Name && Rw.HpFill) { ++RowsOk; } }
 	bRosterReady = (RowsOk == kRosterSlots);
@@ -438,6 +452,7 @@ void UAsdaPartySubsystem::RefreshRoster()
 		HideAll(Row.Sword); HideAll(Row.Bow); HideAll(Row.Staff);
 		HideAll(Row.VoiceBtn);
 		Row.MemberIdx = INDEX_NONE;
+		if (Row.MicBtn) { Row.MicBtn->SetVisibility(ESlateVisibility::Collapsed); }
 	}
 
 	// ★ Волна 1 (14.09.2026, В3): правило видимости — общая точка `AsdaUi::SetShownDecor` (режим тот же).
@@ -452,6 +467,7 @@ void UAsdaPartySubsystem::RefreshRoster()
 		const FAsdaPartyMember& Mem = Members[M];
 		Row.MemberIdx = M;
 		Members[M].SlotIndex = S;             // эталонное `*(memberRec + 100) = slotIndex`
+		RefreshMicRow(S);                     // ★ голос (заглушка)
 
 		SetVis(Row.Root, true);
 		if (Row.Name)  { Row.Name->SetText(FText::FromString(Mem.Name)); }
@@ -754,4 +770,39 @@ void UAsdaPartySubsystem::SetMemberMuted(int32 CharId, bool bMuted)
 void UAsdaPartySubsystem::ToggleMemberMuted(int32 CharId)
 {
 	SetMemberMuted(CharId, !IsMemberMuted(CharId));
+}
+
+// ═══ ★ ГОЛОС (ЗАГЛУШКА, БЕЗ ЗВУКА, НЕ ПРОВЕРЕНО) ═══
+//   Своя строка: переключает мой микрофон. Чужая строка: локальное «не слушать этого игрока». Состояние — в UAsdaVoiceSubsystem.
+void UAsdaPartySubsystem::OnMicClicked(int32 Slot)
+{
+	if (!Rows.IsValidIndex(Slot) || !Members.IsValidIndex(Rows[Slot].MemberIdx)) { return; }
+	UGameInstance* GI = GetGameInstance();
+	UAsdaVoiceSubsystem* Voice = GI ? GI->GetSubsystem<UAsdaVoiceSubsystem>() : nullptr;
+	if (!Voice) { return; }
+	const int32 CharId = Members[Rows[Slot].MemberIdx].CharId;
+	const UAsdaNetSubsystem* Net = GI->GetSubsystem<UAsdaNetSubsystem>();
+	const int32 SelfCharId = Net ? Net->SelectedCharId : 0;
+	if (SelfCharId != 0 && CharId == SelfCharId) { Voice->SetSelfMuted(!Voice->IsSelfMuted()); }
+	else                                         { Voice->SetPeerMuted(CharId, !Voice->IsPeerMuted(CharId)); }
+	RefreshMicRow(Slot);
+}
+
+void UAsdaPartySubsystem::RefreshMicRow(int32 Slot)
+{
+	if (!Rows.IsValidIndex(Slot)) { return; }
+	const FAsdaPartyRowUi& Row = Rows[Slot];
+	if (!Row.MicBtn) { return; }
+	UGameInstance* GI = GetGameInstance();
+	const UAsdaVoiceSubsystem* Voice = GI ? GI->GetSubsystem<UAsdaVoiceSubsystem>() : nullptr;
+	if (!Voice || !Members.IsValidIndex(Row.MemberIdx)) { Row.MicBtn->SetVisibility(ESlateVisibility::Collapsed); return; }
+	const int32 CharId = Members[Row.MemberIdx].CharId;
+	const UAsdaNetSubsystem* Net = GI->GetSubsystem<UAsdaNetSubsystem>();
+	const int32 SelfCharId = Net ? Net->SelectedCharId : 0;
+	const bool bSelf  = (SelfCharId != 0 && CharId == SelfCharId);
+	const bool bMuted = bSelf ? Voice->IsSelfMuted() : Voice->IsPeerMuted(CharId);
+	Row.MicBtn->SetVisibility(ESlateVisibility::Visible);
+	// Пока без иконок: красный = заглушен, обычный = звук включён. Подпись (если есть в ассете) — "Mic"/"Mic X".
+	Row.MicBtn->SetColorAndOpacity(bMuted ? FLinearColor(1.f, 0.25f, 0.25f, 1.f) : FLinearColor::White);
+	if (Row.MicText) { Row.MicText->SetText(FText::FromString(bMuted ? TEXT("Mic X") : TEXT("Mic"))); }
 }
