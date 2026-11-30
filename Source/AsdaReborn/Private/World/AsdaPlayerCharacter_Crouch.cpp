@@ -15,6 +15,7 @@
 #include "Animation/AnimSingleNodeInstance.h"   // поза трупа: перемотка клипа death01 в последний кадр
 #include "Engine/StaticMesh.h"                 // ★ 10.10.2026 (копание): меш инструмента на `8_a1`
 #include "Engine/World.h"
+#include "Engine/Engine.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"                  // ★ В5: таймер конца клипа действия рыбалки
 #include "World/AsdaCombatTrace.h"         // ★ 18.10.2026: журнал боя — замах, кадры удара, стойка, смерть персонажа
@@ -249,7 +250,67 @@ int32 AAsdaPlayerCharacter::GetMoveStatusFor4006() const
 	// 4 — только если присед и правда на экране (не верхом, не в воде): скорость сервера совпадает с тем, что видно.
 	const bool bCrouch = bCrouchOwn && CVarAsdaCrouchEnable.GetValueOnGameThread() != 0
 		&& CVarAsdaCrouchNetStatus.GetValueOnGameThread() != 0 && !bMounted && !bSwimming;
-	return bCrouch ? kCrouchMoveStatus : 2;
+	if (bCrouch) { return kCrouchMoveStatus; }
+	// ★ Спринт: статус 8 (приседание сильнее — присед и спринт вместе не бывают, см. TickSprintInput).
+	return (bSprintOwn && !bMounted && !bSwimming) ? kSprintMoveStatus : 2;
+}
+
+// ═══ ★ СПРИНТ (Shift) С ВЫНОСЛИВОСТЬЮ ═══════════════════════════════════════════════════════════════════════════════
+//   Клиент шлёт 4006 со статусом хода 8; скорость считает и рассылает сервер (P80 SprintMulPermille), клиент идёт по грантам 4007.
+//   Выносливость — только клиентская (сервер её не знает): честный игрок ограничен, модифицированный клиент — нет.
+static TAutoConsoleVariable<int32> CVarAsdaSprintEnable(
+	TEXT("asda.Sprint.Enable"), 1,
+	TEXT("[ПОРТ] Спринт по Shift: статус хода 4006 = 8, скорость умножает сервер (P80 SprintMulPermille). 0 — нет."), ECVF_Default);
+static TAutoConsoleVariable<float> CVarAsdaSprintMaxStamina(
+	TEXT("asda.Sprint.MaxStamina"), 100.f, TEXT("[ПОРТ] Запас выносливости спринта."), ECVF_Default);
+static TAutoConsoleVariable<float> CVarAsdaSprintDrain(
+	TEXT("asda.Sprint.DrainPerSec"), 20.f, TEXT("[ПОРТ] Расход выносливости в секунду спринта."), ECVF_Default);
+static TAutoConsoleVariable<float> CVarAsdaSprintRegen(
+	TEXT("asda.Sprint.RegenPerSec"), 12.f, TEXT("[ПОРТ] Восстановление выносливости в секунду (без спринта)."), ECVF_Default);
+static TAutoConsoleVariable<float> CVarAsdaSprintResume(
+	TEXT("asda.Sprint.ResumeAt"), 25.f, TEXT("[ПОРТ] После полного расхода спринт снова доступен, когда выносливость дошла до этого значения."), ECVF_Default);
+
+float AAsdaPlayerCharacter::GetSprintStamina01() const
+{
+	const float Max = FMath::Max(1.f, CVarAsdaSprintMaxStamina.GetValueOnGameThread());
+	return FMath::Clamp(SprintStamina / Max, 0.f, 1.f);
+}
+
+void AAsdaPlayerCharacter::TickSprintInput(bool bShiftDown, bool bInputAllowed, float DeltaSeconds)
+{
+	const float Max = FMath::Max(1.f, CVarAsdaSprintMaxStamina.GetValueOnGameThread());
+	const bool bEnabled = CVarAsdaSprintEnable.GetValueOnGameThread() != 0;
+	const bool bCan = bEnabled && bInputAllowed && bMoving && !bCrouchOwn && !bMounted && !bSwimming && !bSprintExhausted;
+	const bool bWant = bCan && bShiftDown && SprintStamina > 0.f;
+	if (bWant)
+	{
+		SprintStamina = FMath::Max(0.f, SprintStamina - CVarAsdaSprintDrain.GetValueOnGameThread() * DeltaSeconds);
+		if (SprintStamina <= 0.f) { bSprintExhausted = true; }
+	}
+	else
+	{
+		SprintStamina = FMath::Min(Max, SprintStamina + CVarAsdaSprintRegen.GetValueOnGameThread() * DeltaSeconds);
+		if (bSprintExhausted && SprintStamina >= FMath::Min(Max, CVarAsdaSprintResume.GetValueOnGameThread())) { bSprintExhausted = false; }
+	}
+	const bool bNow = bWant && !bSprintExhausted;
+	if (bNow == bSprintOwn) { return; }
+	bSprintOwn = bNow;
+	UE_LOG(LogAsdaPlayer, Log, TEXT("[спринт] %s: %s, выносливость %.0f/%.0f, статус хода 4006 = %d"), *GetName(),
+		bNow ? TEXT("ВКЛ") : TEXT("ВЫКЛ"), SprintStamina, Max, GetMoveStatusFor4006());
+	// Идёт «в точку» — сразу сообщаем серверу новый статус (как у приседа); клавиатурный ход повторяет 4006 сам (≤ 1 с).
+	if (bMoving && IsMovingToPoint() && IsLocalPlayerCharacter())
+	{
+		if (UAsdaNetSubsystem* Net = GetGameInstance() ? GetGameInstance()->GetSubsystem<UAsdaNetSubsystem>() : nullptr)
+		{
+			if (Net->bInGameConnected) { AsdaSyncCrouchStatusToServer(this, Net); }
+		}
+	}
+#if !UE_BUILD_SHIPPING
+	if (GEngine && IsLocalPlayerCharacter())
+	{
+		GEngine->AddOnScreenDebugMessage(0x5B91, 1.5f, FColor::Yellow, FString::Printf(TEXT("Stamina %.0f%%"), GetSprintStamina01() * 100.f));
+	}
+#endif
 }
 
 float AAsdaPlayerCharacter::CrouchClipRate() const

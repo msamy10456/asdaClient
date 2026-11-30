@@ -541,6 +541,8 @@ void AAsdaPlayerCharacter::TickSwimAndJump(float DeltaSeconds)
 			bCtrlCrouch = FSlateApplication::Get().GetModifierKeys().IsControlDown();
 		}
 		TickCrouchInput(bCtrlCrouch, bNewOther, bInputAllowed);
+		// ★ Спринт: Shift (левый/правый) без Ctrl; выносливость и статус хода 8 — TickSprintInput.
+		TickSprintInput(PC && !bCtrl && (PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::RightShift)), bInputAllowed, DeltaSeconds);
 		AsdaCrouchStand::TickRelay(this);   // ★ 05.11.2026: досылка 4024 132/133 (не чаще 250 мс)
 		// Досылка статуса приседа после ответа на прежний 4006 (см. GAsdaCrouchResendPending).
 		if (GAsdaCrouchResendPending.Get() == this)
