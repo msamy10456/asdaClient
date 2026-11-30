@@ -613,6 +613,13 @@ public:
 	//   Стойки вприсядку у донора нет — в покое обычный клип покоя. Клип — anim_239 (export_char_fable_clips.py crouch).
 	static constexpr int32 kClipCrouchWalk = 239;     // ходьба вприсядку (донор hidewalk_01, слот 40)
 	static constexpr int32 kCrouchMoveStatus = 4;     // статус хода 4006 @+3 в приседе (обычный бег — 2)
+	// ★ СПРИНТ (Shift, расход выносливости): статус хода 4006 @+3 = 8. Сервер (AsdaPatch P80, ключ SprintMulPermille) умножает скорость;
+	//   NpcServer считает 8 «идёт». Без серверного патча сервер сбросит скорость к обычной (клиент подтянется к серверной точке).
+	static constexpr int32 kSprintMoveStatus = 8;
+	// Опрос клавиши спринта своего персонажа (из `TickSwimAndJump`): Shift зажат + идёт + есть выносливость → спринт.
+	void TickSprintInput(bool bShiftDown, bool bInputAllowed, float DeltaSeconds);
+	bool IsSprinting() const { return bSprintOwn; }
+	float GetSprintStamina01() const;   // выносливость 0..1
 	// renderId цели последнего своего 4006 (@+25; −1 — без цели). Пишет `UAsdaNetSubsystem::SendMove4006`; читает досылка
 	//   статуса приседа, чтобы подход к цели не терял её.
 	int32 LastSent4006TargetRid = -1;
@@ -1480,6 +1487,9 @@ private:
 	FString LastJumpRefusal;             // самотест: причина последнего отказа
 	// ═══ ★ ХОДЬБА ВПРИСЯДКУ / ВИД НЕВИДИМОСТИ (24.10.2026) — состояние; разбор у `SetCrouch` / `SetStealthVisual` ═══
 	bool bCrouchOwn = false;             // свой присед по Ctrl
+	bool bSprintOwn = false;             // свой спринт (Shift)
+	bool bSprintExhausted = false;       // выносливость кончилась: спринт закрыт, пока она не вернётся до порога
+	float SprintStamina = 100.f;         // выносливость, 0..asda.Sprint.MaxStamina
 	bool bCrouchNet = false;             // сосед: последний грант 4007 со статусом 4
 	bool bSkillStealth = false;          // состояние 112/186 (ставит UAsdaStealthSubsystem)
 	bool bCrouchCtrlWasDown = false;     // Ctrl был зажат в прошлом кадре (фронт отпускания)
