@@ -684,6 +684,10 @@ private:
 		TObjectPtr<UButton>    VoiceBtn    = nullptr;   // headphones mute/unmute button next to Name
 		TObjectPtr<UImage>     VoiceIcon   = nullptr;   // headphones icon (open / muted)
 		TObjectPtr<UWidget>    StateRoot = nullptr;   // `PARTY_ICONBACK{NN}_grp`
+		// ★ Голос (заглушка, UI без звука): кнопка микрофона строки `PARTY_MIC{NN}` и её подпись `PARTY_MIC{NN}_Text` (оба необязательны —
+		//   если в ассете их нет, строка работает как раньше). Ставятся в редакторе, см. AsdaVoiceSubsystem.h.
+		TObjectPtr<UButton>    MicBtn  = nullptr;
+		TObjectPtr<UTextBlock> MicText = nullptr;
 		TArray<TObjectPtr<UImage>> StateIcons;        // 28 штук `PARTY_STATE_ICON{N}{ii}_*_0`
 		// ★ 30.10.2026: что нарисовано в иконке `i` (упаковано подряд, как `aStateIconId` эталона) — для подсказки при
 		//   наведении: id эффекта, вид его записи (1 — stateinfotip, 3 — soulstateinfotip) и номер исходной записи пакета.
@@ -694,6 +698,10 @@ private:
 		FAsdaBarSmoother HpBar, MpBar;                // ★ ОБЩАЯ точка сглаживания полос
 		int32 MemberIdx = INDEX_NONE;                 // какой участник сейчас в строке
 	};
+
+	/** ★ Голос (заглушка): обновить вид кнопки микрофона строки по состоянию UAsdaVoiceSubsystem. */
+	void RefreshMicRow(int32 Slot);
+	void OnMicClicked(int32 Slot);
 
 	UPROPERTY(Transient) TObjectPtr<UUserWidget> RosterWidget = nullptr;
 	TArray<FAsdaPartyRowUi> Rows;
