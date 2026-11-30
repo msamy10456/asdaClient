@@ -1053,10 +1053,14 @@ void AAsdaPlayerController::OnWheel(float AxisValue)
 			return;
 		}
 	}
-	// Эталон Camera_MouseWheelZoom: шаг ×0.25 текущей дистанции, кламп [170..1270].
+	// Эталон Camera_MouseWheelZoom: шаг ×0.25 текущей дистанции, кламп [170..1270]. ★ Пределы — ключи asda.Camera.MinDistance/MaxDistance.
+	static TAutoConsoleVariable<float> CVarCamMin(TEXT("asda.Camera.MinDistance"), 170.f, TEXT("Ближайший зум камеры (колесо), ед. По умолчанию 170."), ECVF_Default);
+	static TAutoConsoleVariable<float> CVarCamMax(TEXT("asda.Camera.MaxDistance"), 1270.f, TEXT("Дальний зум камеры (колесо), ед. По умолчанию 1270."), ECVF_Default);
+	const float MinLen = FMath::Clamp(CVarCamMin.GetValueOnGameThread(), 50.f, 3000.f);
+	const float MaxLen = FMath::Clamp(CVarCamMax.GetValueOnGameThread(), MinLen, 6000.f);
 	float Len = Ch->CameraArm->TargetArmLength;
 	Len *= (AxisValue > 0.f) ? 0.75f : 1.25f;
-	Ch->CameraArm->TargetArmLength = FMath::Clamp(Len, 170.f, 1270.f);
+	Ch->CameraArm->TargetArmLength = FMath::Clamp(Len, MinLen, MaxLen);
 }
 
 // Нажата ли клавиша бинда. Два уточнения против «просто IsInputKeyDown(VkToFKey(vk))»:
