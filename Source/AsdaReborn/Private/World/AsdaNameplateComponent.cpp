@@ -566,7 +566,11 @@ void UAsdaNameplateComponent::ApplyHpBars()
 		bMob ? TEXT("TARGETMARK_MONGAUGE3") : nullptr,
 	};
 	// NPC — HP нет вовсе.
-	const bool bWantHp = bShowHp && (Kind != EAsdaNameplateKind::Npc) && MaxHp > 0 && CurHp >= 0;
+	// ★ asda.Nameplate.AlwaysMobHp 1: HP-полоса над ВСЕМИ мобами, у которых клиент знает HP (не только над целью). 0 — как раньше.
+	static TAutoConsoleVariable<int32> CVarAlwaysMobHp(TEXT("asda.Nameplate.AlwaysMobHp"), 0,
+		TEXT("1 — HP-полоса над всеми мобами с известным HP (по умолчанию только над целью). Нужны CurHp/MaxHp от сервера."), ECVF_Default);
+	const bool bForceMobHp = Kind == EAsdaNameplateKind::Mob && CVarAlwaysMobHp.GetValueOnGameThread() != 0;
+	const bool bWantHp = (bShowHp || bForceMobHp) && (Kind != EAsdaNameplateKind::Npc) && MaxHp > 0 && CurHp >= 0;
 #if ASDA_COMBAT_TRACE
 	{
 		// Журнал боя: показ/скрытие HP-полосы — по смене видимости фона полосы (читаем ДО записи), не каждый вызов.

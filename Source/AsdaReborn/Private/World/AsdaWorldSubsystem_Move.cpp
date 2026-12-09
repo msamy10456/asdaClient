@@ -242,7 +242,8 @@ void UAsdaWorldSubsystem::ApplySelfMoveGrantEtalon(AAsdaPlayerCharacter* Ch, AAs
 	// ★ 24.10.2026 [ПОРТ] подтип 4 — наш присед (4006 @+3 = 4, ключ asda.Crouch.NetStatus): грант исполняется, как подтип 2.
 	//   Свой грант — эхо НАШЕГО 4006, поэтому 4 принимается и тогда, когда присед уже снят (грант пришёл после отпускания
 	//   Ctrl — иначе ход бы застрял). Эталон-клиент такого 4006 не шлёт; иной подтип вне 1..2 — по-прежнему без хода.
-	const bool bCrouchGrant = (SubType == AAsdaPlayerCharacter::kCrouchMoveStatus);
+	// ★ Спринт: подтип 8 (4006 @+3 = 8) — такой же грант, как присед: эхо нашего 4006, принимается и после отпускания Shift.
+	const bool bCrouchGrant = (SubType == AAsdaPlayerCharacter::kCrouchMoveStatus || SubType == AAsdaPlayerCharacter::kSprintMoveStatus);
 	if ((SubType <= 0 || SubType > 2) && !bCrouchGrant)
 	{
 		UE_LOG(LogAsdaWorld, Log, TEXT("[ход] грант с подтипом %d — эталон исполняет только 1..2, ход не начат"), SubType);

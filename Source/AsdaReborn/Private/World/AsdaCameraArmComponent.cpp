@@ -4,6 +4,7 @@
 #include "AsdaDevConsole.h"          // ASDA_DEV_CVAR — дев-ключ вне Shipping
 #include "World/AsdaGroundTrace.h"   // AsdaGround::GroundZ — высота логической сетки .TER (как у ног персонажа)
 #include "Engine/World.h"
+#include "HAL/IConsoleManager.h"
 #include "GameFramework/Pawn.h"       // IsLocallyControlled — правило только для стрелы своего персонажа
 
 // ★ [ОРИГИНАЛ] 25.10.2026: камера без столкновений с объектами, глаз не ниже `.TER + 60` (cameraUpdate@0x959880).
@@ -12,6 +13,12 @@ static ASDA_DEV_CVAR(int32, CVarCameraOriginalNoCollide, TEXT("asda.Camera.Origi
 	TEXT("глаз поднимается не ниже высоты земли .TER + 60 в своей точке и смотрит на цель; ")
 	TEXT("0 = прежнее поведение порта (сфера по каналу Camera укорачивает стрелу при любом блокирующем попадании)."),
 	ECVF_Default);
+
+// ★ Плечо камеры (запрос пользователя): сдвиг глаза вбок/вверх относительно цели. Только своя камера. 0 = как раньше.
+static TAutoConsoleVariable<float> CVarCameraShoulder(TEXT("asda.Camera.ShoulderOffset"), 0.f,
+	TEXT("Сдвиг камеры вбок, ед. (плюс — вправо от персонажа, минус — влево). 0 — по центру. Разумно -150..150."), ECVF_Default);
+static TAutoConsoleVariable<float> CVarCameraHeight(TEXT("asda.Camera.HeightOffset"), 0.f,
+	TEXT("Сдвиг камеры вверх, ед. (плюс — выше). 0 — как раньше. Разумно -100..200."), ECVF_Default);
 
 bool AsdaCameraOriginalNoCollideOn()
 {
@@ -25,6 +32,14 @@ UAsdaCameraArmComponent::UAsdaCameraArmComponent(const FObjectInitializer& Objec
 
 void UAsdaCameraArmComponent::UpdateDesiredArmLocation(bool bDoTrace, bool bDoLocationLag, bool bDoRotationLag, float DeltaTime)
 {
+	// Плечо: штатный SocketOffset стрелы (Super его учитывает). Чужие стрелы не трогаем.
+	if (const APawn* ArmOwner = Cast<APawn>(GetOwner()))
+	{
+		if (ArmOwner->IsLocallyControlled())
+		{
+			SocketOffset = FVector(0.f, CVarCameraShoulder.GetValueOnGameThread(), CVarCameraHeight.GetValueOnGameThread());
+		}
+	}
 	const bool bOriginal = AsdaCameraOriginalNoCollideOn();
 	// Ключ 0 — штатный расчёт без изменений (проверка по `bDoCollisionTest` владельца).
 	// Ключ 1 — у оригинала проверки препятствий нет вовсе: расчёт глаза тот же, но без сферы по каналу Camera.
