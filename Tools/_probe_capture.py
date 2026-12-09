@@ -1,7 +1,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # _probe_capture.py — минимальная диагностика SceneCapture2D в headless: почему кадр чёрный.
 import os
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/blend_rollout"
+OUT = r"D:/game/Newfolder2/Reports/blend_rollout"
 
 
 def main():

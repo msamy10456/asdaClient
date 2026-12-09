@@ -25,8 +25,8 @@ import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_map_registry as _MREG   # ★ дедуп №2 В1 Т14: (уровень, id) карты — из реестра карт (только чтение)
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 KEY = os.environ.get("ASDA_SET0_KEY", "alpen")
 TAG = os.environ.get("ASDA_SET0_TAG", "before")
 CAMS_IN = os.environ.get("ASDA_SET0_CAMS", "")
@@ -973,7 +973,7 @@ def main():
         (первый прогон E-2: «компонентов 0»)."""
         try:
             import sys as _sys
-            _td = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools"     # __file__ в -ExecCmds=py не задан; каталог Tools в sys.path не попадает
+            _td = r"D:/game/Newfolder2/AstoryClient/Tools"     # __file__ в -ExecCmds=py не задан; каталог Tools в sys.path не попадает
             if _td not in _sys.path:
                 _sys.path.insert(0, _td)
             import asda_foliage as _FOL

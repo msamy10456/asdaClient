@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # AsdaLauncher — лаунчер AStory Remake: проверка и загрузка обновлений (формат v1), запуск игры через EAC.
-# Спецификация: @@ASTORY_DEV_ROOT@@\Reports\updater\FORMAT_v1.md; эталон поведения — AstoryClient/Tools/asda_update_client.py.
+# Спецификация: D:\game\Newfolder2\Reports\updater\FORMAT_v1.md; эталон поведения — AstoryClient/Tools/asda_update_client.py.
 #
 # Сборка (x64 Native Tools / vcvars64):
 #   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release

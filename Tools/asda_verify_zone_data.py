@@ -10,7 +10,7 @@ EAL = unreal.EditorAssetLibrary
 DT = "/Game/AsdaAssets/Data/DT_MapTable"
 MUSIC_DIRS = ["/Game/AsdaAssets/Sounds/Music"]   # канон музыки (Sound/BGM удалён 2026-08-02 как дубль)
 TEX_DIRS = ["/Game/AsdaAssets/Textures/NPC/Image", "/Game/AsdaAssets/Textures/NPC/Portrait"]
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\zone_bgm_table.md"
+OUT = r"D:\game\Newfolder2\Reports\zone_bgm_table.md"
 
 
 def find_sound(name):

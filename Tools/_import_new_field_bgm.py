@@ -7,7 +7,7 @@ try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 import unreal
 
-SRC = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Sounds\Music\S_BGM_NEW_Field.wav"
+SRC = r"D:\game\Newfolder2\AstoryClient\RawAssets\Sounds\Music\S_BGM_NEW_Field.wav"
 DST = "/Game/AsdaAssets/Sounds/Music"
 NAME = "S_BGM_NEW_Field"
 

@@ -103,7 +103,7 @@ DECLARED_ASSET_RE = re.compile(r"ASDA_WRITES_ASSET:\s*(\S+)")
 #   «LogSavePackage: Moving output files for package: /Game/...». Раньше `written_assets` содержал только
 #   объявленные (один --expect-asset → один ассет из четырёх записанных). Теперь учитываются все записанные.
 SAVED_PACKAGE_RE = re.compile(r"LogSavePackage: Moving output files for package:\s*(\S+)")
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
+CONTENT_DIR = r"D:/game/Newfolder2/AstoryClient/Content"
 
 
 # ★★★ «Handled ensure» — НЕ ПРОВАЛ (правка 31.08.2026). UE печатает обработанный `ensure()`
@@ -279,10 +279,10 @@ def check_written_assets(text, extra, t_start):
 #   сам: владелец может работать в редакторе параллельно, и откат затёр бы его свежие правки. Снимок — это
 #   гарантированная копия «до» для сверки и ручного возврата. Хранятся последние 30 снимков.
 _EDITOR_CFG_DIRS = [
-    r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Config/WindowsEditor",
+    r"D:/game/Newfolder2/AstoryClient/Saved/Config/WindowsEditor",
     os.path.join(os.environ.get("LOCALAPPDATA", ""), "UnrealEngine", "5.8", "Saved", "Config", "WindowsEditor"),
 ]
-_EDITOR_CFG_SNAP_ROOT = r"@@ASTORY_DEV_ROOT_FWD@@/_backup/_editor_cfg"
+_EDITOR_CFG_SNAP_ROOT = r"D:/game/Newfolder2/_backup/_editor_cfg"
 _EDITOR_CFG_KEEP = 30
 
 
@@ -354,7 +354,7 @@ def main():
             print("--res %r: ожидается ШИРИНАxВЫСОТА, напр. 1920x1200" % a.res); return 2
         extra = ["-ResX=%d" % rx, "-ResY=%d" % ry, "-WinX=0", "-WinY=0"]
     log = os.path.abspath(a.log) if a.log else os.path.join(
-        r"@@ASTORY_DEV_ROOT_FWD@@/Reports", "headless_%s.log" % os.path.splitext(os.path.basename(script))[0])
+        r"D:/game/Newfolder2/Reports", "headless_%s.log" % os.path.splitext(os.path.basename(script))[0])
     result_json = log + ".result.json"
 
     # ★ Волна 3 п.15: форма командной строки — PH.editor_python_cmd (символ в символ прежняя; ключ

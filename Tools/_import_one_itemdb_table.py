@@ -11,7 +11,7 @@ _import_one_itemdb_table.py — headless UE5 Python: импорт ОДНОЙ (и
 Побочных эффектов при импорте модуля нет (закон `tools-no-import-side-effects`): работа
 выполняется только при прямом запуске.
 
-Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_import_one_itemdb_table.py
+Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_import_one_itemdb_table.py
 """
 import unreal, os
 

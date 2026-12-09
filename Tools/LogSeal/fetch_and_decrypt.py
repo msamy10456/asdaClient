@@ -3,14 +3,14 @@
 """fetch_and_decrypt.py — забрать новые журналы игроков с dev-сервера и расшифровать (★ 19.10.2026; ★ 23.11.2026 А7.2 — по SSH, не по шаре).
 
 ОТКУДА: хранилище приёмника LogDrop (AstoryServer/LogDrop, 00_SPEC.md части B и «★ Дополнение») на сервере:
-  @@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\LogDrop\\<логин|_unknown|_acct_<hex>>\\<ГГГГ-ММ-ДД>\\<серверное имя>.(alog|acrash) + .json
+  D:\\game\\Newfolder2\\ASDA\\Working_ASDA\\v2\\LogDrop\\<логин|_unknown|_acct_<hex>>\\<ГГГГ-ММ-ДД>\\<серверное имя>.(alog|acrash) + .json
   ★ 23.11.2026 (А7.2, правило владельца «сервер — только SSH»): список — PowerShell по SSH (ssh_scan), файлы — scp (ssh_fetch) ключом
-  %USERPROFILE%\\.ssh\\@@ASTORY_SSH_KEY_NAME@@ на Administrator@@@ASTORY_SERVER_VPN_IP@@ (адрес VPN, как AstoryAdminCenter/core/config.SSH_HOST).
-  Шара \\\\@@ASTORY_SERVER_HOSTNAME@@\\H(@@ASTORY_SERVER_HOSTNAME@@_ns) больше не используется: она висит без таймаута. Целость копии — SHA-256 файла = sha256 из .json приёмника
+  %USERPROFILE%\\.ssh\\astory_server на Administrator@127.0.0.1 (адрес VPN, как AstoryAdminCenter/core/config.SSH_HOST).
+  Шара \\\\DESKTOP-JR1PC97\\H(DESKTOP-JR1PC97_ns) больше не используется: она висит без таймаута. Целость копии — SHA-256 файла = sha256 из .json приёмника
   (не сошлось — копия стирается, в «забранное» не пишется). Другой источник — --src <папка> или переменная ASDA_LOGDROP (например,
   скопированная вручную папка LogDrop).
-КУДА: @@ASTORY_DEV_ROOT_ESC@@\\_player_logs\\<логин>\\<ГГГГ-ММ-ДД>\\ — ВНЕ port (депо Perforce; ★ ревизия М12): копия файла, его .json и
-  расшифровка <имя>.txt (+ <имя>.d\\ у падений). Что уже забрано — список в @@ASTORY_DEV_ROOT_ESC@@\\_player_logs\\.fetched.txt
+КУДА: D:\\game\\Newfolder2\\_player_logs\\<логин>\\<ГГГГ-ММ-ДД>\\ — ВНЕ port (депо Perforce; ★ ревизия М12): копия файла, его .json и
+  расшифровка <имя>.txt (+ <имя>.d\\ у падений). Что уже забрано — список в D:\\game\\Newfolder2\\_player_logs\\.fetched.txt
   (повторный запуск берёт только новое; --all — всё заново).
   На сервере ничего не удаляется и не меняется (только чтение).
 
@@ -37,9 +37,9 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"                                  # dev-сервер по VPN (= AdminCenter core/config.SSH_HOST)
-SSH_KEY = os.path.join(os.environ.get("USERPROFILE", ""), ".ssh", "@@ASTORY_SSH_KEY_NAME@@")   # ключ SSH (= AdminCenter core/config.SSH_KEY)
-REMOTE_ROOT = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LogDrop"                            # хранилище приёмника на сервере (LogDrop.ini Root=)
+SSH_HOST = "Administrator@127.0.0.1"                                  # dev-сервер по VPN (= AdminCenter core/config.SSH_HOST)
+SSH_KEY = os.path.join(os.environ.get("USERPROFILE", ""), ".ssh", "astory_server")   # ключ SSH (= AdminCenter core/config.SSH_KEY)
+REMOTE_ROOT = r"D:\game\Newfolder2\ASDA\Working_ASDA\v2\LogDrop"                            # хранилище приёмника на сервере (LogDrop.ini Root=)
 SERVICE_DIR = "service"                                                     # служебная папка приёмника (журналы службы)
 LOGIN_DIR_RE = re.compile(r"^(_unknown|_acct_[0-9a-f]{1,64}|[a-z0-9_][a-z0-9_.@-]{0,31})$")   # ★ р75 К-8: не «.» / «..»   # имена папок, которые создаёт приёмник
 DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")                           # папка дня
@@ -69,7 +69,7 @@ Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue | ? { 
 
 
 def default_dest():
-    """@@ASTORY_DEV_ROOT_ESC@@\\_player_logs — вне port (депо Perforce): данные игроков и присланное извне не попадут в сабмит
+    """D:\\game\\Newfolder2\\_player_logs — вне port (депо Perforce): данные игроков и присланное извне не попадут в сабмит
     (★ ревизия безопасности М12, 19.10.2026). Корень — asda_paths.ROOT."""
     if HERE not in sys.path:
         sys.path.insert(0, HERE)
@@ -344,7 +344,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Забрать новые журналы игроков с dev-сервера (LogDrop, по SSH) и расшифровать")
     ap.add_argument("--src", default=os.environ.get("ASDA_LOGDROP") or None,
                     help="локальная папка LogDrop (по умолчанию — сервер по SSH, scp)")
-    ap.add_argument("--dest", default=None, help="куда раскладывать (по умолчанию @@ASTORY_DEV_ROOT_ESC@@\\_player_logs)")
+    ap.add_argument("--dest", default=None, help="куда раскладывать (по умолчанию D:\\game\\Newfolder2\\_player_logs)")
     ap.add_argument("--all", action="store_true", help="забрать и расшифровать всё заново (не смотреть список забранного)")
     ap.add_argument("--kinds", default=",".join(KINDS), help="что забирать: alog, acrash или оба через запятую")
     ap.add_argument("--limit", type=int, default=None, help="не больше N новых файлов за запуск")

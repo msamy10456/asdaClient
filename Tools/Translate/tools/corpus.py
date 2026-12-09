@@ -38,8 +38,8 @@ def load(path, entry=None, patched=True):
         out[code] = read_name(body, patched).strip()
     return out
 
-ORIG = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked\tables_orig\Data\Character\item_list.bin"
-CLIENT_BBZ = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
+ORIG = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked\tables_orig\Data\Character\item_list.bin"
+CLIENT_BBZ = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
 
 def load_pair():
     en = load(ORIG, patched=False)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
 # asda_import_bench_load_textures.py — ★ [ПОРТ] 12.10.2026 ФОНЫ ЭКРАНА ЗАГРУЗКИ ТЕСТА ПРОИЗВОДИТЕЛЬНОСТИ (решение владельца):
-#   картинки владельца @@ASTORY_DEV_ROOT@@\Data\OwnerArt\pt_RU.png / pt_EN.png (2048×2048, контент в верхних 0.75, белый паддинг снизу — тот же
+#   картинки владельца D:\game\Newfolder2\Data\OwnerArt\pt_RU.png / pt_EN.png (2048×2048, контент в верхних 0.75, белый паддинг снизу — тот же
 #   формат, что у штатных загрузочных текстур, поэтому крапится тем же материалом M_LoadingBG) импортируются в
 #   /Game/AsdaAssets/Textures/Maps/load/pt_RU и pt_EN; never_stream как у остальных картинок загрузки (мипы не «мылятся»).
 #   Код (`UAsdaBenchSubsystem::StartFirstRun`) ставит их через `UAsdaLoadManagerSubsystem::SetNextLoadingTexture` по языку сессии.
@@ -12,7 +12,7 @@ import traceback
 
 import unreal
 
-SRC = {"pt_RU": r"@@ASTORY_DEV_ROOT@@\Data\OwnerArt\pt_RU.png", "pt_EN": r"@@ASTORY_DEV_ROOT@@\Data\OwnerArt\pt_EN.png"}
+SRC = {"pt_RU": r"D:\game\Newfolder2\Data\OwnerArt\pt_RU.png", "pt_EN": r"D:\game\Newfolder2\Data\OwnerArt\pt_EN.png"}
 DST_DIR = "/Game/AsdaAssets/Textures/Maps/load"
 
 

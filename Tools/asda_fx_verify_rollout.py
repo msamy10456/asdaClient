@@ -27,8 +27,8 @@ import asda_ue_paths as _UP   # ★ дедуп №2 В1 Т14: путь уров�
 
 KEY = os.environ.get("ASDA_FXV_KEY", "alpen")
 WANT = [x.strip() for x in os.environ.get("ASDA_FXV_CAMS", "").split(",") if x.strip()]
-OUT = os.environ.get("ASDA_FXV_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/fx_verify_%s.json" % KEY)
-CAMS_IN = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/frames/fx_f1_%s.json" % KEY
+OUT = os.environ.get("ASDA_FXV_OUT", r"D:/game/Newfolder2/Reports/fx_f1/fx_verify_%s.json" % KEY)
+CAMS_IN = r"D:/game/Newfolder2/Reports/fx_f1/frames/fx_f1_%s.json" % KEY
 MAPS = {k: _UP.level_path(k) for k in ("alpen", "nightvalley")}   # карта → путь уровня /Game/Map/<a>/<a>
 WARMUP = 210          # кадров на прогрев после наводки камеры (как в оснастке Ф1)
 AWAY = 30000.0        # отъезд заведомо больше CullDistance (10000)

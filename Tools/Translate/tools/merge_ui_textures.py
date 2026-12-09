@@ -24,8 +24,8 @@ merge_ui_textures.py — перенос текстур интерфейса (с 
 """
 import os, sys, struct, zipfile, io, shutil
 
-T = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked"
-ORIG_CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
+T = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked"
+ORIG_CLIENT = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
 FANTA_DIRS = {"Image": os.path.join(T, r"textures_fanta\juidata\Image"),
               "gIcon": os.path.join(T, r"textures_fanta\juidata\gIcon"),
               "sIcon": os.path.join(T, r"textures_fanta\juidata\sIcon")}

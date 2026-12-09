@@ -1,7 +1,7 @@
 # TRANSLATE — русификация клиента из «Фантазиума» (2012)
 
-Дата: 2026-07-27. Клиенты: `orig` = `@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE`,
-`fanta` = `@@ASTORY_DEV_ROOT@@\Donors\Fantazium` (полностью русский, 2012).
+Дата: 2026-07-27. Клиенты: `orig` = `D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE`,
+`fanta` = `D:\game\Newfolder2\Donors\Fantazium` (полностью русский, 2012).
 
 ## Что сделано
 
@@ -57,7 +57,7 @@
 ## Повторный прогон
 
 ```bash
-python @@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/Translate/tools/merge_translate.py    # слияние -> out_client + reports
-python @@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/Translate/tools/verify_translate.py   # проверка: диффы только в текст-зонах, MD5, структура
-python @@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/Translate/tools/apply_translate.py    # репак Bin.bbz + применение в клиент
+python D:/game/Newfolder2/AstoryClient/Tools/Translate/tools/merge_translate.py    # слияние -> out_client + reports
+python D:/game/Newfolder2/AstoryClient/Tools/Translate/tools/verify_translate.py   # проверка: диффы только в текст-зонах, MD5, структура
+python D:/game/Newfolder2/AstoryClient/Tools/Translate/tools/apply_translate.py    # репак Bin.bbz + применение в клиент
 ```

@@ -34,7 +34,7 @@
 #   (в ассете off(L0 T3 R278 B14)); если её нет — из Rect скина (y=0, h=14).
 #   Родитель — канвас `PremiumMall_Menu_grp` (в нём же лежат хит-зона и подпись).
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_premium_menu_tabs.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_premium_menu_tabs.py
 #   Сухой прогон: set ASDA_PREMTAB_DRYRUN=1
 import os
 import sys

@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 import unreal
-CSV=r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Text/GameText.csv"
+CSV=r"D:/game/Newfolder2/AstoryClient/RawAssets/Text/GameText.csv"
 PKG="/Game/AsdaAssets/Text"; NAME="DT_GameText"; full="%s/%s"%(PKG,NAME)
 EAL=unreal.EditorAssetLibrary
 
@@ -23,7 +23,7 @@ def manual_edit_guard():
     if os.environ.get("ASDA_GAMETEXT_FORCE_REIMPORT") == "1":
         print("СТОРОЖ GameText: ОБХОД по ASDA_GAMETEXT_FORCE_REIMPORT=1 (решение владельца)")
         return True
-    here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools"
+    here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else r"D:/game/Newfolder2/AstoryClient/Tools"
     if here not in sys.path:
         sys.path.insert(0, here)
     import asda_ledger as _L
@@ -66,7 +66,7 @@ def main():
     print("DT",dt)
     # ★ 08.10.2026: ведомость правок строк (решения владельца) — поверх импорта, точечно (Tools/asda_gametext_overrides.py).
     import sys as _sys, os as _os
-    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools")
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else r"D:/game/Newfolder2/AstoryClient/Tools")
     import asda_gametext_overrides
     asda_gametext_overrides.main(source_csv=False)
     _n = len(unreal.DataTableFunctionLibrary.get_data_table_row_names(dt)) if dt else 0

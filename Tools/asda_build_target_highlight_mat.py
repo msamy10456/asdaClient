@@ -20,7 +20,7 @@
 # Параметры (имена ДОЛЖНЫ совпадать с AsdaTargetHighlightComponent.cpp):
 #   Color (vector) · FillAdd · RimIntensity · RimPower · MaxAdd
 #
-# Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_build_target_highlight_mat.py
+# Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_build_target_highlight_mat.py
 #          (путь к .py — ТОЛЬКО абсолютный: относительный резолвится от Engine/Binaries/Win64)
 import unreal
 

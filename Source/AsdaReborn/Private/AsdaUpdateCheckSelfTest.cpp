@@ -1,7 +1,7 @@
 // Copyright (c) 2026 @sitxovski (Discord)
 // ★ САМОТЕСТ ПРОВЕРКИ НОВОЙ ВЕРСИИ (18.10.2026): `asda.SelfTest.UpdateCheck [quit]`. Подсистема — `UAsdaUpdateCheckSubsystem`
 //   (шапка `Public/UI/AsdaUpdateCheckSubsystem.h`). Только офлайн (-AsdaNoNet); язык — `-AsdaLang=ru|en`.
-//   Образцы ответа сервера — НАСТОЯЩИЕ подписанные `keys/keyring.json` и `version.json` с @@ASTORY_UPDATE_HOST@@
+//   Образцы ответа сервера — НАСТОЯЩИЕ подписанные `keys/keyring.json` и `version.json` с 127.0.0.1
 //   (скачаны 18.10.2026: alpha-1.0.5-10.2026, seq 6) в `<проект>/tests/update_check/`: подпись проверяется боевым корнем.
 //   1) чистые функции: вшитый корень == `Releases/keys/root.pub`, id корня; та же версия → Same, установка старее → Newer,
 //      новее → Older; откат keyring, подделанная нагрузка, чужой канал, конверт не того вида → Invalid; разбор state.json;

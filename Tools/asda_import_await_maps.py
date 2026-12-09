@@ -21,7 +21,7 @@
 #   cp1251 образуют валидные пары cp949), а определитель по СОДЕРЖИМОМУ — `AstoryClient\Tools\Translate\tools\langdet`.
 #   Второго определителя не заводим.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_await_maps.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_await_maps.py
 #   без UE:  python asda_import_await_maps.py --csv-only
 import json
 import os

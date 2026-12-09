@@ -20,10 +20,10 @@
 #
 # Запуск (headless, через run_headless_safe.py):
 #   ASDA_MAPS=t_castle_of_chess,palace_of_queen | ALL     — список карт (имена .mapraw без расширения)
-#   ASDA_OLD_RAW=@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps         — прежний .mapraw (по нему собраны уровни)
+#   ASDA_OLD_RAW=D:/game/Newfolder2/Data/Export/maps         — прежний .mapraw (по нему собраны уровни)
 #   ASDA_NEW_RAW=<папка исправленного экспорта>
 #   ASDA_APPLY=1                                           — записать (иначе сухой прогон: только отчёт)
-#   ASDA_BACKUP=@@ASTORY_DEV_ROOT_FWD@@/_backup/<дата>_<сет>           — куда копировать .umap до записи (обязателен при ASDA_APPLY=1)
+#   ASDA_BACKUP=D:/game/Newfolder2/_backup/<дата>_<сет>           — куда копировать .umap до записи (обязателен при ASDA_APPLY=1)
 #   ASDA_REPORT=<путь .json>                               — отчёт по картам
 # Маркер конца: «ЗАВЕРШЕНО asda_fix_map_patch_dedup».
 import os, sys, json, shutil, math
@@ -34,12 +34,12 @@ import asda_build_map_level as BML     # read_mapraw / inst_transform / _build_s
 import asda_maps as _MAPS
 import asda_login_guard as _LG
 
-OLD_RAW = os.environ.get("ASDA_OLD_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+OLD_RAW = os.environ.get("ASDA_OLD_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 NEW_RAW = os.environ.get("ASDA_NEW_RAW", "")
 APPLY = os.environ.get("ASDA_APPLY", "0") == "1"
 BACKUP = os.environ.get("ASDA_BACKUP", "")
 REPORT = os.environ.get("ASDA_REPORT", "")
-CONTENT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
+CONTENT = r"D:/game/Newfolder2/AstoryClient/Content"
 EAL = unreal.EditorAssetLibrary
 POS_TOL = 1.0          # допуск совпадения позиции инстанса, UE-см (уровень строился из тех же матриц)
 ROT_TOL = 1e-3         # допуск 1 − |q1·q2|

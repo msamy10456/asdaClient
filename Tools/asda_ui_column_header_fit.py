@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-# ★ Т3 (11.10.2026): набор бэкапа до записи — `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_column_header_fit\<путь от @@ASTORY_DEV_ROOT@@>`
+# ★ Т3 (11.10.2026): набор бэкапа до записи — `D:\game\Newfolder2\_backup\<дата запуска>_column_header_fit\<путь от D:\game\Newfolder2>`
 #   (`T._ensure_backup` → `asda_headless_tool.backup_file`; была прошитая папка `2026-10-07_audit_fixes2`)
 BACKUP_SET = "column_header_fit"
 FONT_PX_IMPORTER = 8         # кегль импортёра (`FONT_PX` в asda_jui_generic_umg.py)

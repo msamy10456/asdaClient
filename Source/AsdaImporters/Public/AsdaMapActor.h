@@ -32,7 +32,7 @@ public:
 	// Рантайм: заспавнить 3D-эмиттеры окружающего звука карты (section E, MapObjects.sounds).
 	virtual void BeginPlay() override;
 
-	// Папка карты, напр. "@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude/map/Mountain Flamion".
+	// Папка карты, напр. "D:/game/Newfolder2/Donors/AsdaChroniclesInterlude/map/Mountain Flamion".
 	UPROPERTY(EditAnywhere, Category="Asda Map")
 	FString MapDir;
 

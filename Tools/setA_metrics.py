@@ -18,7 +18,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import set0_metrics as S0
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
 # прямоугольники (x0,y0,x1,y1) плоского террейна с тенью и светом в одном материале — выбраны по кадрам «до»
 RECTS = {
     ("alpen", 1): [(700, 650, 1500, 850)],       # плитка поляны, полоса тени центрального дерева

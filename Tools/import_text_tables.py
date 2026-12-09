@@ -5,7 +5,7 @@ import sys as _sys_dtc  # noqa: E402
 _sys_dtc.path.insert(0, _os_dtc.path.dirname(_os_dtc.path.abspath(__file__)))
 import asda_dt_common as _DTC  # noqa: E402
 AT = unreal.AssetToolsHelpers.get_asset_tools(); EAL = unreal.EditorAssetLibrary
-SRC = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Text"
+SRC = r"D:/game/Newfolder2/AstoryClient/RawAssets/Text"
 DEST = "/Game/AsdaAssets/Text"
 
 

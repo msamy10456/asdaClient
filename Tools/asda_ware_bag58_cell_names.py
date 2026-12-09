@@ -21,7 +21,7 @@
 # ★ Свойство `WidgetTree` из UE-Python недоступно (известная в проекте проблема, см. шапку
 #   `asda_ui_dump_window.py`), поэтому работаем через C++-хелпер `UAsdaUmgBuilder`.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ware_bag58_cell_names.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ware_bag58_cell_names.py
 import traceback
 import os
 import sys

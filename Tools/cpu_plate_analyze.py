@@ -8,7 +8,7 @@
 import csv, os, sys
 
 OUTD = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/") if False else \
-    r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
+    r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
 PLATES = int(sys.argv[1]) if len(sys.argv) > 1 else 426   # тикающих плашек в срезе (перепись прогона)
 
 

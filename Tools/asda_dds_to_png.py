@@ -6,7 +6,7 @@
 import os, sys
 from PIL import Image
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures"
 
 def main():
     n_ok = n_err = 0

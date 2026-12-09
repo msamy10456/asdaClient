@@ -107,7 +107,7 @@ def main():
         name = path.rsplit("/", 1)[-1]
         # ★ Сохранение ПРОВЕРЯЕМ ПО ДИСКУ: save_loaded_asset молча возвращает True, а MoveFile может
         #   упасть (Error 32 — файл занят) — тогда на диске остаётся СТАРЫЙ ассет с фантомами.
-        disk = os.path.join(r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content/Materials", name + ".uasset")
+        disk = os.path.join(r"D:/game/Newfolder2/AstoryClient/Content/Materials", name + ".uasset")
         try:
             import time
             age = time.time() - os.path.getmtime(disk)

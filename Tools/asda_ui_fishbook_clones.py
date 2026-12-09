@@ -89,9 +89,9 @@ DEL_JUI = (109.0, 117.0)      # Origin 74270 в `.JUI` (ui_book §3 стр. 204)
 DEL_POS = (415.0, 703.0)      # `CControl_SetField74_75(74270, 415, 703)` — от корня окна
 DEL_W_JUI = 116.0             # ★ 09.10: ширина 74270 в `.JUI` (Size 116 38) — правый край панели = DEL_POS.x + DEL_W_JUI
 EPS = 0.01                    # допуск сравнения чисел слота
-AREA_ROOT = r"@@ASTORY_DEV_ROOT@@"                                     # корень путей бэкапа
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"           # Content проекта (файл ассета)
-# ★ Т3 (11.10.2026): набор бэкапа до записи (ручной запуск) — `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_fishbook_clones\<путь от @@ASTORY_DEV_ROOT@@>`
+AREA_ROOT = r"D:\game\Newfolder2"                                     # корень путей бэкапа
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content"           # Content проекта (файл ассета)
+# ★ Т3 (11.10.2026): набор бэкапа до записи (ручной запуск) — `D:\game\Newfolder2\_backup\<дата запуска>_fishbook_clones\<путь от D:\game\Newfolder2>`
 #   (была прошитая папка `2026-10-08_fishing` с копией `<путь>.<время>.bak` на каждый запуск)
 BACKUP_SET = "fishbook_clones"
 ASSET_ENV = "ASDA_FISHBOOK_ASSET"   # ★ W3fix2: путь проверочной копии окна вместо боевого (только под TMP_PREFIX)

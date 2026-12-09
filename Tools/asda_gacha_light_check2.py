@@ -46,7 +46,7 @@
 #   `capture_scene()`. Запуск: run_headless_rhi_tick.bat <этот файл>
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 # ★ Уровень PIE, а не пустая сцена: прошлый заход мерил в `/Temp/L_*`, где нет ни объёмов
 #   пост-обработки, ни света уровня, — то есть НЕ в том, что видит владелец.
 # ★ 16.09.2026 (Reports/dedup_audit/tex_rebind_2026-09-15.md, раздел 17): БЫЛО умолчание "/Game/Map/Login" — зонд ставил акторы в боевой уровень

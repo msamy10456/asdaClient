@@ -162,7 +162,7 @@ namespace AsdaMineTravelTest
 	{
 		TArray<uint8> B; B.SetNumZeroed(53);
 		B[0] = 1;
-		const char* Ip = "@@ASTORY_SERVER_WAN_IP@@";
+		const char* Ip = "127.0.0.1";
 		for (int32 i = 0; Ip[i]; ++i) { B[1 + i] = (uint8)Ip[i]; }
 		AsdaBytes::WrI16(&B[21], (int16)15601);
 		AsdaBytes::WrI16(&B[23], (int16)Map);

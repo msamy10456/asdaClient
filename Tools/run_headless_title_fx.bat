@@ -6,8 +6,8 @@ REM и прочие 90+ эффектов канала НЕ пересобира�
 setlocal
 call "%~dp0asda_ue_engine.bat"
 set ENGINE=%ASDA_UE_EDITOR_CMD%
-set PROJECT=@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject
-set SCRIPT=@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_build_char_fx.py
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\headless_asda_title_fx_build.log
+set PROJECT=D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject
+set SCRIPT=D:\game\Newfolder2\AstoryClient\Tools\asda_build_char_fx.py
+set LOG=D:\game\Newfolder2\Reports\headless_asda_title_fx_build.log
 set ASDA_CHARFX_ONLY=ex_mark_003;0018
 "%ENGINE%" "%PROJECT%" -ExecutePythonScript="%SCRIPT%" -unattended -nopause -nosplash -nosound -AsdaNoNet -RenderOffscreen -stdout -FullStdOutLogOutput -abslog="%LOG%"

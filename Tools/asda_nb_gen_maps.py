@@ -16,7 +16,7 @@ import os
 import numpy as np
 from PIL import Image
 
-SRC_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/_out/nb_preview"
+SRC_DIR = r"D:/game/Newfolder2/AstoryClient/Tools/_out/nb_preview"
 KEYS = ["stone", "build", "tree", "armor", "mob"]
 
 NORMAL_STRENGTH = 5.0    # сила рельефа из альбедо

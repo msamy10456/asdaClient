@@ -1,7 +1,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # asda_build_map_level.py — сборка полноценного UE-уровня карты AsdaStory из <map>.mapraw.
 #
-# Источник: @@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps/<map>.mapraw (его пишет AsdaMapViewer --export, переиспользуя
+# Источник: D:/game/Newfolder2/Data/Export/maps/<map>.mapraw (его пишет AsdaMapViewer --export, переиспользуя
 # проверенный C++-парсер). Этот скрипт НЕ парсит игровые форматы — только читает уже извлечённые
 # данные и строит UE-ассеты/акторов.
 #
@@ -41,7 +41,7 @@ import asda_mapraw as _MR                                  # ★ единый р
 import asda_maps as _MAPS                                  # ★ единый санитайзер имени карты
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 MAP_NAME   = os.environ.get("ASDA_MAP", "alpen")
-RAW_DIR    = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW_DIR    = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 EXPORT_TEX = os.path.join(RAW_DIR, MAP_NAME, "textures")   # PNG объектов/воды/неба (asda_extract_map_textures)
 EXPORT_TERR= os.path.join(RAW_DIR, MAP_NAME, "terrain")    # PNG splat-плиток (asda_extract_terrain_tiles)
 OBJ_MASTER = _U.M_OBJECT_LIT   # ★ Lit-мастер (курс «современно» 2026-07-23): пересборка НЕ должна откатывать MIC на unlit

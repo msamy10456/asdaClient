@@ -18,15 +18,15 @@
 #     UnrealEditor-Cmd.exe <uproject> -RenderOffscreen -ExecCmds="py <этот файл>" ...
 import os, io, json, glob, shutil, time
 
-OUTD = os.environ.get("ASDA_GLOW_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_glowui")
+OUTD = os.environ.get("ASDA_GLOW_OUTD", r"D:/game/Newfolder2/Reports/fx_glowui")
 MAP = os.environ.get("ASDA_GLOW_MAP", "/Game/Map/alpen/alpen")
 # ★ D5 (волна 2 п. 7, 14.09.2026, сверка с Content): умолчание УСТАРЕЛО — BP_Fx_mdel_roadlamp02-a_00 нет ни с «-», ни с «_», и BP_Fx_*roadlamp* в Content нет
 #   вовсе. Подставлять похожий ассет нельзя (не выдумывать) — задавайте ASDA_GLOW_BP явно.
 BPASSET = os.environ.get("ASDA_GLOW_BP", "/Game/AsdaAssets/Effects/BP_Fx_mdel_roadlamp02-a_00")
 RES = os.environ.get("ASDA_GLOW_RES", "1920x1080")
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 
 FIELDS = ["b_enabled", "b_manual", "family_id", "intensity_cd", "radius_min", "radius_max",
           "color_mode", "color_saturation", "b_override_emissive", "emissive_boost"]

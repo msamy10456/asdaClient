@@ -28,7 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "subjugate_widen.json")
 ASSET = "/Game/AsdaAssets/UI/Player_UI/Quest/WBP_Subjugate_WIN"
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content"
 MARKER = "ЗАВЕРШЕНО: расширение доски"
 EPS = 0.05
 

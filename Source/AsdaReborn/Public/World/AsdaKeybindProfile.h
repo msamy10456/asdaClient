@@ -30,7 +30,7 @@ public:
 	bool bUseShortcutkeyIni = true;
 
 	// Путь к ini. Пусто = автопоиск (`<ProjectDir>/system/Shortcutkey.ini`, затем `<LaunchDir>/system/...`).
-	//   Можно указать папку живого клиента, напр. `@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude_MINE/system/Shortcutkey.ini`.
+	//   Можно указать папку живого клиента, напр. `D:/game/Newfolder2/Donors/AsdaChroniclesInterlude_MINE/system/Shortcutkey.ini`.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Asda|Keybind", meta = (EditCondition = "bUseShortcutkeyIni"))
 	FString ShortcutkeyIniPath;
 

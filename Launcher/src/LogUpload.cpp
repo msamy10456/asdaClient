@@ -672,7 +672,7 @@ bool LogUploader::Connect(const LogUploadOptions& o, std::string& why) {
         secure_ = uc.nScheme == INTERNET_SCHEME_HTTPS;
         bool local = host_ == L"127.0.0.1" || host_ == L"localhost";
         if (!(secure_ && host_ == config::kIngestHost) && !(!secure_ && local)) {
-            why = "тестовый приёмник: только https://@@ASTORY_AUTH_HOST@@ или http://127.0.0.1";
+            why = "тестовый приёмник: только https://127.0.0.1 или http://127.0.0.1";
             return false;
         }
     }

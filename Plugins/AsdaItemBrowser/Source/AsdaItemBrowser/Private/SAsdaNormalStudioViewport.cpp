@@ -16,7 +16,7 @@
 #include "UObject/ConstructorHelpers.h"
 #include "Misc/PackageName.h"
 
-// Мастера предпросмотра (создаются скриптом @@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/NormalStudio/ue_build_materials.py — не входит в репозиторий).
+// Мастера предпросмотра (создаются скриптом D:/game/Newfolder2/AstoryClient/Tools/NormalStudio/ue_build_materials.py — не входит в репозиторий).
 // Живут ОТДЕЛЬНО от материалов игры и в рантайме не используются.
 static const TCHAR* kMatObject = TEXT("/Game/_NormalStudio/M_NS_Object");   // альфа = прозрачность
 static const TCHAR* kMatChar   = TEXT("/Game/_NormalStudio/M_NS_Char");     // альфа = маска блика

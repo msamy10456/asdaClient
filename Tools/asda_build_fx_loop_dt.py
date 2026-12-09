@@ -39,10 +39,10 @@ if HERE not in sys.path:
 import asda_paths as AP   # ★ 08.10.2026 (МЕЛК-7 ревизии): путь архива .jeb — из общего модуля путей (без побочных эффектов)
 
 SRC = AP.EFFECT_MODEL_ORIG_DIR   # Donors/TRANSLATE_unpacked/models_orig/Data/Effect/Model — тот же каталог, что прежний хардкод
-MAPS_RAW = os.path.join(r"@@ASTORY_DEV_ROOT@@", "Data", "Export", "maps")
+MAPS_RAW = os.path.join(r"D:\game\Newfolder2", "Data", "Export", "maps")
 OUT_JSON = os.path.join(HERE, "_out", "FxLoop.json")
 # ★ 08.10.2026 (МЕЛК-7 ревизии): лог генерации — рядом с отчётом задачи, а не только во временной папке прогона
-OUT_LOG = os.path.join(r"@@ASTORY_DEV_ROOT@@", "Reports", "owner_1008", "fx_loop", "gen_fxloop_dt.log")
+OUT_LOG = os.path.join(r"D:\game\Newfolder2", "Reports", "owner_1008", "fx_loop", "gen_fxloop_dt.log")
 PKG = "/Game/AsdaAssets/Data"
 NAME = "DT_FxLoop"
 ROW_STRUCT = "/Script/AsdaReborn.AsdaFxLoopRow"

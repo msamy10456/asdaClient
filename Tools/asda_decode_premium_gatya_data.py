@@ -26,9 +26,9 @@ REC = 8
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else \
-        r"@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude/Data/premium_gatya_data.bin"
+        r"D:/game/Newfolder2/Donors/AsdaChroniclesInterlude/Data/premium_gatya_data.bin"
     dst = sys.argv[2] if len(sys.argv) > 2 else \
-        r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Data/ItemDB/premium_gatya_data.csv"
+        r"D:/game/Newfolder2/AstoryClient/RawAssets/Data/ItemDB/premium_gatya_data.csv"
 
     d = open(src, "rb").read()
     if len(d) < HDR:

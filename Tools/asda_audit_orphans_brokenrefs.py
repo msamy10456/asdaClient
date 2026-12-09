@@ -5,7 +5,7 @@
 import json, os
 import unreal
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports"
+OUT_DIR = r"D:/game/Newfolder2/Reports"
 MARK = "AUDIT_ORPHANS_DONE"
 
 

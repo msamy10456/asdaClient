@@ -10,7 +10,7 @@ import unreal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_maps as _MAPS
 
-CONTENT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
+CONTENT = r"D:/game/Newfolder2/AstoryClient/Content"
 TMP_DIR = os.path.join(CONTENT, "_VerifyTmp")
 MAPS = [m for m in os.environ.get("ASDA_MAPS", "").split(",") if m]
 BACKUP = os.environ.get("ASDA_BACKUP", "")

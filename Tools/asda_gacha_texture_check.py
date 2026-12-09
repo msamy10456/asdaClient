@@ -25,7 +25,7 @@
 #   БЕЗ `-NullRHI`:  Tools\run_headless_rhi_tick.bat Tools\asda_gacha_texture_check.py
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 # Уровень тот же, что у замера освещения: реальная карта проекта, а не пустышка.
 # ★ 16.09.2026 (Reports/dedup_audit/tex_rebind_2026-09-15.md, раздел 17): БЫЛО умолчание "/Game/Map/Login" — зонд ставил акторы в боевой уровень
 #   логина (свет владельца). Теперь без GACHA_PROBE_LEVEL=<путь уровня> — явная ошибка; уровень логина — только с ASDA_ALLOW_LOGIN_WRITE=1.

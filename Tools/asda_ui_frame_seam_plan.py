@@ -13,7 +13,7 @@
 import re, sys, json, collections, os
 from PIL import Image
 
-TEXDIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\JUI"
+TEXDIR = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\JUI"
 LINE = re.compile(r"^(\S+) :: (\d+) (\S+) (\S+) род=(\S+) вид=(\S+) (POINT|SPAN) анкор \[([-\d.]+),([-\d.]+)\]-\[([-\d.]+),([-\d.]+)\] "
                   r"off\(L([-\d.]+) T([-\d.]+) R([-\d.]+) B([-\d.]+)\) align\(([-\d.]+),([-\d.]+)\) auto=(\d) z=(-?\d+)"
                   r"(?: браш=(\S+) uv\[([-\d.]+) ([-\d.]+)\]-\[([-\d.]+) ([-\d.]+)\] тинт\(([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+)\))?")

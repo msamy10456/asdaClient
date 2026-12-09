@@ -1,6 +1,6 @@
 {
  "map": "alpen",
- "log": "@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_map_regress\\alpen_snapshot_20260927_194917.log",
+ "log": "D:/game/Newfolder2/Reports/fx_map_regress\\alpen_snapshot_20260927_194917.log",
  "actors": {
   "AsdaEffectActor_0": {
    "fx": "eff_mdel_alpen_smoke_00",

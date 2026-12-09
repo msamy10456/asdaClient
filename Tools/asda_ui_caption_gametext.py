@@ -53,7 +53,7 @@ TAG = "asda_ui_caption_gametext"
 ST_PKG = "/Game/AsdaAssets/Text/ST_GameText"
 ST_ID = ST_PKG + ".ST_GameText"
 # Источник RU-строк GameText (тот же, что у `import_gametext.py`; ведомость правок применяется к нему заранее).
-GAMETEXT_CSV = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Text\GameText.csv"
+GAMETEXT_CSV = r"D:\game\Newfolder2\AstoryClient\RawAssets\Text\GameText.csv"
 # План этапа 4 по умолчанию (переопределяется переменной ASDA_UICAP_PLAN).
 # ★ План лежит рядом с инструментами (Tools/data), а не в отчётах: шаг цепочки пост-импорта не должен зависеть от папки
 #   отчётов. Исходник плана — `Reports/owner_1009/multilang/stage4/plan.tsv` (построитель `_work/build_plan.py`).

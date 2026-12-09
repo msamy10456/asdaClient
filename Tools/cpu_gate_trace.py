@@ -17,13 +17,13 @@
 # Запуск:
 #   python Tools/set0_run_game.py Tools/cpu_gate_trace.py --map /Game/Map/alpen/alpen
 #     --arg "-trace=cpu,frame,counters" --arg "-statnamedevents"
-#     --arg "-tracefile=@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/cpu_gate_L0.utrace"
+#     --arg "-tracefile=D:/game/Newfolder2/Reports/render_sets_2026-09-05/cpu_gate_L0.utrace"
 #     --env ASDA_GATE_LEVEL=0 --env ASDA_GATE_TAG=gate_L0 --marker "ЗАВЕРШЕНО"
 import os, json
 
 import unreal
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
 LEVEL = int(os.environ.get("ASDA_GATE_LEVEL", "0"))              # уровень sg.* (0 = Low: правки CPU меряем на Low)
 TAG = os.environ.get("ASDA_GATE_TAG", "gate_L%d" % LEVEL)
 MAP = os.environ.get("ASDA_GATE_MAP", "/Game/Map/alpen/alpen")

@@ -5,7 +5,7 @@ import os, unreal
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import asda_maps as _MAPS
-TOOLS = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools"
+TOOLS = r"D:/game/Newfolder2/AstoryClient/Tools"
 # ★ Список карт — ЕДИНЫЙ источник asda_maps.py (18 открытых карт (без 4 закрытых/инстансных) — небо/облака).
 #   Было: локальный литерал (13 копий по тулам). Состав сверен 1:1.
 MAPS = _MAPS.OUTDOOR_MAPS

@@ -13,7 +13,7 @@ def main():
     import unreal
     mp = os.environ.get("ASDA_MAP", "flammio")
     label = os.environ.get("ASDA_LABEL", "raidboard")
-    out = os.environ.get("ASDA_SHOT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/npc_pick_zone_2026-10-22/shot_%s_%s.png" % (mp, label))
+    out = os.environ.get("ASDA_SHOT", r"D:/game/Newfolder2/Reports/npc_pick_zone_2026-10-22/shot_%s_%s.png" % (mp, label))
     dist = float(os.environ.get("ASDA_DIST", "900"))
     az = math.radians(float(os.environ.get("ASDA_AZ", "30")))
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

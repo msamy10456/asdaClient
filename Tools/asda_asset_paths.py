@@ -61,8 +61,8 @@ BASELINE_JSON = os.path.join(TOOLS_DIR, "data", "asda_asset_paths_scan_baseline.
 OUT_CPP = os.path.join(PROJECT_DIR, "Source", "AsdaReborn", "Public", "Resources", "AsdaAssetPaths.h")
 OUT_PY = os.path.join(TOOLS_DIR, "asda_ue_paths.py")
 CONTENT_DIR = os.path.join(PROJECT_DIR, "Content")
-# ★ Т3 (11.10.2026, решение владельца): единый корень резервных копий @@ASTORY_DEV_ROOT@@\_backup (был AstoryClient\_backup;
-#   старые наборы там не трогаются). Путь внутри набора — от @@ASTORY_DEV_ROOT@@ (asda_headless_tool.backup_rel_path).
+# ★ Т3 (11.10.2026, решение владельца): единый корень резервных копий D:\game\Newfolder2\_backup (был AstoryClient\_backup;
+#   старые наборы там не трогаются). Путь внутри набора — от D:\game\Newfolder2 (asda_headless_tool.backup_rel_path).
 BACKUP_ROOT = _P.ROOT + os.sep + "_backup"
 # Имена .jeb оригинала (для таблицы D4). Переопределяется переменной окружения.
 FX_JEB_DIR = os.environ.get("ASDA_FX_JEB_DIR", os.path.join(_P.ROOT, "Donors", "TRANSLATE_unpacked", "models_orig", "Data", "Effect", "Model"))
@@ -105,7 +105,7 @@ def _read_bytes(path):
 
 
 def _backup_path(path):
-    """Путь бэкапа: @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_asset_paths\\<путь относительно @@ASTORY_DEV_ROOT_ESC@@> (★ Т3, 11.10.2026: был
+    """Путь бэкапа: D:\\game\\Newfolder2\\_backup\\<дата>_asset_paths\\<путь относительно D:\\game\\Newfolder2> (★ Т3, 11.10.2026: был
     AstoryClient\\_backup\\…\\<путь от проекта>). Правило «копия дня + промежуточная со временем» — в _write_if_changed."""
     import asda_headless_tool as HT   # лениво: модулю генератора не нужен каркас при импорте
     day = datetime.date.today().isoformat()

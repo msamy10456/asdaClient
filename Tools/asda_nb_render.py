@@ -17,9 +17,9 @@ import struct
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-MODELS = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Models"
-MAPS = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/_out/nb_preview"
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/nb_preview_compare.png"
+MODELS = r"D:/game/Newfolder2/AstoryClient/RawAssets/Models"
+MAPS = r"D:/game/Newfolder2/AstoryClient/Tools/_out/nb_preview"
+OUT = r"D:/game/Newfolder2/Reports/nb_preview_compare.png"
 
 CELL = 620          # сторона одной ячейки листа
 ROUGH_CONST = 0.9   # шероховатость мастеров проекта (asda_build_materials_lit.py, ROUGH)

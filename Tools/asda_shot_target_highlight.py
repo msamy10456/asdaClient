@@ -12,7 +12,7 @@ import os, unreal
 MAP = os.environ.get("ASDA_MAP", "alpen")
 SEL = int(os.environ.get("ASDA_NPC_IDX", "0"))
 WANT = os.environ.get("ASDA_CLASS", "AsdaMobActor")
-OUTDIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/target_hl"
+OUTDIR = r"D:/game/Newfolder2/Reports/target_hl"
 MATP = "/Game/Materials/M_AsdaTargetHighlight"
 
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

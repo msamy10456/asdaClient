@@ -4,7 +4,7 @@ import os, unreal
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import asda_maps as _MAPS
-TOOLS = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools"
+TOOLS = r"D:/game/Newfolder2/AstoryClient/Tools"
 # ★ Список карт — ЕДИНЫЙ источник asda_maps.py (20 карт, у которых есть .svr в GameServer\MonsterData_Info).
 #   Было: локальный литерал (13 копий по тулам). Состав сверен 1:1.
 MAPS = _MAPS.MAPS_WITH_MOB_SVR

@@ -17,7 +17,7 @@ _astory_titles_selfcheck.py — headless-прогон самопроверки �
 
 Побочных эффектов при импорте нет (закон `tools-no-import-side-effects`).
 
-Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_astory_titles_selfcheck.py
+Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_astory_titles_selfcheck.py
 """
 import unreal
 

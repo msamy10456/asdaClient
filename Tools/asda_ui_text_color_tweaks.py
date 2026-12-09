@@ -21,7 +21,7 @@
 #       (чёрная подложка 40 %) — тёмное по тёмному. Правка = белый.
 #
 #   ЗАПУСК: автоматически из `asda_ui_post_import.py` (шаг в `STEPS`), либо вручную:
-#     Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_text_color_tweaks.py
+#     Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_text_color_tweaks.py
 #   ⚠ Правку в редакторе НЕ забывай переносить сюда: перегенерация окна её сотрёт.
 import os
 import sys

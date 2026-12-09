@@ -16,7 +16,7 @@ import os, json
 
 import unreal
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
 LEVEL = int(os.environ.get("ASDA_AB_LEVEL", "3"))            # уровень качества sg.*
 TAG = os.environ.get("ASDA_AB_TAG", "L%d" % LEVEL)           # тег в имени JSON
 MAP = os.environ.get("ASDA_AB_MAP", "/Game/Map/alpen/alpen") # карта

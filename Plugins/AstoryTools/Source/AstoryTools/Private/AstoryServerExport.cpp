@@ -23,9 +23,9 @@ const TArray<FString>& FAstoryServerExport::GetServerRoots()
 	static TArray<FString> Roots = []()
 	{
 		TArray<FString> R;
-		R.Add(TEXT("//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2"));
-		R.Add(TEXT("@@ASTORY_DEV_ROOT_FWD@@/Donors"));   // стоковые серверы (GameServer_stock и т.п.)
-		R.Add(TEXT("@@ASTORY_DEV_ROOT_FWD@@"));
+		R.Add(TEXT("//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2"));
+		R.Add(TEXT("D:/game/Newfolder2/Donors"));   // стоковые серверы (GameServer_stock и т.п.)
+		R.Add(TEXT("D:/game/Newfolder2"));
 		return R;
 	}();
 	return Roots;
@@ -104,7 +104,7 @@ TArray<FAstoryServerPlacement> FAstoryServerExport::DiscoverPlacements(
 		FM.FindFiles(ServerDirs, *(Root / TEXT("*")), /*Files=*/false, /*Directories=*/true);
 		for (const FString& ServerKind : ServerDirs)
 		{
-			// Отсекаем всё, что заведомо не сервер (в @@ASTORY_DEV_ROOT@@ рядом лежит куча своего).
+			// Отсекаем всё, что заведомо не сервер (в D:\game\Newfolder2 рядом лежит куча своего).
 			if (!ServerKind.Contains(TEXT("Server")) && !ServerKind.Contains(TEXT("Manager")))
 			{
 				continue;

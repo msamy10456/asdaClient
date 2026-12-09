@@ -7,6 +7,6 @@ REM   Шаги разнесены таймерами внутри самой к�
 setlocal
 call "%~dp0asda_ue_engine.bat"
 set ENGINE=%ASDA_UE_EDITOR_CMD%
-set PROJECT=@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\headless_asda_title_notice.log
+set PROJECT=D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject
+set LOG=D:\game\Newfolder2\Reports\headless_asda_title_notice.log
 "%ENGINE%" "%PROJECT%" /Game/Map/Login -game -AsdaNoNet -RenderOffscreen -unattended -nopause -nosplash -nosound -ResX=1600 -ResY=1000 -stdout -FullStdOutLogOutput -abslog="%LOG%" -ExecCmds="asda.Title.NoticeTest quit"

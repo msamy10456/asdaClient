@@ -22,7 +22,7 @@
 #   0x2BCD414 — это поле `dir` ПЕРВОЙ записи, а НАЧАЛО таблицы = 0x2BCD414 − 36 = 0x2BCD3F0.
 #   Сдвиг виден сразу: при старом чтении имя карты 0 получалось «Река Дождя» (это имя карты 1).
 #
-# ЧТЕНИЕ: живой минидамп `@@ASTORY_DEV_ROOT@@\RE\dumps\asda.dmp` через `RE/ida/mdmp.py` (ASLR off → статический VA
+# ЧТЕНИЕ: живой минидамп `D:\game\Newfolder2\RE\dumps\asda.dmp` через `RE/ida/mdmp.py` (ASLR off → статический VA
 #   == рантайм-VA). Дамп — штатный ground-truth проекта.
 #
 # Запуск:  python asda_export_map_flags.py            (обычный python, unreal НЕ нужен)
@@ -34,9 +34,9 @@ import os
 import struct
 import sys
 
-CSV_PATH  = r"@@ASTORY_DEV_ROOT@@\Reports\map_table.csv"
-DUMP_PATH = r"@@ASTORY_DEV_ROOT@@\RE\dumps\asda.dmp"
-MDMP_DIR  = r"@@ASTORY_DEV_ROOT@@\RE\ida"
+CSV_PATH  = r"D:\game\Newfolder2\Reports\map_table.csv"
+DUMP_PATH = r"D:\game\Newfolder2\RE\dumps\asda.dmp"
+MDMP_DIR  = r"D:\game\Newfolder2\RE\ida"
 
 TABLE_VA   = 0x2BCD3F0     # начало g_aMapEntityTable (0x2BCD414 — поле dir первой записи)
 REC_SIZE   = 72

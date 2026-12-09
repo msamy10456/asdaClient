@@ -163,7 +163,7 @@ def export_state(out_path):
 
 def _backup(paths):
     """Бэкап до правки (закон backup-before-edit): первая копия дня — `asda_headless_tool.backup_file` (★ Т3, 11.10.2026),
-    набор @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_fx_configurator\\<путь от @@ASTORY_DEV_ROOT_ESC@@> (был AstoryClient\\_backup\\…\\<путь от проекта>).
+    набор D:\\game\\Newfolder2\\_backup\\<дата>_fx_configurator\\<путь от D:\\game\\Newfolder2> (был AstoryClient\\_backup\\…\\<путь от проекта>).
     Журнал функции молчит (stdout конфигуратора — ответ JSON); провал сверки — SystemExit, как прежде. Возвращает папку набора."""
     import asda_headless_tool as HT
     day = datetime.date.today().isoformat()

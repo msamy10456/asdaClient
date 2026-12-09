@@ -427,7 +427,7 @@ void UAsdaInventorySubsystem::RefreshHotbarCache()
 //   поля +76..+99 = ШЕСТЬ кодов ингредиентов (незанятые = −1). 249×128 + 20 = 31 892 = размер файла.
 //
 //   ★ ДАННЫЕ ЖИВУТ В ТАБЛИЦЕ, А НЕ В КОДЕ (правка 2026-09-02, аудит А2/Р2). Файл заведён в ОБЩИЙ
-//   реестр форматов `@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB\decode_item_db.py` (запись `making_recipe.bin`, ключ `loose`
+//   реестр форматов `D:\game\Newfolder2\AstoryClient\Tools\ItemDB\decode_item_db.py` (запись `making_recipe.bin`, ключ `loose`
 //   — файл лежит россыпью, не в `Bin.bbz`), строка `FAsdaMakingRecipeRow` и путь ассета
 //   `/Game/AsdaAssets/Data/ItemDB/DT_making_recipe` сгенерированы `Tools/gen_itemdb_structs.py`,
 //   таблицу грузит `UAsdaItemTableSubsystem` вместе со всей item-БД. Список сырья = множество

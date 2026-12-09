@@ -15,11 +15,11 @@ asda_build_name_overlay.py — ГЕНЕРАТОР слоя-рецепта имё
   прямо в игровые CSV (перманентно, без рантайм-подмен).
 
 ЧТО НА ВХОДЕ (только чтение)
-  RU  @@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz   — наша база (cp1251)
-  EN  @@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude\Data\Character\Bin.bbz        — донор (cp1252/cp949)
-  AR  @@ASTORY_DEV_ROOT@@\Donors\ArabicASDAStory\data\Character\Bin.bbz              — донор (cp1256)
+  RU  D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz   — наша база (cp1251)
+  EN  D:\game\Newfolder2\Donors\AsdaChroniclesInterlude\Data\Character\Bin.bbz        — донор (cp1252/cp949)
+  AR  D:\game\Newfolder2\Donors\ArabicASDAStory\data\Character\Bin.bbz              — донор (cp1256)
   SRV <живой v2>\GameServer\ItemTable_Info\ItemName_Table.txt           — донор (cp1256); путь — asda_server_txt.LIVE_V2,
-      без доступа к серверу — локальный снимок @@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\... (устарел: 52 253 записи против 58 878)
+      без доступа к серверу — локальный снимок D:\game\Newfolder2\Donors\GameServer_stock\... (устарел: 52 253 записи против 58 878)
   SRV Function_Table.txt — НЕ читается: классы функций спецпредметов вписаны в FUNC_CLASS (колонка 5 → поле @80)
   LEG port\...\ItemDB\item_names_recovered.csv                          — прежний слой (не терять)
 
@@ -71,7 +71,7 @@ RU_BBZ = os.path.join(ROOT, 'Donors', 'AsdaChroniclesInterlude_MINE', 'Data', 'C
 EN_BBZ = os.path.join(ROOT, 'Donors', 'AsdaChroniclesInterlude', 'Data', 'Character', 'Bin.bbz')
 AR_BBZ = os.path.join(ROOT, 'Donors', 'ArabicASDAStory', 'data', 'Character', 'Bin.bbz')
 # ★ ИСПРАВЛЕНИЕ (дедуп №2, В2-доделки, 11.10.2026, решение владельца): донор имён сервера — ЖИВОЙ v2
-#   (`asda_server_txt.LIVE_V2`, закон server-live-path). Локальная копия `@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock` устарела
+#   (`asda_server_txt.LIVE_V2`, закон server-live-path). Локальная копия `D:\game\Newfolder2\Donors\GameServer_stock` устарела
 #   (52 253 записи против 58 878 на живом) и остаётся только запасным путём, если сервер недоступен.
 import asda_server_txt as _ST                       # noqa: E402  — один путь к живому серверу и чтение .txt как у сервера
 SRV_NAMES = _ST.live_itemtable('ItemName_Table.txt')                                          # донор: живой сервер

@@ -5,7 +5,7 @@
 #   Закон [[full-structural-analysis-always]]: перед правкой кода — дамп КАЖДОГО контрола.
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\owner_1006\_wave1B_wbp_dump.txt"
+OUT = r"D:\game\Newfolder2\Reports\owner_1006\_wave1B_wbp_dump.txt"
 PATHS = [
     "/Game/AsdaAssets/UI/Player_UI/Soulmate/WBP_SOULMATE_POP_WIN.WBP_SOULMATE_POP_WIN",
     "/Game/AsdaAssets/UI/Player_UI/Soulmate/WBP_GOLD_roullete_WIN.WBP_GOLD_roullete_WIN",

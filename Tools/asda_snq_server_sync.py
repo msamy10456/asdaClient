@@ -27,7 +27,7 @@
   --apply      — дописывает ТОЛЬКО пустые клиентские ячейки (questId 0 и все ключи 0) копией серверных и недостающие ключи
                  SNQICT в конец файла; непустые расходящиеся ячейки НЕ трогает (печатает «!!»). Бэкап каждого файла до записи
                  (`asda_headless_tool.backup_file`, набор `--set`).
-Источник сервера: `--fetch` (scp с dev по SSH, только чтение; шару \\\\@@ASTORY_SERVER_HOSTNAME@@ не трогаем) или `--server-dir <папка с двумя .Bin>`.
+Источник сервера: `--fetch` (scp с dev по SSH, только чтение; шару \\\\DESKTOP-JR1PC97 не трогаем) или `--server-dir <папка с двумя .Bin>`.
 После `--apply` — переимпорт `DT_NpcSnq`/`DT_SnqIct`: `Tools/run_headless_safe.py Tools/asda_import_npc_tables.py`.
 
 Запуск:
@@ -45,9 +45,9 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_paths as _P
 
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-SERVER_QUEST_DIR = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/NpcServer/Quest"   # копии Ch2_/Indun_ — те же файлы (сверка md5 в --fetch)
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"
+SSH_HOST = "Administrator@127.0.0.1"
+SERVER_QUEST_DIR = "D:/game/Newfolder2/ASDA/Working_ASDA/v2/NpcServer/Quest"   # копии Ch2_/Indun_ — те же файлы (сверка md5 в --fetch)
 SERVER_COPIES = ("NpcServer", "Ch2_NpcServer", "Indun_NpcServer")
 
 CLI_SNQ = os.path.join(_P.DATA, r"NPC\SNQInfo.Bin")
@@ -74,7 +74,7 @@ def fetch_server(dst):
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         if r.returncode != 0:
             raise SystemExit("scp %s: %s" % (name, r.stderr.strip()))
-    ps = "; ".join("(Get-FileHash -Algorithm MD5 @@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\%s\\Quest\\%s).Hash" % (c, n)
+    ps = "; ".join("(Get-FileHash -Algorithm MD5 D:\\game\\Newfolder2\\ASDA\\Working_ASDA\\v2\\%s\\Quest\\%s).Hash" % (c, n)
                    for c in SERVER_COPIES for n in ("QuestNpcTable.Bin", "ConditionTable.Bin"))
     r = subprocess.run(["ssh", "-i", SSH_KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", SSH_HOST,
                         "powershell -NoProfile -Command \"%s\"" % ps], capture_output=True, text=True, timeout=120)
@@ -159,7 +159,7 @@ def main(argv=None):
     ap.add_argument("--fetch", action="store_true", help="снять серверные таблицы по scp (только чтение)")
     ap.add_argument("--server-dir", help="папка с QuestNpcTable.Bin и ConditionTable.Bin")
     ap.add_argument("--apply", action="store_true", help="дописать пустые ячейки и недостающие условия в клиент")
-    ap.add_argument("--set", default="snq_server_sync", help="имя набора бэкапа (@@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_<набор>)")
+    ap.add_argument("--set", default="snq_server_sync", help="имя набора бэкапа (D:\\game\\Newfolder2\\_backup\\<дата>_<набор>)")
     a = ap.parse_args(argv)
 
     tmp = None

@@ -18,7 +18,7 @@
 #   Существующий авто-материал Interchange (имя = имя слота) НЕ удаляется — ему проставляется
 #   правильный parent+Tex; если он не MaterialInstance, в <модель>/Materials создаётся MI_<tex>.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_fix_hair_materials.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_fix_hair_materials.py
 import unreal, re
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))

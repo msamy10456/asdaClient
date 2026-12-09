@@ -14,7 +14,7 @@ import asda_maps as _MAPS
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 import unreal
 
-OUT = os.environ.get("ASDA_SKY_DUMP_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/sky_audit_dump.json")
+OUT = os.environ.get("ASDA_SKY_DUMP_OUT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/sky_audit_dump.json")
 
 
 def select_maps():

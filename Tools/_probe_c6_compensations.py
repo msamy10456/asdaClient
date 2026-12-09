@@ -3,7 +3,7 @@
 #   После перегенерации 2026-08-27 надо понять, ПРАВИЛЬНУЮ ли геометрию/стиль теперь кладёт
 #   импортёр в WBP — и можно ли снимать рантайм-компенсации в коде.
 #   ⚠ ТОЛЬКО ЧТЕНИЕ. Ничего не меняет и не сохраняет.
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_c6_compensations.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_c6_compensations.py
 import traceback
 import unreal
 

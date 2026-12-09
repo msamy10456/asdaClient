@@ -21,8 +21,8 @@ EAL = unreal.EditorAssetLibrary
 AR = unreal.AssetRegistryHelpers.get_asset_registry()
 TOOLS = unreal.AssetToolsHelpers.get_asset_tools()
 MODE = os.environ.get("ASDA_MODE", "audit")
-MAP = os.environ.get("ASDA_MAP", r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/rename_korean_mics_map.json")
-OUT = os.environ.get("ASDA_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/rename_korean_mic_%s.json" % MODE)
+MAP = os.environ.get("ASDA_MAP", r"D:/game/Newfolder2/AstoryClient/Tools/rename_korean_mics_map.json")
+OUT = os.environ.get("ASDA_OUT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/rename_korean_mic_%s.json" % MODE)
 
 
 def pkg_of(obj_path):

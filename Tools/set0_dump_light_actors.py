@@ -3,7 +3,7 @@
 # set0_dump_light_actors.py — СЕТ 0 рендера: снимок ТЕКУЩИХ значений световых акторов из ассетов
 #   уровней (Sun_* / Sky_* / PP_* / MapFog / SkyAtmosphere / VolumetricCloud) — владелец тюнил их
 #   руками, значения нельзя потерять. Только чтение, ничего не сохраняет. Headless, -NullRHI.
-# Выход: @@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/set0_actors_before.json
+# Выход: D:/game/Newfolder2/Reports/render_sets_2026-09-05/set0_actors_before.json
 # Запуск: python Tools/run_headless_safe.py Tools/set0_dump_light_actors.py --marker "ЗАВЕРШЕНО"
 # ★ Раскатка сета A (05.09, ревизия ВАЖНО №2 — гейт ручных значений на всех картах):
 #   ASDA_SET0_DUMP_MAPS="ALL" — все 22 карты asda_maps.ALL_MAPS + Login; "a||b" — подмножество (имена ассетов, Mountain_Flamion);
@@ -40,7 +40,7 @@ def select_dump_maps():
 
 MAPS = select_dump_maps()
 OUT = os.environ.get("ASDA_SET0_DUMP_OUT",   # ★ Сет A (05.09): дамп «после» — в другой файл, «до» не затирать
-                     r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/set0_actors_before.json")
+                     r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/set0_actors_before.json")
 
 SUN_PROPS = ["intensity", "light_color", "use_temperature", "temperature", "light_source_angle",
              "light_source_soft_angle", "contact_shadow_length", "contact_shadow_length_in_ws",

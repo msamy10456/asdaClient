@@ -34,7 +34,7 @@
 # ПРОВЕРКА. `--verify` собирает из разобранных строк байты ОБРАТНО поверх копии исходника и сверяет md5: поля,
 #   которых нет в таблице (+2, +1472), обязаны совпасть сами — иначе смещения разобраны неверно.
 #
-# Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_tutorial.py
+# Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_tutorial.py
 #   без UE: python asda_import_tutorial.py --json-only
 #   сверка: python asda_import_tutorial.py --verify
 import os as _os

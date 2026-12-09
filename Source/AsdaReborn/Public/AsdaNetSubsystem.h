@@ -1191,7 +1191,7 @@ public:
 	// Состояние PvP персонажа (nullptr — пакетов 4206 о нём не было).
 	const FAsdaPvpState* GetPvpState(int32 UserIdx) const { return PvpStates.Find(UserIdx); }
 	// [ОРИГИНАЛ] флаг `[160]` СВОЕГО персонажа (гейт `+209060 == 1` у 4201/4203, `localPlayer[1].buffFxSlots[160] == 1` у клика).
-	bool IsSelfPvpOn() const { const FAsdaPvpState* S = bSelfUserNumKnown ? PvpStates.Find((int32)SelfUserNum) : nullptr; return S && S->bOn; }
+	bool IsSelfPvpOn() const;
 	// ★ Ф4: переключатель режима (функция 2/8, `UI_DispatchTargetContextMenu` case 8, ui_core.c:32297–32320): режим включён —
 	//   снять флаг локально (нотис 108132, иконка), `[88]` = 0 и 4206; выключен — 4206 с текущим `[88]`. Возврат — пакет ушёл.
 	bool TogglePvpMode(const TCHAR* Why);
@@ -3663,6 +3663,7 @@ public:
 	//   Подтверждение с другой стороны: у обоих пакетов одинаковая пара «i32 charId + u16 фракция».
 	//   payload 6 б: +0 i32 charId (`*(i32*)(g_LocalPlayer + 1052)`), +4 u16 id фракции. Пакет 30 б.
 	bool SendCampWarSelfId6749(int32 SelfCharId, int32 FactionId);
+	bool SendPkModeReq6750(uint8 Mode);
 
 	// ★ 30.10.2026 (выбор армии): 6700 `Clan_Send_Op6700@0xCA21A0` — ЗАПРОС СВЕДЕНИЙ ВОЙНЫ АРМИЙ (ответ 6701). Эталон шлёт
 	//   его при открытии разговора с NPC 133/179/180/184 с режимом 0. Payload 5 б: +0 i32 charId (`CCampWar+0x22D0`),

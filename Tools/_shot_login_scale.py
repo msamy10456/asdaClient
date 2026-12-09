@@ -17,9 +17,9 @@
 #          --marker "ЗАВЕРШЕНО" --res 1600x900 --log <лог> --env ASDA_LOGIN_SHOT_TAG=before
 import os, glob, json, shutil
 
-OUTD = os.environ.get("ASDA_LOGIN_SHOT_DIR", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/login_scale")
+OUTD = os.environ.get("ASDA_LOGIN_SHOT_DIR", r"D:/game/Newfolder2/Reports/login_scale")
 TAG = os.environ.get("ASDA_LOGIN_SHOT_TAG", "before")
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 SETTLE = int(os.environ.get("ASDA_LOGIN_SETTLE", "300"))   # кадров прогрева (мипы, TSR, виджеты логина)
 
 

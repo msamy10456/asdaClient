@@ -11,7 +11,7 @@ asda_reimport_item_tables.py — headless UE5 Python: переимпорт ук�
 чтобы схема ассета не менялась.
 
 Запуск:
-  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_reimport_item_tables.py
+  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_reimport_item_tables.py
   (список таблиц можно переопределить переменной окружения ASDA_TABLES="item_list,pricetable")
 """
 import io
@@ -20,11 +20,11 @@ import os
 
 import unreal
 
-PROJECT  = r'@@ASTORY_DEV_ROOT@@\AstoryClient'
+PROJECT  = r'D:\game\Newfolder2\AstoryClient'
 MANIFEST = os.path.join(PROJECT, 'Tools', '_out', 'itemdb_manifest.json')
 CSV_DIR  = os.path.join(PROJECT, 'RawAssets', 'Data', 'ItemDB')
 TMP_DIR  = os.path.join(PROJECT, 'Tools', '_out', 'dt_csv')
-REPORT   = r'@@ASTORY_DEV_ROOT@@\Reports\itemdb_reimport_tables.json'
+REPORT   = r'D:\game\Newfolder2\Reports\itemdb_reimport_tables.json'
 
 TABLES = [t.strip() for t in os.environ.get('ASDA_TABLES', 'item_list,item_img_table').split(',') if t.strip()]
 

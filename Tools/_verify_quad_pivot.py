@@ -4,7 +4,7 @@
 Считает в GAME-осях (до Xf актора). Выводит радиус орбиты и Δ порт↔эталон."""
 import json, os, math, sys
 
-MAPS = r'@@ASTORY_DEV_ROOT@@\Data\Export\maps'
+MAPS = r'D:\game\Newfolder2\Data\Export\maps'
 D = math.pi/180.0
 
 # --- порт (историческая карт-ветка, AsdaEffectActor.cpp:1657-1843) ---

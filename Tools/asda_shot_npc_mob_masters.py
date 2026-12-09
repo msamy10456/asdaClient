@@ -11,14 +11,14 @@
 #   SkyLight с фиксированной интенсивностью, ручная экспозиция (авто-экспозиция выровняла бы
 #   кадр и разница мастеров исчезла бы — грабля §7.4 weapon_texture_alpha_fix.md).
 #
-# Запуск: run_headless_rhi.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_shot_npc_mob_masters.py
+# Запуск: run_headless_rhi.bat D:\game\Newfolder2\AstoryClient\Tools\asda_shot_npc_mob_masters.py
 #   ASDA_SHOT_LIMIT=N — снять только первые N моделей (быстрая проверка).
 #   Каждая модель снимается ДВАЖДЫ за один прогон: `before_<тег>.png` (мастер принудительно
 #   возвращён к masked `M_AsdaObjectLit` переопределением на компоненте) и `after_<тег>.png`
 #   (штатные мастера ассетов). См. FORCE_BEFORE.
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/blend_rollout"
+OUT_DIR = r"D:/game/Newfolder2/Reports/blend_rollout"
 LEVEL_MAP = "/Game/Map/alpen/alpen"   # готовая карта со своим светом (см. комментарий в main)
 # ★ Сцена — В ВОЗДУХЕ над картой: рельеф и постройки в кадр не лезут, а свет карты работает.
 #   Свежий уровень (`new_level`) не годится — там капчер отдаёт чёрный кадр (см. main).

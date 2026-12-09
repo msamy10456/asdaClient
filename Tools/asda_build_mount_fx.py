@@ -4,7 +4,7 @@
 #   акк. 2500 мс → Effect_SpawnByName(rec+4 /*EffectFile*/, кость "M_DUMMY"/"G_DUMMY", attach 6, scale 1.0);
 #   акк. 2000 мс → loop-звук rec+68 (2D для себя / 3D для чужих).
 # Имя эффекта берётся из Data/Ride_effect_table.bin (поле EffectFile@+4), т.е. список строится
-#   ПО ДАННЫМ, а не руками. Файлы .jeb — в @@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked\models_orig\Data\Effect\Model.
+#   ПО ДАННЫМ, а не руками. Файлы .jeb — в D:\game\Newfolder2\Donors\TRANSLATE_unpacked\models_orig\Data\Effect\Model.
 # Пайплайн — копия asda_build_char_fx.py (parse_jeb + PE.build_emitter + BP на AsdaEffectActor).
 # BP-имя = BP_Fx_<база jeb>.  Запуск: Tools/run_headless.bat Tools\asda_build_mount_fx.py
 # ★ Аудит №4 (волна 3): форма сборки BP переехала в `asda_fx_common`; здесь остались ТОЛЬКО

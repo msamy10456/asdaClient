@@ -4,6 +4,9 @@
 //   общие помощники и объявления — `AsdaNetSubsystemRecvInternal.h`. Шапка системы и ссылки на эталон — в `AsdaNetSubsystem.cpp` и заголовке класса.
 
 #include "AsdaNetSubsystem.h"
+#include "AsdaPkSubsystem.h"
+#include "UI/AsdaCharaInfoSubsystem.h"
+#include "UI/AsdaHotbarSubsystem.h"
 #include "UI/AsdaCommunityClanSubsystem.h"   // ★ 01.11.2026 (clan-window): приём клановых пакетов панели «Предводитель»
 #include "AsdaWeightWire.h"   // ★ 29.10.2026 (вес ×2): AsdaWeightFromWire — вес по проводу u16 (1017, 5003, 4999, 6125, …)
 #include "World/AsdaAttackRhythmSubsystem.h"   // ★ 15.10.2026: серверные часы обычной атаки (4026/4028/5256)
@@ -71,6 +74,30 @@ void UAsdaNetSubsystem::HandlePacket_Misc(const Asda::ParsedPacket& Pkt, bool& b
 	bHandled = true;
 	switch ((NetOpcode)Pkt.Opcode)
 	{
+	case 6751: // P130_PkSystem state sync (11 bytes: int32 userIdx, u8 mode, int32 pts, u16 blueSec)
+	{
+		if (!UAsdaPkSubsystem::IsFeatureEnabled() || Pkt.Body.size() < 11) { break; }
+		const int32 UserIdx = AsdaBytes::RdI32(&Pkt.Body[0]);
+		const uint8 Mode    = Pkt.Body[4];
+		const int32 Pts     = AsdaBytes::RdI32(&Pkt.Body[5]);
+		const uint16 BlueS  = AsdaBytes::RdU16(&Pkt.Body[9]);
+		UGameInstance* GI = GetGameInstance();
+		if (UAsdaPkSubsystem* Pk = GI ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr)
+		{
+			const EAsdaPkMode PkMode = (Mode == 1) ? EAsdaPkMode::Pk : (Mode == 2 ? EAsdaPkMode::Capture : EAsdaPkMode::Peace);
+			if (IsSelfUserIdx(UserIdx))
+			{
+				Pk->SetPkStateFromServer(PkMode, Pts, (float)BlueS);
+				if (UAsdaCharaInfoSubsystem* CI = GI->GetSubsystem<UAsdaCharaInfoSubsystem>()) { CI->RefreshAll(); }
+				if (UAsdaHotbarSubsystem* Hb = GI->GetSubsystem<UAsdaHotbarSubsystem>()) { Hb->RefreshPage(); }
+			}
+			else
+			{
+				Pk->SetRemotePkState(UserIdx, PkMode, Pts, (float)BlueS);
+			}
+		}
+		break;
+	}
 	case OP_DROP_ITEM_MGR_SPAWN_GROUND_ITEM: // 5005 0x138D — батч наземного лута (записи 15б; loot_system_re.md §2)
 	{
 		const std::vector<uint8>& B = Pkt.Body;

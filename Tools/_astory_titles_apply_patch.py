@@ -11,7 +11,7 @@ _astory_titles_apply_patch.py — headless-применение патча им�
 
 Патч готовит `asda_title_merge.py`. Побочных эффектов при импорте нет.
 
-Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_astory_titles_apply_patch.py
+Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_astory_titles_apply_patch.py
 """
 import unreal
 
@@ -24,7 +24,7 @@ def main():
     # ★ 27.09.2026 (itemsdatafix, КРИТ-1): ApplyPatch пишет title_list.csv напрямую, а декод Bin.bbz такие
     #   правки стирает (27.09 откатились 463 ячейки). Переносим результат в ведомость `_value_overlay/title_list.csv`.
     import os, sys
-    sys.path.insert(0, r'@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB')
+    sys.path.insert(0, r'D:\game\Newfolder2\AstoryClient\Tools\ItemDB')
     import build_itemdb_poststep_ledgers as _L
     rc = _L.main(['--table', 'title_list', '--write', '--replace'])
     if rc:

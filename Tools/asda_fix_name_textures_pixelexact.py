@@ -9,7 +9,7 @@
 #   группа UI, sRGB, без стриминга (иначе первый кадр — низкий мип).
 #
 # Печатает свойства ДО и ПОСЛЕ по каждой текстуре. Запуск:
-#   Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_fix_name_textures_pixelexact.py
+#   Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_fix_name_textures_pixelexact.py
 import unreal
 
 EAL = unreal.EditorAssetLibrary

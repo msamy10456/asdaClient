@@ -31,7 +31,7 @@
 #      system/*, Config/*.ini, Saved/Config/<платформа>/*.ini, Saved/*.bin — ChatOpt.bin, AD.bin, Saved/AsdaLogin/* — check.bin,
 #      *.uproject); после прогона — сверка. Изменился/появился/пропал файл → «ЗАПИСАН ФАЙЛ ВЛАДЕЛЬЦА: …», файл восстанавливается
 #      (появившийся — удаляется), код возврата 1. Если во время прогона жил ЧУЖОЙ UnrealEditor (владелец мог сам править настройки),
-#      автоматического восстановления нет — копия «до прогона» кладётся в @@ASTORY_DEV_ROOT@@\_backup\<дата>_selftest_owner_guard\<время>\,
+#      автоматического восстановления нет — копия «до прогона» кладётся в D:\game\Newfolder2\_backup\<дата>_selftest_owner_guard\<время>\,
 #      решает человек.
 #      Журналы (Saved/Logs, %LOCALAPPDATA%/AsdaReborn/*.alog|log — дописываются) стражем не сверяются: это не настройки.
 # КОД ВОЗВРАТА: 0 — пакет дошёл до итога, все ok (с --compare — и всё совпало с эталоном); 1 — есть fail/timeout/skipped,
@@ -169,7 +169,7 @@ def foreign_editors(own_pid=None):
     return pids
 
 
-OWNER_KEEP_ROOT = r"@@ASTORY_DEV_ROOT@@\_backup"   # единый корень бэкапов проекта (копии «до прогона», если восстанавливать нельзя)
+OWNER_KEEP_ROOT = r"D:\game\Newfolder2\_backup"   # единый корень бэкапов проекта (копии «до прогона», если восстанавливать нельзя)
 
 
 def owner_guard_check(before, project_dir, foreign, keep_root=OWNER_KEEP_ROOT):
@@ -374,7 +374,7 @@ def main(argv=None):
     ap.add_argument("--out", default="", help="папка результатов (не задана — временная, удаляется)")
     ap.add_argument("--compare", default="", help="папка эталонных логов <имя>.log")
     ap.add_argument("--suffix", default="", help="суффикс -saveddirsuffix")
-    ap.add_argument("--project", default=r"@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject", help="проект")
+    ap.add_argument("--project", default=r"D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject", help="проект")
     ap.add_argument("--sound", action="store_true", help="★ 08.11.2026: БЕЗ -nosound — звуковое устройство есть (самотест петель asda.SelfTest.SoundLoop)")
     ap.add_argument("--print-cmd", action="store_true", help="только напечатать командную строку")
     ap.add_argument("--pre", action="append", default=[], help="консольная команда ДО пакета (можно несколько), напр. \"asda.SelfTest.SimulateOnline 1\"")

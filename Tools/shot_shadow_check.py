@@ -4,8 +4,8 @@
 # Реальный RHI (без -NullRHI), RDP-safe, паттерн shot_login.py. Тег до/после: env ASDA_SHOT_TAG.
 import unreal, os, glob, shutil
 TAG   = os.environ.get("ASDA_SHOT_TAG", "before")
-OUTD  = r"@@ASTORY_DEV_ROOT_FWD@@/Reports"
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUTD  = r"D:/game/Newfolder2/Reports"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 def log(m): unreal.log("[shot_shadow] " + str(m))
 def clear_ss():
     if os.path.isdir(SSDIR): shutil.rmtree(SSDIR, ignore_errors=True)

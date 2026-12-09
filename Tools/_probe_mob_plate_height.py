@@ -19,7 +19,7 @@ import unreal, struct, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-MOB_LIST = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Mob\Mob_list.bin"
+MOB_LIST = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Mob\Mob_list.bin"
 MAPS = ["/Game/Map/alpen/alpen"]
 PLAYER_LEVEL = 10   # «уровень игрока» для проверки лесенки цвета (в игре берётся из сети)
 HDR, STRIDE = 0x14, 0x110

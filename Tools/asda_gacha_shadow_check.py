@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 # ★ 15.09.2026 (раздел 16): БЫЛО умолчание "/Game/Map/Login" — зонд ставил акторы в боевой уровень логина (свет владельца).
 #   Теперь без GACHA_PROBE_LEVEL=<путь уровня> — явная ошибка; уровень логина — только с ASDA_ALLOW_LOGIN_WRITE=1.
 LEVEL = os.environ.get("GACHA_PROBE_LEVEL", "")

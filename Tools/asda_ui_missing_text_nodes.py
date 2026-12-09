@@ -50,7 +50,7 @@
 # ★ Мышь узлы НЕ ловят (`SelfHitTestInvisible`) — иначе подпись съест клики по кнопке под ней
 #   (законы `selfhittest-vs-hittest-invisible`, `ui-button-hover-click-rule`).
 #
-# Запуск:      run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_missing_text_nodes.py
+# Запуск:      run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_missing_text_nodes.py
 #   сухой:     set ASDA_MISSTXT_DRYRUN=1
 #   подробно:  set ASDA_MISSTXT_VERBOSE=1
 import importlib.util
@@ -62,8 +62,8 @@ import traceback
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 UI_ROOT = "/Game/AsdaAssets/UI"
 TRANS_JSON = os.path.join(HERE, "kor_ru_ui.json")
 

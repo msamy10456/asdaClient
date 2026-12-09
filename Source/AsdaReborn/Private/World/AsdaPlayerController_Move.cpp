@@ -4,6 +4,7 @@
 //   Хвост PvP (принятие, стоп, тик, точка отправки), ход к точке, тик маршрута, сесть/встать, правая кнопка, колесо.
 //   #include — те же, что у AsdaPlayerController.cpp, в том же порядке; общее — AsdaPlayerControllerInternal.h.
 #include "World/AsdaPlayerController.h"
+#include "AsdaPkSubsystem.h"
 #include "AsdaDevConsole.h"   // ★ античит А2: ASDA_DEV_CVAR / ASDA_DEV_CONSOLE — дев-ключи и команды вне Shipping
 #include "Resources/AsdaGameUserSettings.h"   // ★ 19.10.2026: GetCameraTurnScale — чувствительность поворота камеры
 #include "UI/AsdaNoticeColors.h"   // ★ U12 (В1 дедупа №2): эталонные цвета нотисов одной точкой
@@ -274,7 +275,8 @@ void AAsdaPlayerController::PvpAttackTick()
 	if (!Net || !WS || !Ch || !Net->bInGameConnected) { StopPvpAttack(TEXT("нет сети/персонажа")); return; }
 	if (!Tgt || WS->FindUserIdxByActor(Tgt) != PvpTargetUserIdx) { StopPvpAttack(TEXT("цель выбыла")); return; }
 	if (Tgt->IsIncapacitated()) { StopPvpAttack(TEXT("цель мертва")); return; }   // эталон: смерть цели — состояние 5 → 0 (подтип 20)
-	if (!Net->IsSelfPvpOn()) { StopPvpAttack(TEXT("PvP-режим выключен")); return; }
+	const UAsdaPkSubsystem* Pk = UAsdaPkSubsystem::IsFeatureEnabled() ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+	if (!Net->IsSelfPvpOn() && !(Pk && Pk->IsRemoteFlagged(PvpTargetUserIdx))) { StopPvpAttack(TEXT("PvP-режим выключен")); return; }
 	const double Now = FPlatformTime::Seconds();
 	if (!bPvpAccepted)
 	{

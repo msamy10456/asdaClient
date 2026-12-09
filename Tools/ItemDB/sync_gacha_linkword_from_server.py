@@ -20,7 +20,7 @@ sync_gacha_linkword_from_server.py — LinkWordCode семейств призо�
   • приз-коробка с LinkWord сервера 0               → порт := 0 (у сервера семейства нет — окна выбора нет).
   Итог: для КАЖДОГО приза-коробки семейство порта == семейству сервера (проверяется после правки).
 
-КУДА ПИШЕТ (только с --write; бэкап в @@ASTORY_DEV_ROOT@@\_backup\<дата>_data\<путь> с проверкой размера):
+КУДА ПИШЕТ (только с --write; бэкап в D:\game\Newfolder2\_backup\<дата>_data\<путь> с проверкой размера):
   • ведомость `AstoryClient/RawAssets/ItemDB/_value_overlay/item_list.csv` (дописываются строки column=LinkWordCode,
     декодер `Tools/decode_item_db.py` накладывает их на каждом декоде — правка переживает перегенерацию);
   • `RawAssets/Data/ItemDB/item_list.csv` и `.json`: ячейка LinkWordCode и байты DataHex[220:222] (i16 LE);
@@ -49,8 +49,8 @@ import sys
 
 csv.field_size_limit(1 << 30)
 
-ROOT = r'@@ASTORY_DEV_ROOT@@'
-SHARE = '//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2/GameServer/ItemTable_Info/'   # скобки в имени обязательны
+ROOT = r'D:\game\Newfolder2'
+SHARE = '//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2/GameServer/ItemTable_Info/'   # скобки в имени обязательны
 ITEMDB = os.path.join(ROOT, "AstoryClient", 'RawAssets', 'Data', 'ItemDB')
 CSV_P = os.path.join(ITEMDB, 'item_list.csv')
 JSON_P = os.path.join(ITEMDB, 'item_list.json')
@@ -119,7 +119,7 @@ def plan(srv, prizes, by_code):
 
 
 def backup(path, bdir):
-    """Копия файла в bdir/<путь относительно @@ASTORY_DEV_ROOT_ESC@@> с проверкой размера."""
+    """Копия файла в bdir/<путь относительно D:\\game\\Newfolder2> с проверкой размера."""
     rel = os.path.relpath(path, ROOT)
     dst = os.path.join(bdir, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)

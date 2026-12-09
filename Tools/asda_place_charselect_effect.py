@@ -33,7 +33,7 @@ def _load(mod, fn):
 
 EFFECT   = "eft_creation01-a_00"
 LEVEL    = "/Game/Map/Login"
-TEX_SRC  = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/effects/charselect"      # PNG-текстуры (извлечены asda_extract_effect_textures)
+TEX_SRC  = r"D:/game/Newfolder2/Data/Export/effects/charselect"      # PNG-текстуры (извлечены asda_extract_effect_textures)
 TEX_DEST = "/Game/AsdaAssets/Textures/Effects"           # каталог текстур эффектов (правило catalog-all-resources)
 MAT_DEST = "/Game/AsdaAssets/Textures/Effects/Mat"
 MAT_ADD  = "/Game/Effects/M_AsdaEffectAdd"

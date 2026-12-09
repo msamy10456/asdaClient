@@ -129,7 +129,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT_DEFAULT)
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--root", default=os.environ.get("ASDA_ROOT", r"@@ASTORY_DEV_ROOT@@"))
+    ap.add_argument("--root", default=os.environ.get("ASDA_ROOT", r"D:\game\Newfolder2"))
     a = ap.parse_args()
     d = build(a.root)
     print("сборки: %s; имён всего %d, MipLevels==1 везде: %d, конфликтов между сборками: %d"

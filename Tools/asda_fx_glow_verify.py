@@ -18,14 +18,14 @@ import os, glob, shutil, time, json
 
 JEB    = os.environ.get("ASDA_GV_JEB", "ohs_a_co_ma_03")
 ITEM   = int(os.environ.get("ASDA_GV_ITEM", "20600"))
-OUTD   = os.environ.get("ASDA_GV_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_glow_configurator")
+OUTD   = os.environ.get("ASDA_GV_OUTD", r"D:/game/Newfolder2/Reports/fx_glow_configurator")
 RES    = os.environ.get("ASDA_GV_RES", "1280x720")
 DIST   = os.environ.get("ASDA_GV_DIST", "500")
 DROP   = os.environ.get("ASDA_GV_DROP", "120")
 FRAMES = int(os.environ.get("ASDA_GV_FRAMES", "4"))
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 PHASES = [("ov0_a", 0, ITEM), ("ov0_b", 0, ITEM), ("ov1_item", 1, ITEM), ("ov1_noitem", 1, 0), ("ov0_c", 0, ITEM)]
 
 

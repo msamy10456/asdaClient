@@ -41,7 +41,7 @@ import sys
 
 import unreal
 
-PROJECT  = r'@@ASTORY_DEV_ROOT@@\AstoryClient'
+PROJECT  = r'D:\game\Newfolder2\AstoryClient'
 MANIFEST = os.path.join(PROJECT, 'Tools', '_out', 'itemdb_manifest.json')
 CSV_DIR  = os.path.join(PROJECT, 'RawAssets', 'Data', 'ItemDB')
 TMP_DIR  = os.path.join(PROJECT, 'Tools', '_out', 'dt_csv')
@@ -49,7 +49,7 @@ DST_DIR  = '/Game/AsdaAssets/Data/ItemDB'
 # ★ Манифест лежит ВНЕ Content: любой .csv внутри Content движок предлагает импортировать как
 #   DataTable и просит структуру строки — а это не таблица игры, а наша ведомость переноса.
 OVERLAY  = os.path.join(PROJECT, 'RawAssets', 'ItemDB', '_server_union_overlay.csv')
-OUT_JSON = r'@@ASTORY_DEV_ROOT@@\Reports\dt_reimport_union.json'
+OUT_JSON = r'D:\game\Newfolder2\Reports\dt_reimport_union.json'
 
 TABLES = ['item_list', 'booster_list']
 

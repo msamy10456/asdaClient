@@ -25,9 +25,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-NPC_LIST = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude\Data\NPC\npc_list.BIN"   # таблица NPC клиента-эталона
-CONTENT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"                               # для бэкапа .umap
-BACKUP = r"@@ASTORY_DEV_ROOT@@\_backup\2026-11-08_flammio_npc"                          # бэкап до записи
+NPC_LIST = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude\Data\NPC\npc_list.BIN"   # таблица NPC клиента-эталона
+CONTENT = r"D:\game\Newfolder2\AstoryClient\Content"                               # для бэкапа .umap
+BACKUP = r"D:\game\Newfolder2\_backup\2026-11-08_flammio_npc"                          # бэкап до записи
 # Карта UE (имя .mapraw/.TER и уровня) → NPC к добавлению.
 MISSING = {
     "flammio": [7],
@@ -42,7 +42,7 @@ MAP_ID = {"flammio": 7, "alpen": 3, "firewayforest": 16, "inferion": 18, "nightv
 # ★ 09.11.2026 (P119r): серверный файл NPC карты — ТОЛЬКО по NpcServer/ini/MapInfo.ini (NonPlayerInfo_NNN), не по имени папки:
 #   карта 4 (папка alpen_dungeon, Night Valley) = Night_Valley.npc, карта 5 (папка nightvalley, Forgotten Canyon) = LostValley.npc.
 #   Если NPC есть в стоковом файле карты, его тайл и поворот берутся оттуда (их сервер шлёт в 4067), иначе — из npc_list.
-STOCK_NPC = os.path.join(r"@@ASTORY_DEV_ROOT@@", "Donors", "GameServer_stock", "NpcData_Info")
+STOCK_NPC = os.path.join(r"D:\game\Newfolder2", "Donors", "GameServer_stock", "NpcData_Info")
 SERVER_NPC_FILE = {3: "Alpen.npc", 4: "Night_Valley.npc", 5: "LostValley.npc", 7: "Flammio.npc", 16: "firewayforest.npc",
                    18: "Inferion.npc", 23: "^MineWar^.npc"}
 

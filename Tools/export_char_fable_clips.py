@@ -2,7 +2,7 @@
 # export_char_fable_clips.py — МИНИ-glb с клипами персонажа из донора AsdaFableClassic: набор «jump» (ПРЫЖОК и ПЛАВАНИЕ,
 #   anim_235..238) и набор «crouch» (ХОДЬБА ВПРИСЯДКУ, anim_239).
 #
-# ИСТОЧНИК: @@ASTORY_DEV_ROOT@@\Donors\AsdaFableClassic\Data\Character\Motion\CharMotion.baz — клипы ch4_{m|f}_*, которых нет
+# ИСТОЧНИК: D:\game\Newfolder2\Donors\AsdaFableClassic\Data\Character\Motion\CharMotion.baz — клипы ch4_{m|f}_*, которых нет
 #   в основной сборке (Reports/fable_mounts/FABLE_MOUNTS.md, раздел про клипы персонажа). Набор костей у них тот же,
 #   что у основного набора ch4_{m|f} эталона (сверено: 50 костей у m, 54–55 у f, имена совпадают), поэтому скелет/бинд
 #   строятся ТОЧНО как в `export_char_emotions.py` (ref-клип cre_cremmy-a_00_0 и части — из основной сборки).

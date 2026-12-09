@@ -27,7 +27,7 @@
 #   единственный его загрузчик — `CItemManager_LoadPriceTableBin @0x9C4AC0`, и берёт он запись
 #   не отсюда, а из `Data\character\Bin.bbz`. Цены магазина приходят из `item_list`/`sowell_list`.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_npc_shop.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_npc_shop.py
 #   без UE:  python asda_import_npc_shop.py --json-only
 import os as _os
 import re

@@ -38,7 +38,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 DATA = os.path.join(HERE, "data", "ui_widen_windows.json")
-# Бэкап до записи (★ Т3, 11.10.2026): набор `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_widen\<путь от @@ASTORY_DEV_ROOT@@>`
+# Бэкап до записи (★ Т3, 11.10.2026): набор `D:\game\Newfolder2\_backup\<дата запуска>_widen\<путь от D:\game\Newfolder2>`
 #   (`T._ensure_backup` → `asda_headless_tool.backup_file`; была прошитая папка `2026-10-07_widen`). Первый бэкап хранит
 #   состояние до самой первой правки и не перезаписывается; повторная запись того же ассета больше не падает.
 BACKUP_SET = "widen"

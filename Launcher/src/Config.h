@@ -8,7 +8,7 @@
 namespace asda::config {
 
 // Адрес хранилища обновлений
-constexpr const char* kUpdateUrl = "https://@@ASTORY_UPDATE_HOST@@";
+constexpr const char* kUpdateUrl = "https://127.0.0.1";
 // Канал игры и канал самого лаунчера
 constexpr const char* kGameChannel = "alpha";
 constexpr const char* kLauncherChannel = "launcher";
@@ -27,9 +27,9 @@ constexpr const wchar_t* kEacService = L"EasyAntiCheat_EOS";
 // ★ 17.10.2026 Пинг и состояние сервера в верхней полосе окна. Опрашивается GET /status на AsdaId (Caddy → 127.0.0.1:8444):
 //   сервер отвечает из кэша (2 с) по таблице слушающих портов, к LoginManager/GameServer НИКТО не подключается.
 //   Одно HTTPS-соединение держится открытым (keep-alive), поэтому пинг = время запроса без TLS-рукопожатия.
-//   ★ 24.10.2026 (переезд сервера): узел — @@ASTORY_AUTH_HOST@@ (прежний @@ASTORY_DOMAIN@@ смотрит на мёртвый адрес); пины корня
-//   ниже (Let's Encrypt) от имени узла не зависят. @@ASTORY_UPDATE_HOST@@ (обновления) — другой хост, не меняется.
-constexpr const wchar_t* kStatusHost = L"@@ASTORY_AUTH_HOST@@";   // узел AsdaId (тот же, что выдаёт токены EAC)
+//   ★ 24.10.2026 (переезд сервера): узел — 127.0.0.1 (прежний localhost смотрит на мёртвый адрес); пины корня
+//   ниже (Let's Encrypt) от имени узла не зависят. 127.0.0.1 (обновления) — другой хост, не меняется.
+constexpr const wchar_t* kStatusHost = L"127.0.0.1";   // узел AsdaId (тот же, что выдаёт токены EAC)
 constexpr const wchar_t* kStatusPath = L"/status";          // путь проверки
 constexpr unsigned kStatusIntervalMs = 2000;                 // период опроса, пока окно не свёрнуто
 constexpr unsigned kStatusTimeoutMs = 2500;                  // предел каждого этапа запроса (DNS, TCP, отправка, ответ)
@@ -37,8 +37,8 @@ constexpr int kPingGoodMs = 100;                             // меньше —
 constexpr int kPingFairMs = 200;                             // меньше — жёлтый, иначе красный
 
 // ★ 19.10.2026 Выгрузка запечатанных журналов прошлых игровых сессий (Reports/release_logs_2026-10-19/00_SPEC.md):
-//   POST https://@@ASTORY_AUTH_HOST@@/api/v1/ingest, конверт ASLU версии 2; только этот узел, TLS 1.2+ с проверкой сертификата.
-constexpr const wchar_t* kIngestHost = L"@@ASTORY_AUTH_HOST@@";    // приёмник (тот же узел AsdaId, что и /status)
+//   POST https://127.0.0.1/api/v1/ingest, конверт ASLU версии 2; только этот узел, TLS 1.2+ с проверкой сертификата.
+constexpr const wchar_t* kIngestHost = L"127.0.0.1";    // приёмник (тот же узел AsdaId, что и /status)
 constexpr const wchar_t* kIngestPath = L"/api/v1/ingest";    // путь приёмника (Caddy проксирует только POST сюда)
 // ★ ревизия В3: единый срок на файл — лаунчер 50 с < служба 55 с (BodyTimeoutMs) < Caddy 60/70 с
 constexpr unsigned kIngestTimeoutMs = 50000;                 // предел запроса одного файла (DNS+TCP+TLS+тело+ответ)
@@ -56,7 +56,7 @@ constexpr const char* kIngestRootSpki[] = {
 //   ★ Новый ключ (asda_logseal.py keygen --force): дописать сюда и выпустить лаунчер ДО игры с новым ключом.
 //   Подставляет _setup/configure (ASTORY_LOGSEAL_KEY_ID) после `python Tools/asda_logseal.py keygen`. Пока здесь
 //   заглушка или пусто — лаунчер собирается, но ни один журнал не считается своим (выгрузка журналов ничего не шлёт).
-constexpr const char* kLogSealKeyIds[] = {"@@ASTORY_LOGSEAL_KEY_ID@@"};
+constexpr const char* kLogSealKeyIds[] = {"0123456789ABCDEF"};
 constexpr unsigned kIngestMaxPerHour = 6;                    // запросов за скользящий час (лимит приёмника на IP и install)
 constexpr unsigned kIngestMaxPerRun = 4;                     // запросов (= файлов) за один запуск лаунчера
 constexpr const wchar_t* kGameSavedSubdir = L"AsdaReborn\\Saved";   // папка Saved игры под %LOCALAPPDATA%

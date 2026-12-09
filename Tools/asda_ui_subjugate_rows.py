@@ -42,7 +42,7 @@ import asda_ui_widget_common as UWC    # noqa: E402  copy_props
 EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder
 ASSET = "/Game/AsdaAssets/UI/Player_UI/Quest/WBP_Subjugate_WIN"
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content"
 DRYRUN_ENV = "ASDA_SUBJUGATE_DRYRUN"
 TAG = "asda_ui_subjugate_rows"
 BACKUP_SET = "board_client"

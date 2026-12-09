@@ -10,10 +10,10 @@
 #           (game.c:611035-611136): +0 i32 номер тома, +4 i32 id книги-предмета (подтип 210), +8 char[64] имя тома,
 #           +72 i32 флаг (клиентом НЕ читается), +76 i32[30] рыбы (−1 пусто), +196 i32[30] требуемое количество,
 #           +316 i32[4] награды, +332 i32[4] количества наград.
-#   сервер  @@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\Fishing_Info\Fishing_BookInfo.txt (md5 15cb08ae…, == живой, server.md §6.3):
+#   сервер  D:\game\Newfolder2\Donors\GameServer_stock\Fishing_Info\Fishing_BookInfo.txt (md5 15cb08ae…, == живой, server.md §6.3):
 #           первая строка — число строк; строка: idx, тип книги (0/1/2), 30 рыб, 30 требуемых, 4 награды, 4 количества
 #           (загрузчик GS:74200-74420, `fscanf("%s")` + `atol`).
-#   сервер  @@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\ItemTable_Info\item_table.txt — книга-предмет тома: запись с колонкой 17
+#   сервер  D:\game\Newfolder2\Donors\GameServer_stock\ItemTable_Info\item_table.txt — книга-предмет тома: запись с колонкой 17
 #           (ItemDB+27 «класс») == 210 и колонкой 8 (ItemDB+12 «номер книги») == номер тома (`Recv_FishingBookRegist
 #           @0x411720` GS:7748-7759). У томов 5…8 такой записи НЕТ (69682…69685 на сервере — наживка 204).
 #           ★ 09.10.2026 решение владельца: 69682…69685 — книги томов 5…8, как в клиенте; staging сервера —
@@ -63,7 +63,7 @@ import asda_ue_paths as _U      # noqa: E402  ★ дедуп №2 В1 Т20: /Gam
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # AstoryClient
 DATA = os.path.join(ROOT, "RawAssets", "Data")                              # сырьё порта
 BIN_BOOK = os.path.join(DATA, "Fish_collection_data.BIN")                   # клиентская таблица томов
-SRV_DIR = os.path.normpath(os.path.join(ROOT, "..", "Donors", "GameServer_stock"))    # @@ASTORY_DEV_ROOT@@\Donors\GameServer_stock
+SRV_DIR = os.path.normpath(os.path.join(ROOT, "..", "Donors", "GameServer_stock"))    # D:\game\Newfolder2\Donors\GameServer_stock
 SRV_BOOK = os.path.join(SRV_DIR, "Fishing_Info", "Fishing_BookInfo.txt")    # серверная таблица томов
 SRV_ITEMS = os.path.join(SRV_DIR, "ItemTable_Info", "item_table.txt")       # серверная таблица предметов
 # ★ 09.10.2026 (fishbooks_69682): другой файл item_table — переменной ASDA_FISHBOOK_SRV_ITEMS (например, staging-пакет

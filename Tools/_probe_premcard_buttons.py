@@ -5,7 +5,7 @@ import unreal
 EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder
 A = "/Game/AsdaAssets/UI/Player_UI/Premium/WBP_SHELLITEM_STORE_WIN"
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_premcard_buttons.txt"
+OUT = r"D:\game\Newfolder2\Reports\_premcard_buttons.txt"
 
 def walk(w, depth, lines, want):
     if w is None: return

@@ -10,8 +10,8 @@ REM   <лог>.result.json (код выхода UE недостоверен). Д
 REM   chcp 65001 — чтобы маркер с кириллицей дошёл до обёртки целым; прежняя кодовая страница возвращается в конце.
 for /f "tokens=2 delims=:" %%C in ('chcp') do set "ASDA_CP_WAS=%%C"
 chcp 65001 >nul
-set SCRIPT=@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_questtracker_live_check.py
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\headless_asda_questtracker_live_check.log
+set SCRIPT=D:\game\Newfolder2\AstoryClient\Tools\asda_questtracker_live_check.py
+set LOG=D:\game\Newfolder2\Reports\headless_asda_questtracker_live_check.log
 REM ПРЕДЗАПУСК: положить в GameUserSettings.ini сохранённую позицию окна 1800 (имитация
 REM "в прошлой сессии игрок перетащил окно"). Делается ДО старта редактора: GConfig читает
 REM ini один раз при запуске и переписывает секцию при выходе.

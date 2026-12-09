@@ -401,7 +401,7 @@ bool UAsdaSoulGuardSubsystem::TryUseSkill(int32 Row)
 	//   `sub_4742F0` кладёт −1/−1, а `v24` инициализирован нулём).
 	//
 	//   ★★★ ЧТО ПРАВИЛЬНО. Живая серверная таблица
-	//   `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\SkillTable_Info\SoulGuarderSkillTable.txt`
+	//   `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\SkillTable_Info\SoulGuarderSkillTable.txt`
 	//   (54 строки; колонка 5 = поле `+46`, по которому и идёт серверный switch) даёт для
 	//   **1228..1254 → targetSlotType 6** («на моба ИЛИ игрока»), castType 3, range 2..15,
 	//   resourceType 1/3. Клиентский `skill_info.sif` совпадает бит-в-бит (kind 2, subType 2).

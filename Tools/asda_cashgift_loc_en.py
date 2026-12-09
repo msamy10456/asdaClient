@@ -17,8 +17,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-LEDGER = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/data/loc/en/GameText.json"
-CSV_EN = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Text/L10N/en/DT_Loc_GameText_en.csv"
+LEDGER = r"D:/game/Newfolder2/AstoryClient/Tools/data/loc/en/GameText.json"
+CSV_EN = r"D:/game/Newfolder2/AstoryClient/RawAssets/Text/L10N/en/DT_Loc_GameText_en.csv"
 DT_EN = "/Game/AsdaAssets/Text/L10N/en/DT_Loc_GameText_en"
 KEY = "20070"
 MARK = "EN 20070: ГОТОВО"

@@ -11,16 +11,16 @@ REM   <лог>.result.json (код выхода UE недостоверен). Д
 REM   chcp 65001 — чтобы маркер с кириллицей дошёл до обёртки целым; прежняя кодовая страница возвращается в конце.
 for /f "tokens=2 delims=:" %%C in ('chcp') do set "ASDA_CP_WAS=%%C"
 chcp 65001 >nul
-set SCRIPT=@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_multiquest_live_check.py
+set SCRIPT=D:\game\Newfolder2\AstoryClient\Tools\asda_multiquest_live_check.py
 
 echo === Прогон 1: 1920x1200 ===
-set ASDA_MQ_OUT=@@ASTORY_DEV_ROOT_FWD@@/Reports/multiquest_live_1920
-python "%~dp0run_headless_safe.py" "%SCRIPT%" --log "@@ASTORY_DEV_ROOT@@\Reports\headless_asda_multiquest_live_1920.log" --exec-cmds --render-offscreen --res 1920x1200 --marker "[облачко-заданий] PIE остановлен, выходим" %*
+set ASDA_MQ_OUT=D:/game/Newfolder2/Reports/multiquest_live_1920
+python "%~dp0run_headless_safe.py" "%SCRIPT%" --log "D:\game\Newfolder2\Reports\headless_asda_multiquest_live_1920.log" --exec-cmds --render-offscreen --res 1920x1200 --marker "[облачко-заданий] PIE остановлен, выходим" %*
 set RC1=%ERRORLEVEL%
 
 echo === Прогон 2: 1280x720 ===
-set ASDA_MQ_OUT=@@ASTORY_DEV_ROOT_FWD@@/Reports/multiquest_live_1280
-python "%~dp0run_headless_safe.py" "%SCRIPT%" --log "@@ASTORY_DEV_ROOT@@\Reports\headless_asda_multiquest_live_1280.log" --exec-cmds --render-offscreen --res 1280x720 --marker "[облачко-заданий] PIE остановлен, выходим" %*
+set ASDA_MQ_OUT=D:/game/Newfolder2/Reports/multiquest_live_1280
+python "%~dp0run_headless_safe.py" "%SCRIPT%" --log "D:\game\Newfolder2\Reports\headless_asda_multiquest_live_1280.log" --exec-cmds --render-offscreen --res 1280x720 --marker "[облачко-заданий] PIE остановлен, выходим" %*
 set RC2=%ERRORLEVEL%
 if not "%RC1%"=="0" (set RC=%RC1%) else set RC=%RC2%
 chcp %ASDA_CP_WAS% >nul

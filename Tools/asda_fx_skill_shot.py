@@ -16,7 +16,7 @@
 import os, glob, shutil, time, json
 
 TAG    = os.environ.get("ASDA_FXSKILL_TAG", "BEFORE")
-OUTD   = os.environ.get("ASDA_FXSKILL_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_skill")
+OUTD   = os.environ.get("ASDA_FXSKILL_OUTD", r"D:/game/Newfolder2/Reports/fx_skill")
 RES    = os.environ.get("ASDA_FXSKILL_RES", "1280x720")
 DIST   = os.environ.get("ASDA_FXSKILL_DIST", "900")
 DROP   = os.environ.get("ASDA_FXSKILL_DROP", "150")
@@ -25,9 +25,9 @@ PH_DT  = float(os.environ.get("ASDA_FXSKILL_PHASE_DT", "0.6"))
 DELAY  = float(os.environ.get("ASDA_FXSKILL_DELAY", "1.5"))   # от спавна до первой фазы, с (одноразовым эффектам — 0.1…0.3)
 JEBS   = [x.strip() for x in os.environ.get(
     "ASDA_FXSKILL_JEBS", "eff_1_char_05_sspee01-a_00").split(";") if x.strip()]
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 
 
 def main():

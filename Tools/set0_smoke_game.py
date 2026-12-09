@@ -95,7 +95,7 @@ def main():
         if n == 600:
             d = st["dt"][-200:]
             log("frame ms avg=%.2f (200 кадров)" % (1000.0 * sum(d) / max(1, len(d))))
-            for f in glob.glob(r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/**/*.png", recursive=True):
+            for f in glob.glob(r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/**/*.png", recursive=True):
                 log("PNG: %s %d" % (f, os.path.getsize(f)))
             log("ЗАВЕРШЕНО")
             cc("quit")

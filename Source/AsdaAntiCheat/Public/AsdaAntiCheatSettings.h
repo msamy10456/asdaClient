@@ -16,7 +16,7 @@ class ASDAANTICHEAT_API UAsdaAntiCheatSettings : public UDeveloperSettings
 public:
 	// База сервиса входа AsdaId (POST {AuthBaseUrl}/token, /refresh). В Shipping — только https://.
 	UPROPERTY(config, EditAnywhere, Category = "AsdaId")
-	FString AuthBaseUrl = TEXT("https://@@ASTORY_AUTH_HOST@@");
+	FString AuthBaseUrl = TEXT("https://127.0.0.1");
 
 	// Порт сайдкара EAC (TCP, AsdaSecure под-сервер Eac=4) на хосте LoginManager.
 	UPROPERTY(config, EditAnywhere, Category = "Sidecar")

@@ -7,7 +7,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import asda_maps as _MAPS
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 MAP = os.environ.get("ASDA_MAP", "alpen")
-OUT = os.environ.get("ASDA_CAP_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/sky_capture.png")
+OUT = os.environ.get("ASDA_CAP_OUT", r"D:/game/Newfolder2/Reports/sky_capture.png")
 PITCH = float(os.environ.get("ASDA_CAP_PITCH", "18"))
 YAW   = float(os.environ.get("ASDA_CAP_YAW", "0"))
 _asset = _MAPS.map_asset_name  # ★ единый санитайзер имени карты (asda_maps.map_asset_name)

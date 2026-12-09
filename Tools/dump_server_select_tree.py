@@ -5,7 +5,7 @@
 # а не по догадкам об именах (правило full-structural-analysis).
 import unreal, os
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\umg_server_select_tree.txt"
+OUT = r"D:\game\Newfolder2\Reports\umg_server_select_tree.txt"
 WBP = "/Game/AsdaAssets/UI/Login/WBP_SERVER_SELECT_WIN"
 
 def log(m): unreal.log("[dump-tree] " + str(m))

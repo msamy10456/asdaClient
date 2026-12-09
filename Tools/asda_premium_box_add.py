@@ -46,7 +46,7 @@ asda_premium_box_add.py — ОДНА КОМАНДА на «предмет ×N в
                                                                    цена по одной, отказ при чужой цене, корзина CRT8
   python asda_premium_box_add.py verify-live                     — перечитать стойку по SSH и прогнать стенд
   Выкладка сервера — `AstoryServer/Patches/AsdaPatch/tools/deploy_premium_boxes.py` (через restart_stack.py, координатор).
-Шару \\@@ASTORY_SERVER_HOSTNAME@@ не трогает. Модуль без побочных эффектов при импорте.
+Шару \\DESKTOP-JR1PC97 не трогает. Модуль без побочных эффектов при импорте.
 """
 import argparse
 import csv
@@ -64,7 +64,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))                               
 sys.path.insert(0, HERE)
 import asda_paths as _P                                                            # noqa: E402
 
-PORT = _P.PORT_DIR                                                                 # @@ASTORY_DEV_ROOT@@\port
+PORT = _P.PORT_DIR                                                                 # D:\game\Newfolder2\port
 UPROJ = os.path.join(PORT, "AstoryClient")                                           # проект UE
 ITEMDB_LIVE = os.path.join(UPROJ, "RawAssets", "Data", "ItemDB")                  # боевые CSV ItemDB
 TAIL_DIR = os.path.join(UPROJ, "RawAssets", "ItemDB", "_tail_append")             # ведомости хвоста decode_item_db
@@ -85,9 +85,9 @@ SRC_PREFIX = "premium_box:"                                                     
 ITEM_FIRST = 20551                    # g_ItemCodeFirst / sub_532A90
 TPL_CODE = 76467                      # образец коробки (как у asda_fable_mounts_boxes.py): 11/200, CategoryFlag 3, проверенный путь
 SRV_TABLES = ("item_table.txt", "SowelCombine.txt", "PackageItem_Table.txt", "SellItemTable.txt")
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"
+SSH_HOST = "Administrator@127.0.0.1"
+SRV_ROOT = "D:/game/Newfolder2/ASDA/Working_ASDA/v2"
 I16_MAX = 32767                        # кол-во пары пакета (__int16) и вес стопки (i16 / SMALLINT БД)
 
 DT = {   # DT-ассет → (новый CSV, имя файла в бэкапе, ось «строк»: ключ строки DT)
@@ -742,7 +742,7 @@ def _run(argv, cwd=None, env=None, timeout=3600):
 
 
 def _backup(paths, bdir):
-    """Бэкап файлов в bdir/<путь от @@ASTORY_DEV_ROOT_ESC@@> со сверкой размера; существующий бэкап не перезаписывается."""
+    """Бэкап файлов в bdir/<путь от D:\\game\\Newfolder2> со сверкой размера; существующий бэкап не перезаписывается."""
     for src in paths:
         dst = os.path.join(bdir, os.path.relpath(src, os.path.dirname(PORT)))
         os.makedirs(os.path.dirname(dst), exist_ok=True)

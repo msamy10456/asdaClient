@@ -70,7 +70,7 @@ namespace AsdaServerAddrTest
 			{ TEXT("localhost"),       true  },
 			{ TEXT("198.51.100.177"),  false },   // публичный — как есть
 			{ TEXT("198.51.100.250"),  false },
-			{ TEXT("@@ASTORY_AUTH_HOST@@"),  false },   // имя — как есть
+			{ TEXT("127.0.0.1"),  false },   // имя — как есть
 			{ TEXT("192.168.10.700"),  false },   // не IPv4-литерал — имя, как есть
 			{ TEXT("192.168.10"),      false },
 		};
@@ -174,7 +174,7 @@ namespace AsdaServerAddrTest
 		const double Ms = (FPlatformTime::Seconds() - T0) * 1000.0;
 		R.Expect(b && !Ip.IsEmpty() && !AsdaServerAddr::IsNonPublicHost(Ip),
 			FString::Printf(TEXT("E резолв '%s' → '%s' за %.0f мс (IPv4, не частный)"), *Domain(), *Ip, Ms));
-		UE_LOG(LogAsdaServerAddrTest, Log, TEXT("АДРЕС-СЕРВЕРА инфо: A-запись %s = %s (публичная по DNS — @@ASTORY_SERVER_WAN_IP@@ (с 24.10.2026); иное значение даёт локальный DNS/прокси машины)"),
+		UE_LOG(LogAsdaServerAddrTest, Log, TEXT("АДРЕС-СЕРВЕРА инфо: A-запись %s = %s (публичная по DNS — 127.0.0.1 (с 24.10.2026); иное значение даёт локальный DNS/прокси машины)"),
 			*Domain(), *Ip);
 		FString Ip2;
 		const double T1 = FPlatformTime::Seconds();

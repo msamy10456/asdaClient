@@ -26,7 +26,7 @@
 #   Каждый набор правок (4 плана полосы; цепочка групп зоны) применяется ТОЛЬКО если текущие значения
 #   узлов совпадают со «старой» раскладкой импортёра. Иначе узел мог править владелец — набор
 #   НЕ трогается и уходит в список «осмотреть». Уже исправленный набор (текущее = новое) — пропуск.
-#   Перед сохранением: (а) бэкап ассета снимается шагом в `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_scroll_fix\` со сверкой md5
+#   Перед сохранением: (а) бэкап ассета снимается шагом в `D:\game\Newfolder2\_backup\<дата запуска>_scroll_fix\` со сверкой md5
 #   (`asda_headless_tool.backup_file`, ★ Т3 11.10.2026; копия уже есть — исходник до первой правки, не трогается); (б) полный дамп до/после: изменились ровно
 #   перечисленные узлы и только поле `off(...)`, обрезка проверяется чтением обратно.
 #
@@ -55,10 +55,10 @@ import asda_jui_parse as J  # noqa: E402
 import asda_headless_tool as HT  # noqa: E402  ★ Т3 (11.10.2026): единая резервная копия `backup_file`
 
 EPS = 0.05
-INI = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui\gamemain_loc.ini"      # тот же файл, что берёт импортёр (`_ini_of`)
-PROJECT_CONTENT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
-BACKUP_SET = "scroll_fix"   # ★ Т3: набор `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_scroll_fix` (была прошитая папка 2026-09-19_scroll_fix)
-AREA_ROOT = r"@@ASTORY_DEV_ROOT@@"
+INI = r"D:\game\Newfolder2\Data\Decoded\jui\gamemain_loc.ini"      # тот же файл, что берёт импортёр (`_ini_of`)
+PROJECT_CONTENT = r"D:\game\Newfolder2\AstoryClient\Content"
+BACKUP_SET = "scroll_fix"   # ★ Т3: набор `D:\game\Newfolder2\_backup\<дата запуска>_scroll_fix` (была прошитая папка 2026-09-19_scroll_fix)
+AREA_ROOT = r"D:\game\Newfolder2"
 
 # Окна (корни класса gamemain) → ассет. Список — результат перечня по данным (см. `plan_all`).
 ASSETS = {

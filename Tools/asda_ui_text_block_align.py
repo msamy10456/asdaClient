@@ -83,12 +83,12 @@ if _uwc_os.path.dirname(_uwc_os.path.abspath(__file__)) not in _uwc_sys.path:
     _uwc_sys.path.insert(0, _uwc_os.path.dirname(_uwc_os.path.abspath(__file__)))
 import asda_ui_widget_common as _UWC   # noqa: E402
 
-# Бэкап ДО записи (★ Т3, 11.10.2026): набор `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_craft_assets\<путь от @@ASTORY_DEV_ROOT@@>`
+# Бэкап ДО записи (★ Т3, 11.10.2026): набор `D:\game\Newfolder2\_backup\<дата запуска>_craft_assets\<путь от D:\game\Newfolder2>`
 #   через `HT.backup_file` (была прошитая дата `2026-09-26_craft_assets`).
 BACKUP_SET = "craft_assets"
-AREA_ROOT = r"@@ASTORY_DEV_ROOT@@"
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
+AREA_ROOT = r"D:\game\Newfolder2"
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
 
 # Окна ремесла: IDNum окна .JUI → ассет. Под-окна 77100/77200 импортёр кладёт в ассет окна 77000.
 WINDOWS = {
@@ -460,7 +460,7 @@ def _asset_file(path):
 
 def _ensure_backup(path, set_name=BACKUP_SET, set_dir=None, verify="size"):
     """Бэкап ассета `/Game/…` ДО записи — общая `asda_headless_tool.backup_file` (★ Т3, 11.10.2026).
-    set_name — имя набора (`<дата запуска>_<set_name>` в @@ASTORY_DEV_ROOT_ESC@@\\_backup); set_dir — готовая папка набора из
+    set_name — имя набора (`<дата запуска>_<set_name>` в D:\\game\\Newfolder2\\_backup); set_dir — готовая папка набора из
     переменной окружения шага (переопределение, None — нет); verify — "size"/"md5". Копия уже есть — НЕ перезаписывается
     и повторный запуск НЕ роняет (прежде несовпадение размера после первой записи давало исключение); нет файла
     ассета — исключение. Возвращает путь копии."""

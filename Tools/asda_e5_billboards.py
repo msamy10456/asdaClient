@@ -16,8 +16,8 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 import asda_mapraw as _MR
 
-RAW_DEFAULT = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps"
-OUT_DEFAULT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/e5b_billboards.md"
+RAW_DEFAULT = r"D:/game/Newfolder2/Data/Export/maps"
+OUT_DEFAULT = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/e5b_billboards.md"
 
 
 def read_models(path):

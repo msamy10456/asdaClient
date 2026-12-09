@@ -36,8 +36,8 @@
 #   ASDA_TEX_ALLOW_DUP=1.
 import os, sys
 
-RAW_ROOT  = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures"
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"   # ★ 06.10.2026: /Game на диске — для сухого прогона вне UE
+RAW_ROOT  = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures"
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content"   # ★ 06.10.2026: /Game на диске — для сухого прогона вне UE
 ASSET_ROOT = "/Game/AsdaAssets"
 EXTS = (".png", ".bmp", ".tga", ".jpg")  # .dds сконвертированы в .png (asda_dds_to_png.py); UE PNG жрёт нативно
 PURGE_FIRST = False  # инкрементально (зайдут только новые: Char/Mob). True = снести всё и переимпортировать

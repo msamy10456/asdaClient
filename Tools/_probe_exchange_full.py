@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_jui_parse as P
 
 ASSET = "/Game/AsdaAssets/UI/Player_UI/Trade/WBP_EXCHANGE_WIN"
-JUI = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui\gamemain_jui.ini"
+JUI = r"D:\game\Newfolder2\Data\Decoded\jui\gamemain_jui.ini"
 
 
 def log(m):

@@ -6,7 +6,7 @@
 #   слоты и секции мешей. Login.umap только загружается, НЕ сохраняется.
 import os, json
 
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_shadows/probe_backdrop_materials.json")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:/game/Newfolder2/Reports/backdrop_shadows/probe_backdrop_materials.json")
 
 
 def main():

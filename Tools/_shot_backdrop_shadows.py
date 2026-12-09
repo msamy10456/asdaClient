@@ -11,9 +11,9 @@
 #          --log Reports/backdrop_shadows/game.log --env ASDA_BDS_TAG=run1
 import os, glob, json, shutil
 
-OUTD = os.environ.get("ASDA_BDS_DIR", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_shadows")
+OUTD = os.environ.get("ASDA_BDS_DIR", r"D:/game/Newfolder2/Reports/backdrop_shadows")
 TAG = os.environ.get("ASDA_BDS_TAG", "run1")
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 SETTLE = int(os.environ.get("ASDA_BDS_SETTLE", "300"))
 CVARS_I = ["r.Shadow.Virtual.Enable", "r.Shadow.CSM.MaxCascades", "sg.ShadowQuality", "r.ShadowQuality",
            "r.Nanite", "r.DynamicGlobalIlluminationMethod", "r.DistanceFieldShadowing", "r.ContactShadows",

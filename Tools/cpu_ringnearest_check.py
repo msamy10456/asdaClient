@@ -18,7 +18,7 @@ import os, json
 
 import unreal
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
 TAG = os.environ.get("ASDA_RING_TAG", "ring")
 MAP = os.environ.get("ASDA_RING_MAP", "/Game/Map/alpen/alpen")
 WARM_SEC = float(os.environ.get("ASDA_RING_WARM", "10"))

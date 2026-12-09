@@ -79,7 +79,7 @@ scal = _MG.scalar_param   # ScalarParameter nm=v в (x, y) графа m (общ�
 MPC_NORMALS = "/Game/Materials/MPC_AsdaNormals"
 NS_DEFAULT_NORMAL = "/Engine/EngineMaterials/DefaultNormal"
 NS_DEFAULT_RE = "/Game/Materials/T_NS_DefaultRE"
-NS_DEFAULT_RE_PNG = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Textures/_NormalStudio/T_NS_DefaultRE.png"
+NS_DEFAULT_RE_PNG = r"D:/game/Newfolder2/AstoryClient/RawAssets/Textures/_NormalStudio/T_NS_DefaultRE.png"
 NS_DEFAULT_C = "/Engine/EngineResources/DefaultTexture"
 NS_HASMAPS_DEFAULT = 0.0        # слот без карт остаётся прежним
 NS_CLASS_STRENGTH_DEFAULT = 1.0 # класс силы задаёт MIC (ue_apply_maps_to_materials.py); 1 = без ослабления

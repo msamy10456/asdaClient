@@ -13,7 +13,7 @@ ASSETS = [a.strip() for a in os.environ.get("ASDA_PROBE_ASSETS", "").split(",") 
     "/Game/AsdaAssets/UI/Player_UI/Craft/WBP_Item_Upgrade_Win",
     "/Game/AsdaAssets/UI/Player_UI/Craft/WBP_Get_UpgradeOtion",
 ]
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT@@\Reports\gear_upgrade\_itemupgrade_wbp_tree.txt")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:\game\Newfolder2\Reports\gear_upgrade\_itemupgrade_wbp_tree.txt")
 
 
 def _geo(w, unreal):

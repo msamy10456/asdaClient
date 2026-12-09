@@ -8,7 +8,7 @@
 #      СТАТИЧЕСКИЕ, меняются только при смене major-версии (флаг --rotate-keys) — иначе каждый патч перешифровывает
 #      весь ucas и дельта-обновление лаунчера качает 5,4 ГБ (Reports/updater/00_OPTIONS.md).
 #   3. RunUAT BuildCookRun Shipping -nodebuginfo — команда из gen_build_crypto.UAT_CMD (`--print-uat`), архив в
-#      @@ASTORY_DEV_ROOT@@\Build\EAC\<ГГГГ-ММ-ДД>[_ЧЧММ]; корень игры = <архив>\Windows.
+#      D:\game\Newfolder2\Build\EAC\<ГГГГ-ММ-ДД>[_ЧЧММ]; корень игры = <архив>\Windows.
 #   4. DLL EOS: AsdaReborn\Binaries\Win64\AsdaEOS\EOSSDK-Win64-Shipping.dll (ред. 3 клиента, E1-17) — есть, md5 = копия
 #      SDK, и exe содержит имя подпапки (модуль грузит DLL полным путём <папка exe>\AsdaEOS\…).
 #   5. dist тулкита EOS_AntiCheatTools-win32-x64-2.3.0.zip: dist\start_protected_game.exe → корень игры под именем
@@ -62,7 +62,7 @@
 #
 # ЗАПУСК (обычный python; закон tools-no-import-side-effects — при импорте ничего не делает):
 #   python Tools/eac_package.py                      — auto от latest.json
-#   python Tools/eac_package.py --base @@ASTORY_DEV_ROOT@@\Build\EAC\2026-10-16\Windows   — auto от указанной базы
+#   python Tools/eac_package.py --base D:\game\Newfolder2\Build\EAC\2026-10-16\Windows   — auto от указанной базы
 #   python Tools/eac_package.py --dry-run            — только «что изменилось и какой режим»
 #   python Tools/eac_package.py --code-only --base … — принудительно быстрый режим (= --mode code)
 #   python Tools/eac_package.py --mode iterate|skipcook|full   — принудительно; --rotate-keys — новые ключи (только major)

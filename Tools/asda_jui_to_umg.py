@@ -560,7 +560,7 @@ def _script_main():
     (закон [[tools-no-import-side-effects]])."""
     global NO_BOXM, NO_UV
     # путь к парсеру (тот же каталог Tools)
-    _HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools"
+    _HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else r"D:\game\Newfolder2\AstoryClient\Tools"
     if _HERE not in sys.path:
         sys.path.insert(0, _HERE)
     NO_UV   = unreal.Box2D(unreal.Vector2D(0,0), unreal.Vector2D(0,0))

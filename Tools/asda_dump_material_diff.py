@@ -12,8 +12,8 @@ MEL = unreal.MaterialEditingLibrary
 
 args = [a for a in sys.argv if not a.lower().endswith(".py")]
 NAMES = args[:2] if len(args) >= 2 else ["M_AsdaObjectLit", "M_AsdaCharLit"]
-OUT_TXT = r"@@ASTORY_DEV_ROOT@@\Reports\material_master_diff.txt"
-OUT_JSON = r"@@ASTORY_DEV_ROOT@@\Reports\material_master_diff.json"
+OUT_TXT = r"D:\game\Newfolder2\Reports\material_master_diff.txt"
+OUT_JSON = r"D:\game\Newfolder2\Reports\material_master_diff.json"
 
 # MaterialProperty-входы (ТОЛЬКО реальные пины; MP_MATERIAL_ATTRIBUTES/MP_CUSTOM_OUTPUT/MP_MAX
 #   роняют UnrealEditor-MaterialEditor.dll при запросе входа — крэш не ловится try/except)

@@ -3,7 +3,7 @@
 # Запуск БЕЗ -NullRHI (нужен реальный RHI/DX11). env ASDA_MAP (по умолч alpen), ASDA_SHOT (путь png).
 import os, sys, unreal
 MAP = os.environ.get("ASDA_MAP", "alpen")
-OUT = os.environ.get("ASDA_SHOT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/ue_%s.png" % MAP)
+OUT = os.environ.get("ASDA_SHOT", r"D:/game/Newfolder2/Reports/ue_%s.png" % MAP)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 # bounds по всем акторам

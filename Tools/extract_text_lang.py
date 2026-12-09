@@ -45,9 +45,9 @@ ITEMDB = os.path.join(RAW, "Data", "ItemDB")
 # Исходники loose-таблиц `FAsdaText::Get` и GameText.
 TEXT = os.path.join(RAW, "Text")
 # Готовые читатели клиентов и цепочки источников (этап исследования multilang).
-ML_SCRIPTS = r"@@ASTORY_DEV_ROOT@@\Reports\owner_1009\multilang\scripts"
+ML_SCRIPTS = r"D:\game\Newfolder2\Reports\owner_1009\multilang\scripts"
 # EN для Tutorial_middle_category (этап 0; оригинал корейский во всех клиентах).
-STAGE0_TUTORIAL_MC = r"@@ASTORY_DEV_ROOT@@\Reports\owner_1009\multilang\stage0\tutorial_middle_category.tsv"
+STAGE0_TUTORIAL_MC = r"D:\game\Newfolder2\Reports\owner_1009\multilang\stage0\tutorial_middle_category.tsv"
 # Генерированный исходник DT_NpcNames / DT_MobNames (RowName: NpcId / строка Mob list).
 GEN_NPCNAMES = os.path.join(TOOLS, "generated", "DT_NpcNames.csv")
 GEN_MOBNAMES = os.path.join(TOOLS, "generated", "DT_MobNames.csv")
@@ -69,7 +69,7 @@ def _libs():
         with contextlib.redirect_stdout(io.StringIO()):
             import ml_common as M                 # noqa: E402
             import build_coverage as BC           # noqa: E402
-            import decode_item_db as D            # noqa: E402  (подтянут ml_common из @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB)
+            import decode_item_db as D            # noqa: E402  (подтянут ml_common из D:\game\Newfolder2\AstoryClient\Tools\ItemDB)
             import asda_import_war_shop as WS     # noqa: E402  (parse_rank — CampWar_HonorTable.BIN)
             import items_common as IC             # noqa: E402  (load_tooltip — полная расшифровка описаний)
         _L.update(M=M, BC=BC, D=D, WS=WS, IC=IC)

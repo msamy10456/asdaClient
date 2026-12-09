@@ -20,7 +20,7 @@ VEH_DIR = os.path.abspath(os.path.join(HERE, "..", "RawAssets", "Models", "Vehic
 SIT_GLB = {gdr: os.path.abspath(os.path.join(HERE, "..", "RawAssets", "Models", "Skeletal", "Characters", "sit",
                                              "ch1_%s_cremmy_preview.glb" % gdr)) for gdr in ("m", "f")}
 CSV = os.path.abspath(os.path.join(HERE, "_out", "dt_csv", "special_itemlist.csv"))
-REP = r"@@ASTORY_DEV_ROOT@@\Reports\mount_anim_phase_check.md"
+REP = r"D:\game\Newfolder2\Reports\mount_anim_phase_check.md"
 
 spec = importlib.util.spec_from_file_location("S", os.path.join(HERE, "asda_skinned_to_gltf.py"))
 S = importlib.util.module_from_spec(spec); sys.modules["S"] = S; spec.loader.exec_module(S)

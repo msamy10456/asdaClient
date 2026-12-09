@@ -16,7 +16,7 @@
 # ПОРЯДОК: сборка .glb (asda_build_npc_fixed / asda_build_mob_fixed / ASDA_MODEL_CATS=Mob
 #   asda_build_models) → ЭТОТ скрипт → он сам довяжет текстуры и мастера.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_reimport_npc_mob_split.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_reimport_npc_mob_split.py
 #   ASDA_ONLY_ROOTS=NPC,MobSkel,Mob — ограничить корни;  ASDA_LIST_ONLY=1 — только показать список.
 import os
 import sys as _sys

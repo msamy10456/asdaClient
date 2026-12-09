@@ -14,9 +14,9 @@ MD5-префикс записи пересчитывается (проверяе
 """
 import os, io, struct, zipfile, hashlib, shutil, sys
 
-CLIENT_BBZ = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
-FANTA_DIR  = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked\tables_fanta\data\Character"
-REPORTS    = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports"
+CLIENT_BBZ = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
+FANTA_DIR  = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked\tables_fanta\data\Character"
+REPORTS    = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports"
 
 # entry -> (dstStride, dstMd5, dstDelta, srcStride, srcMd5, srcDelta, srcEncrypted, поля)
 # *Delta — сколько вычесть из сырого DWORD-ключа, чтобы получить ID (поле кода тоже шифровано).

@@ -6,7 +6,7 @@
 #   Правильный путь — layout_data.offsets (FAnchorData).
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_party_real_dump.txt"
+OUT = r"D:\game\Newfolder2\Reports\_party_real_dump.txt"
 ASSET = "/Game/AsdaAssets/UI/Player_UI/Social/WBP_PARTY_WIN.WBP_PARTY_WIN"
 WANT_PREFIX = ("RootCanvas", "Party_CBase", "Party_CBg", "Party_LBase", "Party_RBase",
                "Party_RbaseW", "Party_LBg", "Party_RBg", "PARTY_WIN00", "Partyer_LBase00",

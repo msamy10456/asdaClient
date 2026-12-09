@@ -25,10 +25,10 @@ replace_all_assets.py — массовая замена РЕСУРСОВ (тек
 """
 import os, io, sys, shutil, zipfile
 
-CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
-FANTA = r"@@ASTORY_DEV_ROOT@@\Donors\Fantazium"
-BACKUP = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked\backup_assets"
-REPORT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\replace_all_assets.txt"
+CLIENT = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
+FANTA = r"D:\game\Newfolder2\Donors\Fantazium"
+BACKUP = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked\backup_assets"
+REPORT = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\replace_all_assets.txt"
 
 ASSET_EXT = {".tex", ".dds", ".tga", ".png", ".bmp", ".jpg",
              ".jbm", ".jbb", ".jeb", ".jet", ".jem",

@@ -22,7 +22,7 @@ import time
 
 TAG = os.environ.get("ASDA_SG_TAG", "before")
 MAPTAG = os.environ.get("ASDA_SG_MAP", "map")
-OUTD = os.environ.get("ASDA_SG_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/skillglow_1104/frames")
+OUTD = os.environ.get("ASDA_SG_OUT", r"D:/game/Newfolder2/Reports/skillglow_1104/frames")
 RES = os.environ.get("ASDA_SG_RES", "1280x720")
 DIST = os.environ.get("ASDA_SG_DIST", "700")
 DROP = os.environ.get("ASDA_SG_DROP", "150")
@@ -37,9 +37,9 @@ JEBS = [x.strip() for x in os.environ.get("ASDA_SG_JEBS", ";".join([
     "mon_5mareadamstun_ac_00",              # площадное оглушение моба, ×2.5
     "sb_md_eff_oh_h_01_00",                 # навык Хранителя (призванный), ×3
 ])).split(";") if x.strip()]
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 
 
 def main():

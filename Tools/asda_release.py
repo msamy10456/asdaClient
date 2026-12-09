@@ -2,7 +2,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # asda_release.py — ★ ВЫПУСК ОБНОВЛЕНИЙ КЛИЕНТА ОДНОЙ КОМАНДОЙ (17.10.2026, система обновлений, волна 2).
 #
-# Формат — @@ASTORY_DEV_ROOT@@\Reports\updater\FORMAT_v1.md; общий код — Tools/asda_update_format.py.
+# Формат — D:\game\Newfolder2\Reports\updater\FORMAT_v1.md; общий код — Tools/asda_update_format.py.
 # Хранилище по умолчанию — Releases/ (решение владельца 16.10: все выпуски локально, в Perforce;
 # на сервере — только текущая и прошлая версия, см. publish-set).
 #
@@ -28,7 +28,7 @@
 #                                                              → version
 #   python Tools/asda_release.py status                      — текущая версия канала и история
 #   python Tools/asda_release.py upload [--dry-run] [--no-prune] [--keep 2]
-#                                                            — ★ волна 3: выкладка publish-set на @@ASTORY_UPDATE_HOST@@
+#                                                            — ★ волна 3: выкладка publish-set на 127.0.0.1
 #                                                              по SFTP (пользователь asdaupd, chroot, ключ
 #                                                              %USERPROFILE%\.ssh\asdaupd_upload): недостающие данные
 #                                                              (имя.tmp → rename) → root.pub → keyring → channel →
@@ -80,10 +80,10 @@ CDC_FILE_MAX = 2 << 30
 KEYRING_EXPIRES_DAYS = 365
 # Сервер обновлений (волна 3): SSH-хост выкладки, SFTP-пользователь (chroot), корень сайта внутри chroot, адрес.
 #   Значения — из _setup\configure (заглушки @@ASTORY_UPDATE_SSH_*@@); пока не заменены, выкладка отказывает с подсказкой.
-UPLOAD_HOST = "@@ASTORY_UPDATE_SSH_HOST@@"
-UPLOAD_USER = "@@ASTORY_UPDATE_SSH_USER@@"
-UPLOAD_ROOT = "@@ASTORY_UPDATE_SSH_ROOT@@"
-UPLOAD_URL = "https://@@ASTORY_UPDATE_HOST@@"
+UPLOAD_HOST = "127.0.0.1"
+UPLOAD_USER = "asdaupd"
+UPLOAD_ROOT = "/www"
+UPLOAD_URL = "https://127.0.0.1"
 # Ключ выкладки (только SFTP в свою папку; подлинность обновлений даёт подпись Ed25519, не этот ключ)
 UPLOAD_KEY = os.path.join(os.path.expanduser("~"), ".ssh", "asdaupd_upload")
 # Каталоги данных на сервере, которыми управляет выкладка (прочее не трогается)

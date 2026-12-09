@@ -34,7 +34,7 @@
 #   `MaterialEditingLibrary.set_material_instance_parent()` НЕ помечает пакет грязным ⇒ без
 #   `mic.modify()` + `save_loaded_asset(mic, False)` правка теряется при выходе из редактора.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_rollback_blend.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_rollback_blend.py
 #   env ASDA_BLEND_DRY=1 — только посчитать и напечатать, ничего не сохранять.
 
 import os

@@ -31,7 +31,7 @@
 import argparse, json, math, os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOG_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_map_regress"
+LOG_DIR = r"D:/game/Newfolder2/Reports/fx_map_regress"
 DET_TYPES = {0xE, 0xB, 0x18, 0x11, 0x12, 0x1F}
 TOL = 1.0
 

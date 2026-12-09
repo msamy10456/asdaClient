@@ -21,7 +21,7 @@ import asda_mapraw as _MR
 import asda_maps as _MAPS
 
 MAP = os.environ.get("ASDA_MAP", "alpen")
-RAW = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 SAMPLE = int(os.environ.get("ASDA_SAMPLE", "0"))        # >0 = только первые N моделей
 ASSET = _MAPS.map_asset_name(MAP)
 ROOT = "/Game/Map/" + ASSET

@@ -28,13 +28,13 @@
 #   PetIncubateRate 2/2, Petdetailevotable 9/9) — расходится только эта.
 #   Поэтому в таблицу кладутся ОБА набора: колонки файла (Thr1..Thr4) и четыре dword'а так, как
 #   их реально кладёт загрузчик (ServerD0..ServerD3 — воспроизведён поток токенов).
-#   ⚠ На ЖИВОМ образе файл не проверен (\\@@ASTORY_SERVER_HOSTNAME@@\h\ASDA\Working_ASDA\v2 недоступен).
+#   ⚠ На ЖИВОМ образе файл не проверен (\\DESKTOP-JR1PC97\h\ASDA\Working_ASDA\v2 недоступен).
 #
 # ★ ПРАВИЛО tools-no-import-side-effects: при импорте модуль НИЧЕГО не делает. Вся работа —
 #   в main(), который зовётся только из-под `__main__`.
 #
 # Запуск:
-#   headless UE:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_pet_server_tables.py
+#   headless UE:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_pet_server_tables.py
 #   без UE:       python asda_import_pet_server_tables.py --json-only
 #   сверка:       python asda_import_pet_server_tables.py --verify
 import json
@@ -72,7 +72,7 @@ def _utf8_console():
 
 def _srv_dir():
     """Каталог серверных пет-таблиц. ★ дедуп №2 В2 Т7 (закон server-live-path): ЖИВОЙ сервер, если доступен
-    (`asda_server_txt.LIVE_GAMESERVER`, только чтение); иначе локальная копия «@@ASTORY_DEV_ROOT_FWD@@/Donors/GameServer_stock».
+    (`asda_server_txt.LIVE_GAMESERVER`, только чтение); иначе локальная копия «D:/game/Newfolder2/Donors/GameServer_stock».
     11.10.2026 все пять файлов на живом и в копии побайтно равны (md5), поэтому вывод не меняется."""
     _paths()                                    # путь Tools в sys.path — при первом обращении, не при импорте
     import asda_server_txt as _ST

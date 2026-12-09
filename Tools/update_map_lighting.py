@@ -18,7 +18,7 @@ import asda_maps as _MAPS                                  # ★ единый с
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 
 MAP_NAME = os.environ.get("ASDA_MAP", "alpen")
-RAW_DIR  = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW_DIR  = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 
 SUN_LUX = float(os.environ.get("ASDA_SUNLUX", "5.0"))   # калибровка направленного (подстраивать визуально)
 SKY_LUX = float(os.environ.get("ASDA_SKYLUX", "0.6"))   # ambient-заполнение (эталон MatAmbient=0.6)

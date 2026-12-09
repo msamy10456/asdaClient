@@ -3,11 +3,11 @@
 # ★ Живой дамп ТЕКСТОВ и ЦВЕТОВ окна аукциона (WBP_EXCHANGE_WIN) — проверка жалоб владельца
 #   п.4/п.5/п.7 (нет надписей «Цена», «Золото», «Цена продажи», «Время (Дней)», «Налог»;
 #   подпись кнопки `EXCH_SELDEL`).
-#   Файл: @@ASTORY_DEV_ROOT@@\Reports\exchange_texts.tsv
+#   Файл: D:\game\Newfolder2\Reports\exchange_texts.tsv
 import unreal
 
 ASSET = "/Game/AsdaAssets/UI/Player_UI/Trade/WBP_EXCHANGE_WIN"
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\exchange_texts.tsv"
+OUT = r"D:\game\Newfolder2\Reports\exchange_texts.tsv"
 
 
 def main():

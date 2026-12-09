@@ -46,14 +46,14 @@ SANDBOX = os.environ.get("ASDA_RN_SANDBOX", "") == "1"
 GROUPS = [g.strip() for g in os.environ.get("ASDA_RN_GROUPS", "ALL").split(",") if g.strip()]
 FILTER = os.environ.get("ASDA_RN_FILTER", "").strip()
 LIMIT = int(os.environ.get("ASDA_RN_LIMIT", "0") or 0)
-OUT = os.environ.get("ASDA_RN_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/normals_ue_dump_%s.json" % MODE)
+OUT = os.environ.get("ASDA_RN_OUT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/normals_ue_dump_%s.json" % MODE)
 NORMALS = os.environ.get("ASDA_RN_NORMALS", "all").lower()
 SAMPLE = int(os.environ.get("ASDA_RN_SAMPLE", "12") or 12)
 ROOT = os.environ.get("ASDA_RN_ROOT", "/Game")
-RAW_MODELS = os.path.normpath(r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Models").lower()
+RAW_MODELS = os.path.normpath(r"D:/game/Newfolder2/AstoryClient/RawAssets/Models").lower()
 PREV_DIR = "_prev_normals_2026-09-05"
 SANDBOX_ROOT = "/Game/_NormalsTest"
-FOLIAGE_JSON = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/setD_foliage_report.json"
+FOLIAGE_JSON = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/setD_foliage_report.json"
 GC_EVERY = 40
 
 EAL = unreal.EditorAssetLibrary

@@ -16,7 +16,7 @@
 # Запуск (одна карта за прогон — параллельные экземпляры игры мешают друг другу):
 #   python Tools/set0_run_game.py Tools/asda_glow_check.py --map /Game/Map/alpen/alpen \
 #          --marker "GLOW-CHECK-FINISHED" --res 1280x720 --timeout 900 --idle 180 \
-#          --log @@ASTORY_DEV_ROOT_FWD@@/Reports/glow_check_alpen.log
+#          --log D:/game/Newfolder2/Reports/glow_check_alpen.log
 # Переменные окружения:
 #   ASDA_GLOW_LEVELS="0,1,2,3,4" — какие уровни перебирать (по умолчанию все пять)
 import os

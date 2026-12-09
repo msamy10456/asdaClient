@@ -12,7 +12,7 @@
 //   AsdaLauncherCli selfupdate --source … --root-pub … --restart-args "<аргументы нового exe>"
 //                   — самообновление ЭТОГО exe по каналу launcher (как в окне); итог «SELFUPDATE <результат>».
 //                     В тестах новый exe перезапускается с «--render-preview <png> ready» — без окна.
-//   AsdaLauncherCli log-upload [--saved <папка Saved>] [--install-id-file <файл>] [--endpoint <https://@@ASTORY_AUTH_HOST@@/…|
+//   AsdaLauncherCli log-upload [--saved <папка Saved>] [--install-id-file <файл>] [--endpoint <https://127.0.0.1/…|
 //                   http://127.0.0.1:…/…>] — ★ 19.10.2026 один проход выгрузки журналов (LogUpload.h) как в окне;
 //                   строки «LOG …» и итог «LOGUPLOAD <nothing|uploaded|rejected|retry|throttled|game-running|stopped> requests=N
 //                   uploaded=N rejected=N local=N retry=N expired=N throttled=0|1», код 0; [--max-per-hour N] — свой лимит;

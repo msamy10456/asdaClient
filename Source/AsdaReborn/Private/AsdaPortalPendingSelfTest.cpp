@@ -97,12 +97,12 @@ namespace AsdaPortalPendingTestLocal
 			0x00,0x00,0x00,0x00,0x00,0x00,0x01 };
 		return TArray<uint8>(K, 51);
 	}
-	// 5055 код 1: другая карта, адрес и тайл как у телепорта Player52 (@@ASTORY_SERVER_WAN_IP@@:15601, (393,397)).
+	// 5055 код 1: другая карта, адрес и тайл как у телепорта Player52 (127.0.0.1:15601, (393,397)).
 	static TArray<uint8> Body5055(int32 Map)
 	{
 		TArray<uint8> B; B.SetNumZeroed(53);
 		B[0] = 1;
-		const char* Ip = "@@ASTORY_SERVER_WAN_IP@@";
+		const char* Ip = "127.0.0.1";
 		for (int32 i = 0; Ip[i]; ++i) { B[1 + i] = (uint8)Ip[i]; }
 		B[21] = 0xF1; B[22] = 0x3C;                                   // 15601
 		B[23] = (uint8)(Map & 0xFF); B[24] = (uint8)(Map >> 8);
@@ -231,7 +231,7 @@ void FAsdaPortalPendingSelfTest::StepA(const TSharedRef<FRun>& R)
 		const int32 ChWas = Net->CurrentChannel;
 		const uint8 ParWas = Net->PortalChannelParam;
 		TArray<uint8> B; B.SetNumZeroed(26);
-		const char* Ip = "@@ASTORY_SERVER_WAN_IP@@";
+		const char* Ip = "127.0.0.1";
 		for (int32 i = 0; Ip[i]; ++i) { B[i] = (uint8)Ip[i]; }
 		B[16] = 0xF1; B[17] = 0x3C;                                         // порт 15601
 		B[18] = 0xBD; B[19] = 0x01; B[20] = 0x9D; B[21] = 0x00;             // клетка (445,157) — как в журнале Meet 21.10

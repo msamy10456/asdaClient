@@ -11,10 +11,10 @@
 #
 # ДАННЫЕ ВЗЯТЫ ИЗ ЖИВОГО ЛОГА, а не придуманы: набор `Order` = 132, 150, 150, 1000, 2640,
 #   10000, 10000 — ровно тот, что сервер прислал 28.08.2026 в 21:59:40
-#   (`\\@@ASTORY_SERVER_HOSTNAME@@\…\v2\GameServer\Log\Log_MGamePremium\List_20260828.txt`). Коды предметов взяты
+#   (`\\DESKTOP-JR1PC97\…\v2\GameServer\Log\Log_MGamePremium\List_20260828.txt`). Коды предметов взяты
 #   существующие в `DT_item_list` (10000…10006), иначе иконок не будет вовсе.
 #
-# ЗАПУСК: Tools\run_headless_rhi_tick.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_post_order_check.py
+# ЗАПУСК: Tools\run_headless_rhi_tick.bat D:\game\Newfolder2\AstoryClient\Tools\asda_post_order_check.py
 LEVEL = "/Game/Map/Login"
 
 WARMUP = 240

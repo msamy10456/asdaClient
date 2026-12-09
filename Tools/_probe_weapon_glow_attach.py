@@ -9,14 +9,14 @@
 # Эталон: эффект живёт в матрице кости 8_a1, ровно как и модель оружия (entity_char.c:14721/28482,
 #   sub_93DE55 сажает модель оружия на ТУ ЖЕ кость) ⇒ координаты .jeb обязаны совпадать с
 #   координатами меша оружия 1:1.
-# Запуск: Tools/run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_weapon_glow_attach.py
+# Запуск: Tools/run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_weapon_glow_attach.py
 import sys, os, math, struct
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unreal
 
-DATA_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Character"
+DATA_DIR = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Character"
 WEAPON_BASE = {0: "ohs", 1: "ohs", 2: "spr", 3: "ths", 5: "stf", 8: "bow", 9: "xbow", 10: "bow", 11: "bali"}
 
 # (эффект, itemId-пример, меш оружия) — по одному представителю на базу

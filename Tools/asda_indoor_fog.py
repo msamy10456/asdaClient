@@ -31,7 +31,7 @@ MODE = os.environ.get("ASDA_INDOOR_FOG_MODE", "apply").lower()
 FOGK = float(os.environ.get("ASDA_FOGK", "2737"))
 _want = os.environ.get("ASDA_INDOOR_FOG_MAPS", "")
 MAPS = [m for m in _MAPS.INDOOR_MAPS if not _want or m in _want.split("||")]
-OUT = os.environ.get("ASDA_INDOOR_FOG_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/indoor_fog_dump.json")
+OUT = os.environ.get("ASDA_INDOOR_FOG_OUT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/indoor_fog_dump.json")
 
 FOG_PROPS = ["fog_density", "fog_height_falloff", "fog_inscattering_luminance", "fog_max_opacity", "start_distance",
              "fog_cutoff_distance", "directional_inscattering_luminance", "directional_inscattering_exponent",

@@ -32,7 +32,7 @@ MEL = unreal.MaterialEditingLibrary
 AR = unreal.AssetRegistryHelpers.get_asset_registry()
 
 GACHYA_ROOT = _U.G_MODELS_GACHYA
-TEX_ORIG_DIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/Donors/TRANSLATE_unpacked/textures_orig/Data/Character/Texture"]
+TEX_ORIG_DIRS = [r"D:/game/Newfolder2/Donors/TRANSLATE_unpacked/textures_orig/Data/Character/Texture"]
 TEX_MAGIC = 0x20040603
 
 

@@ -29,10 +29,10 @@
 # ═══════════════════════════ РУССКИЙ ТЕКСТ: ВТОРОЙ КЛИЕНТ, СЛИЯНИЕ ПО `talkId` ══════════════════
 # `Nsr.bsz` нашего клиента (`AsdaChroniclesInterlude_MINE`) — АНГЛИЙСКИЙ: строка с живого кадра
 # «Oh, [NAME]! Hmmm. Do you have some time? …» лежит РОВНО в нём (`clark.nsr`, `shuren.nsr`).
-# Русские реплики — в `Nsr.bsz` клиента «Фантазиум» (@@ASTORY_DEV_ROOT@@\Donors\Fantazium, полностью русская
+# Русские реплики — в `Nsr.bsz` клиента «Фантазиум» (D:\game\Newfolder2\Donors\Fantazium, полностью русская
 # сборка 2012): тот же формат, строки CP1251. Тем же способом (слияние строковых полей по ID,
 # числа не трогаем) уже русифицированы предметы/таблицы/`error list.bin` — см.
-# @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\README.md; каталог Episode\NPC\*.nsr в то слияние НЕ попал — дыра
+# D:\game\Newfolder2\AstoryClient\Tools\Translate\README.md; каталог Episode\NPC\*.nsr в то слияние НЕ попал — дыра
 # закрывается здесь.
 #   · сопоставление — по (имя сценария, `talkId`), НЕ по индексу страницы: у 4 файлов из 184 общих
 #     число страниц у клиентов разное (`142npc` 13↔3, `144npc` 12↔3, `177npc` 8↔9, `tomb1` 1↔8);
@@ -56,7 +56,7 @@
 #   ian    → «Sell Items»→30002, «Buy Items»→30001, «Item Repair»→30069
 #   rachel → «Store Items»→30011, «Retrieve Items»→30012
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_nsr_dialog.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_nsr_dialog.py
 #   без UE:  python asda_import_nsr_dialog.py --csv-only   (только JSON/CSV на диск + сверка)
 import json
 import os

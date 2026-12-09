@@ -12,10 +12,10 @@
 #   · MipGenSettings = NoMipmaps — значок рисуется 1:1 в UMG, мипы ему не нужны;
 #   · SRGB = True — цвет, а не маска данных.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_reimport_questdir.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_reimport_questdir.py
 import os
 
-SRC_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\map"
+SRC_DIR = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\map"
 DEST = "/Game/AsdaAssets/Textures/Maps"
 NAMES = ["QuestDir", "QuestDirAnother"]
 

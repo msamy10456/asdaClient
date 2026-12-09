@@ -28,9 +28,9 @@ import sys
 import zipfile
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))                                  # каталог инструментов
-DONOR_BTZ = r"@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaFableClassic/Data/Effect/Texture/Texture.btz"   # пакет текстур эффектов донора
-ETALON_BTZ = r"@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude/Data/Effect/Texture/Texture.btz"   # пакет эталона (проверка «нет»)
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/effects/tex_misc"                               # источник импорта текстур эффектов
+DONOR_BTZ = r"D:/game/Newfolder2/Donors/AsdaFableClassic/Data/Effect/Texture/Texture.btz"   # пакет текстур эффектов донора
+ETALON_BTZ = r"D:/game/Newfolder2/Donors/AsdaChroniclesInterlude/Data/Effect/Texture/Texture.btz"   # пакет эталона (проверка «нет»)
+OUT = r"D:/game/Newfolder2/Data/Export/effects/tex_misc"                               # источник импорта текстур эффектов
 # Имена (stem в нижнем регистре, как ассеты `Effects/Tex`) → навыки, у эффектов которых текстура упомянута (сканер 10.11.2026).
 NAMES = {
     "4skill_dia": "611, 615, 639, 841, 844",

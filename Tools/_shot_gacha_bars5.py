@@ -7,14 +7,14 @@
 #   видимости по эталонной полосе 1 в `UAsdaPremiumGachaSubsystem::SetupControls`. Увидеть это
 #   можно только на живом кадре (закон: проверять на ЖИВОМ PIE, а не по оффлайн-дампам).
 #
-# ЗАПУСК: Tools\run_headless_rhi_tick.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_shot_gacha_bars5.py
+# ЗАПУСК: Tools\run_headless_rhi_tick.bat D:\game\Newfolder2\AstoryClient\Tools\_shot_gacha_bars5.py
 #   (именно `_tick`: без тика редактора PIE не крутит кадры и скриншотов не будет).
 import glob
 import os
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_slots5_ui"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_slots5_ui"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 LEVEL = "/Game/Map/Login"
 
 WARMUP = 240        # прогрев PIE: шейдеры, стриминг, GameMode

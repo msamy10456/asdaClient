@@ -5,7 +5,7 @@
 #   Правка: источник (JSON) → `python Tools/asda_map_registry.py`; сверка со всеми слоями — `--check`.
 #
 # СВЕРЕНО С ДАННЫМИ (2026-08-01), а не «по большинству копий»:
-#   каталоги @@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\map              — 24 шт
+#   каталоги D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\map              — 24 шт
 #   минус  "flamio"  — заглушка: в каталоге только TILE11.TEX, .mapraw = 114 байт, .TER нет
 #   минус  "load"    — не карта: экраны загрузки (Start_logo.TEX, ad_img*.TEX)
 #   = 22 карты, и это ровно тот список, который был у 8 из 13 копий. Все 22 имеют .TER.

@@ -6,7 +6,7 @@
 #   и именно они стоят в порядке рисования между подписью вкладки 0 и подписями вкладок 1 и 2.
 #   Закон `jui-uneven-node-layout`: раскладка неоднородна, вычисленные имена лгут.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_title_tab_grp.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_title_tab_grp.py
 import traceback
 import unreal
 

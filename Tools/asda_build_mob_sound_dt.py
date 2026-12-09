@@ -11,7 +11,7 @@ import sys as _sys_dtc  # noqa: E402
 _sys_dtc.path.insert(0, _os_dtc.path.dirname(_os_dtc.path.abspath(__file__)))
 import asda_dt_common as _DTC  # noqa: E402
 
-BIN = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Mob\Mob_list.bin"
+BIN = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Mob\Mob_list.bin"
 OUT_PKG, OUT_NAME = "/Game/AsdaAssets/Data/Mob", "DT_MobSounds"
 
 

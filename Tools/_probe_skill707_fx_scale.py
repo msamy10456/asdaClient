@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unreal
 import asda_jeb_parse as J
 
-SRC = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked\models_orig\Data\Effect\Model"
+SRC = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked\models_orig\Data\Effect\Model"
 CHAR_H = 170.0                     # рост персонажа в мировых юнитах (плашка 150 + голова)
 CASES = [
     ("eff_1_char_07_runfire01-a_00", 1.0, "КАСТ (выстрел) @follow:caster — эталон scaleAll НЕ зовёт"),

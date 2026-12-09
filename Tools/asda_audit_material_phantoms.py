@@ -5,7 +5,7 @@
 import json, os
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/audit_material_phantoms.json"
+OUT = r"D:/game/Newfolder2/Reports/audit_material_phantoms.json"
 MARK = "AUDIT_MATPHANTOM_DONE"
 
 FOLDERS = ["/Game/Materials", "/Game/Effects", "/Game/AsdaAssets/Effects", "/Game/AsdaAssets/Materials"]

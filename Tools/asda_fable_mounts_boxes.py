@@ -55,7 +55,7 @@ asda_fable_mounts_boxes.py — ПРЕМИУМ-КОРОБКИ для 79 маун�
   python asda_fable_mounts_boxes.py --fetch-server   — снять снимок сервера по SSH в srv_in/ (перед построением)
   python asda_fable_mounts_boxes.py --apply-server   — стенд, бэкап на сервере *.bak_20261024_fableshop[_<md5 до>] + запись + сверка md5
   python asda_fable_mounts_boxes.py --verify-live    — перечитать стойку по SSH и прогнать стенд (все функц. коды витрины)
-Шару \\@@ASTORY_SERVER_HOSTNAME@@ не трогает (только SSH/scp).
+Шару \\DESKTOP-JR1PC97 не трогает (только SSH/scp).
 """
 import csv
 import hashlib
@@ -84,9 +84,9 @@ TPL_CODE = 76467                          # образец: премиум-ко�
 OUR_FIRST = 79429                         # первая коробка этого генератора (после хвоста клиента 13.08, g_ItemCodeLast 79428)
 SOURCE = "fable_shop"                     # метка строк этого генератора (EN-ведомости, item_tooltip)
 
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"
+SSH_HOST = "Administrator@127.0.0.1"
+SRV_ROOT = "D:/game/Newfolder2/ASDA/Working_ASDA/v2"
 SRV_TABLES = ("item_table.txt", "SowelCombine.txt", "PackageItem_Table.txt")
 sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "AstoryServer", "Patches", "AsdaPatch", "tools")))
 import stack_layout   # noqa: E402  ★ 26.10.2026: единый состав стойки (канал 2: Ch2_*) — Reports/channel2/REPORT.md §3.1

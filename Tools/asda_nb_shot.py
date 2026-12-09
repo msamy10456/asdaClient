@@ -20,7 +20,7 @@ import os
 
 PKG = "/Game/_PreviewNB"
 LEVEL = "/Game/_PreviewNB/L_NBPreview"
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/_out/nb_preview"
+OUT_DIR = r"D:/game/Newfolder2/AstoryClient/Tools/_out/nb_preview"
 CELL_PX = 760
 
 WARMUP_TICKS = 240   # прогрев: компиляция шейдеров, стриминг текстур, захват неба

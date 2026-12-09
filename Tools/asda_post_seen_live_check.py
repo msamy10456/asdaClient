@@ -27,14 +27,14 @@
 #    9. сервер ПЕРЕИСПОЛЬЗОВАЛ Order уже просмотренного заказа      → иконка ЕСТЬ
 #   10. откат к эталону `asda.Post.SeenGate 0`                      → иконка ЕСТЬ на просмотренном
 #
-# ЗАПУСК: Tools\run_headless_rhi_tick.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_post_seen_live_check.py
+# ЗАПУСК: Tools\run_headless_rhi_tick.bat D:\game\Newfolder2\AstoryClient\Tools\asda_post_seen_live_check.py
 #   (именно `_tick`: без тика редактора PIE не крутит кадры).
 import glob
 import os
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/post_seen_live"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = r"D:/game/Newfolder2/Reports/post_seen_live"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 LEVEL = "/Game/Map/Login"
 
 WARMUP = 240        # прогрев PIE: шейдеры, стриминг, GameMode

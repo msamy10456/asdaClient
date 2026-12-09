@@ -39,6 +39,7 @@
 #include "Items/AsdaGradeColor.h"        // ★ единая палитра грейдов (общая с AAsdaLootActor)
 #include "Data/AsdaMobNameColorRow.h"    // ★ цвет имени моба по разнице уровней (эталонная лесенка)
 #include "AsdaNetSubsystem.h"            // SelfLevel / CharList — уровень локального игрока
+#include "AsdaPkSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "Engine/Engine.h"
 #include "HAL/IConsoleManager.h"        // ★ CVar-ключ отката индикатора «(Одержим)»
@@ -1589,6 +1590,42 @@ void UAsdaNameplateComponent::TickComponent(float DeltaTime, ELevelTick TickType
 			LastBlink = Blink;
 			UpdateFactionUI();
 		}
+		if (UAsdaPkSubsystem::IsFeatureEnabled())
+		{
+			static TMap<uint32, int32> PkLastKeyMap;
+			const UGameInstance* GI = GetOwner() ? GetOwner()->GetGameInstance() : nullptr;
+			const UAsdaPkSubsystem* Pk = GI ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+			if (Pk)
+			{
+				const AAsdaPlayerCharacter* SelfCh = Cast<AAsdaPlayerCharacter>(GetOwner());
+				EAsdaPkColorTier BaseTier = EAsdaPkColorTier::White;
+				bool bBlue = false;
+				if (SelfCh && SelfCh->IsLocallyControlled())
+				{
+					BaseTier = Pk->GetBaseColorTier();
+					bBlue    = Pk->IsBlueFlagged();
+				}
+				else
+				{
+					const UAsdaWorldSubsystem* WS = GI->GetSubsystem<UAsdaWorldSubsystem>();
+					const int32 Uidx = WS ? WS->FindUserIdxByActor(GetOwner()) : -1;
+					if (Uidx >= 0)
+					{
+						BaseTier = Pk->GetRemoteBaseColorTier(Uidx);
+						bBlue    = Pk->IsRemoteBlueFlagged(Uidx);
+					}
+				}
+				const int32 Flash = bBlue ? (int32)((int64)(FPlatformTime::Seconds() * 2.2) & 1) : 0;
+				const int32 Key = ((int32)BaseTier << 2) | (bBlue ? 2 : 0) | Flash;
+				int32& Prev = PkLastKeyMap.FindOrAdd(GetUniqueID(), -1);
+				if (Prev != Key)
+				{
+					const bool bFirst = (Prev < 0);
+					Prev = Key;
+					if (!bFirst) { RefreshNameplate(); }
+				}
+			}
+		}
 		// ★ Ключи одержимости должны гасить/зажигать НЕМЕДЛЕННО. Отдельного колбэка на CVar не вешаем:
 		//   плашек в мире много и живут они на акторах — сравнение значения в тике проще и не требует
 		//   реестра компонентов. Перерисовываем ТОЛЬКО когда значение реально изменилось.
@@ -1645,6 +1682,54 @@ void UAsdaNameplateComponent::RefreshNameplate()
 	if (bPossessedName)
 	{
 		SetControlTextColored(kCtrlName, DisplayName, true, FLinearColor::FromSRGBColor(PossessNameColor));
+	}
+	else if (Kind == EAsdaNameplateKind::Player && UAsdaPkSubsystem::IsFeatureEnabled())
+	{
+		const UGameInstance* GI = GetOwner() ? GetOwner()->GetGameInstance() : nullptr;
+		const UAsdaPkSubsystem* Pk = GI ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+		const AAsdaPlayerCharacter* SelfCh = Cast<AAsdaPlayerCharacter>(GetOwner());
+		if (UTextBlock* NameTb = Cast<UTextBlock>(W->GetWidgetFromName(FName(kCtrlName))))
+		{
+			static TSet<uint32> EnlargedPlayerNames;
+			if (!EnlargedPlayerNames.Contains(NameTb->GetUniqueID()))
+			{
+				EnlargedPlayerNames.Add(NameTb->GetUniqueID());
+				FSlateFontInfo F = NameTb->GetFont();
+				F.Size = FMath::Max(1, F.Size + 3);
+				NameTb->SetFont(F);
+			}
+		}
+		EAsdaPkColorTier BaseTier = EAsdaPkColorTier::White;
+		bool bBlue = false;
+		if (SelfCh && SelfCh->IsLocallyControlled() && Pk)
+		{
+			BaseTier = Pk->GetBaseColorTier();
+			bBlue    = Pk->IsBlueFlagged();
+		}
+		else if (Pk && GI)
+		{
+			const UAsdaWorldSubsystem* WS = GI->GetSubsystem<UAsdaWorldSubsystem>();
+			const int32 Uidx = WS ? WS->FindUserIdxByActor(GetOwner()) : -1;
+			if (Uidx >= 0)
+			{
+				BaseTier = Pk->GetRemoteBaseColorTier(Uidx);
+				bBlue    = Pk->IsRemoteBlueFlagged(Uidx);
+			}
+		}
+
+		const bool bFlashBlueNow = bBlue && (((int64)(FPlatformTime::Seconds() * 2.2) & 1) != 0);
+		if (bFlashBlueNow)
+		{
+			SetControlTextColored(kCtrlName, DisplayName, true, UAsdaPkSubsystem::ColorForTier(EAsdaPkColorTier::Blue));
+		}
+		else if (BaseTier != EAsdaPkColorTier::White)
+		{
+			SetControlTextColored(kCtrlName, DisplayName, true, UAsdaPkSubsystem::ColorForTier(BaseTier));
+		}
+		else
+		{
+			SetControlText(kCtrlName, DisplayName, true);
+		}
 	}
 	else if (Kind == EAsdaNameplateKind::Npc && GetOwner() && Cast<AAsdaNpcActor>(GetOwner())
 		&& AsdaNpcMissing::HasPrefix(this, Cast<AAsdaNpcActor>(GetOwner())->NpcId))

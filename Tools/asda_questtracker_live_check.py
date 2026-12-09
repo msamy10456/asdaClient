@@ -31,9 +31,9 @@ import os
 import re
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/questtracker_live"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
-INI = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Config/WindowsEditor/GameUserSettings.ini"
+OUT_DIR = r"D:/game/Newfolder2/Reports/questtracker_live"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
+INI = r"D:/game/Newfolder2/AstoryClient/Saved/Config/WindowsEditor/GameUserSettings.ini"
 LEVEL = "/Game/Map/alpen/alpen"
 
 # ★ Сдвиг, который кладётся в ini ДО запуска: имитация «игрок перетащил окно в прошлой сессии».

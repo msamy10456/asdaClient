@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
 # ★ Живой дамп ДЕРЕВА окна аукциона в TSV: имя, класс, родитель, глубина, видимость, слот, zorder.
-#   Файл: @@ASTORY_DEV_ROOT@@\Reports\exchange_tree.tsv
+#   Файл: D:\game\Newfolder2\Reports\exchange_tree.tsv
 import unreal
 
 ASSET = "/Game/AsdaAssets/UI/Player_UI/Trade/WBP_EXCHANGE_WIN"
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\exchange_tree.tsv"
+OUT = r"D:\game\Newfolder2\Reports\exchange_tree.tsv"
 
 
 def main():

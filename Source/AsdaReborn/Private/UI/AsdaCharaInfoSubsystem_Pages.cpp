@@ -7,6 +7,7 @@
 #include "AsdaBytes.h"                     // В6 рыбалки: опции записи 57 б (RdI16)
 
 #include "AsdaCharaInfoSubsystem_Private.h"   // ★ R3-c 12.11.2026: общее для частей AsdaCharaInfoSubsystem*.cpp
+#include "AsdaPkSubsystem.h"
 
 namespace CharInfoLoc {
 	static constexpr int32 kTitleEmpty   = 2433;    // «Выбрать звание»
@@ -163,6 +164,19 @@ void UAsdaCharaInfoSubsystem::RefreshDataPage()
 	}
 	// ST12 — очки ремесла (эталонный `g_nShopValueA`); −1 = ещё не приходили.
 	SetTextFmt(StatFmt[11], CraftSkillText(Net->SelfCraftSkill));
+	// ST14 (index 13) — PK Points in Ability Info (feature-isolated)
+	if (UAsdaPkSubsystem::IsFeatureEnabled())
+	{
+		const UAsdaPkSubsystem* Pk = GI ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+		const int32 Pts = Pk ? Pk->GetPkPoints() : 0;
+		Show(StatLabels.IsValidIndex(13) ? StatLabels[13].Get() : nullptr);
+		Show(StatFmt.IsValidIndex(13) ? StatFmt[13].Node.Get() : nullptr);
+		if (StatFmt.IsValidIndex(13))
+		{
+			const TCHAR* ColorHex = (Pts >= UAsdaPkSubsystem::RedThreshold) ? TEXT("FFFF4444") : TEXT("FFFFFFFF");
+			SetTextFmt(StatFmt[13], FString::Printf(TEXT("<FC=%s>%d</F>"), ColorHex, Pts));
+		}
+	}
 
 	// Навык рыбалки 997: эталон пишет его в КАЖДОЙ перерисовке окна (`CItemUpgrade_RefreshStatPreview@0xB94480`,
 	//   g:217422-217427; разбор — у `CVarCharInfoFishingZero`).

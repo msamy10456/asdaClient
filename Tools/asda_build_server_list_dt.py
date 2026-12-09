@@ -10,7 +10,7 @@
 #   Минимальный валидный размер — 0x308.
 # ★ ЗАЧЕМ: рантайм не имеет права лезть в каталог оригинальной игры (у игрока его нет), а .bin в
 #   Content/ кукер в пак не пакует. Разбираем ОДИН РАЗ здесь → ассет /Game/AsdaAssets/Data/DT_ServerList.
-#   ★ 16.10.2026: IP из таблицы игра НЕ использует — хост всегда домен @@ASTORY_AUTH_HOST@@ (Login/AsdaServerAddress.h);
+#   ★ 16.10.2026: IP из таблицы игра НЕ использует — хост всегда домен 127.0.0.1 (Login/AsdaServerAddress.h);
 #   из таблицы берётся порт. IP оставлен в данных как есть (импорт оригинала 1:1).
 # RowStruct = FAsdaServerListRow (Source/AsdaReborn/Public/Login/AsdaLoginData.h) — ТРЕБУЕТ сборки C++.
 # Выход: RawAssets/Data/ServerList.csv (ВНЕ Content!) + /Game/AsdaAssets/Data/DT_ServerList

@@ -19,7 +19,7 @@ import sys
 import time
 
 MARKER = "ЗАВЕРШЕНО: просмотрщик предметов"
-DEFAULT_OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/item_viewer/frames"
+DEFAULT_OUT = r"D:/game/Newfolder2/Reports/item_viewer/frames"
 
 # Выборка кодов по категориям (коды из таблиц порта; любые новые коды проверяются тем же путём).
 SAMPLE_CODES = [

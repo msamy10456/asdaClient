@@ -78,7 +78,7 @@
 #   `sub_937235@0x937235` (26, поле 331 у листбокса; найден только сканом по HEX `0x800000`).
 #   Отчёт: `Reports/text_style926_table.md`.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_text_style926.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_text_style926.py
 #   Сухой прогон (ничего не сохраняет, только отчёт):  set ASDA_STYLE926_DRYRUN=1
 #   Только указанные окна (★ 09.10.2026):              set ASDA_STYLE926_ONLY=WBP_FISH_BOOK_WIN
 import io

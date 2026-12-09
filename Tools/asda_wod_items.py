@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))                               
 sys.path.insert(0, HERE)
 import asda_paths as _P                                                            # noqa: E402
 
-PORT = _P.PORT_DIR                                                                 # @@ASTORY_DEV_ROOT@@\port
+PORT = _P.PORT_DIR                                                                 # D:\game\Newfolder2\port
 UPROJ = os.path.join(PORT, "AstoryClient")                                           # проект UE
 ITEMDB_LIVE = os.path.join(UPROJ, "RawAssets", "Data", "ItemDB")                  # боевые CSV ItemDB
 WOD_ROOT = os.path.join(_P.DONORS, "WorldOfDreams")                                # клиент донора

@@ -75,8 +75,8 @@ EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder
 
 ASSET = "/Game/AsdaAssets/UI/Player_UI/System/WBP_SYSTEM_Option_NEW"
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"   # корень Content проекта (файл .uasset для бэкапа)
-BACKUP_SET = "sysopt_cut"                                 # набор бэкапа: @@ASTORY_DEV_ROOT@@\_backup\<дата>_sysopt_cut\<путь>
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content"   # корень Content проекта (файл .uasset для бэкапа)
+BACKUP_SET = "sysopt_cut"                                 # набор бэкапа: D:\game\Newfolder2\_backup\<дата>_sysopt_cut\<путь>
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "asda_ui_option_extra_rows.json")
 
 IMAGE_PROPS = ("brush", "color_and_opacity", "visibility", "render_opacity", "clipping")

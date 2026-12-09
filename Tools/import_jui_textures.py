@@ -29,7 +29,7 @@
 #     ASDA_JUI_DEST=/Game/_tmp_...           — другая папка назначения (песочница для пробы).
 import os, sys
 
-SRC = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\JUI"
+SRC = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\JUI"
 JUI_DEST = "/Game/AsdaAssets/Textures/JUI"     # боевая папка JUI-текстур
 # ★ 11.10.2026: свойства, которые путь import_textures_keep_settings меняет при переимпорте сам — их возвращаем.
 KEEP_EXTRA_PROPS = ("composite_texture_mode", "normalize_normals")

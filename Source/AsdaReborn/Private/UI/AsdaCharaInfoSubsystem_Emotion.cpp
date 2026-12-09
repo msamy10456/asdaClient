@@ -6,9 +6,11 @@
 #include "World/AsdaTargetHotkeys.h"   // ★ 25.10.2026: функция 2/4 «атаковать» — Input_HandleTargetInteractClick
 
 #include "AsdaCharaInfoSubsystem_Private.h"   // ★ R3-c 12.11.2026: общее для частей AsdaCharaInfoSubsystem*.cpp
-
+#include "UI/AsdaNotice.h"
+#include "AsdaPkSubsystem.h"
 // ★ 28.10.2026 [ПОРТ] (решение владельца): плывущему — только ход и предметы (тело — AsdaPlayerCharacter_Move.cpp).
 bool AsdaSwimActionLocked(const class AAsdaPlayerCharacter* Ch);
+bool GAsdaVoiceMicMuted = false;
 
 namespace CharInfoLoc {
 	static constexpr int32 kStatTipFirst = 1401;    // 1401…1413 — описания тех же строк
@@ -132,6 +134,26 @@ bool UAsdaCharaInfoSubsystem::PlayEmotion(int32 Code)
 			int32 ClassId = 0, Lvl = 0, Clan = -1;
 			World->GetNetPlayerInfo(TU, TName, ClassId, Lvl, Clan);
 		}
+
+		if (Idx == 3) // IMOTION_PARTY03 (أول خانة فاضية)
+		{
+			GAsdaVoiceMicMuted = !GAsdaVoiceMicMuted;
+			if (UImage* Img = Cast<UImage>(EmotionSlots[15].Icon.Get()))
+			{
+				AsdaUi::ApplyFlatJuiIcon(Img, GAsdaVoiceMicMuted ? TEXT("assist_mic_muted") : TEXT("assist_mic"), 32.f);
+			}
+			if (UAsdaHotbarSubsystem* Hb = GI->GetSubsystem<UAsdaHotbarSubsystem>())
+			{
+				Hb->RefreshPage();
+			}
+
+			const FString Msg = GAsdaVoiceMicMuted
+				? TEXT("Microphone has been muted.")
+				: TEXT("Microphone has been unmuted.");
+			AsdaNotice::ChatText(GI, EAsdaMsgCategory::Social, Msg);
+			return true;
+		}
+
 		return Party->DispatchPartyMenu(Idx, TU, TName, TEXT("функции 1/x (эмоция 10x / клавиши 48–50)"));
 	}
 	if (Group == 1)
@@ -217,10 +239,38 @@ bool UAsdaCharaInfoSubsystem::PlayEmotion(int32 Code)
 			AAsdaPlayerController* PC = Ch ? Cast<AAsdaPlayerController>(Ch->GetController()) : nullptr;
 			return PC && AsdaTargetHotkeys::AttackSelectedTarget(PC, TEXT("функции 2/4 (эмоция 204 / клавиша 59)"));
 		}
-		case 7:   // «личная лавка» (код 207) — эталон `UI_DispatchTargetContextMenu` кат. 2 case 7 (ui_core.c:32293-32296)
-			// ★ 29.09.2026 (волна Л1 торговли): `if (!sub_934E86(g_pSellWindow)) netSendPlayerInfo6300(g_pSellWindow)` —
-			//   окно подготовки 22000 открыто ⇒ молча. Гейты самой отправки (элитный магазин / ремесло — молча, уровень < 10 —
-			//   107080) — внутри `UAsdaSelfStoreSubsystem::SendReady6300`. Сюда же приходят хоткей 65 и доп-меню cmd 2.
+		case 7:
+			if (UAsdaPkSubsystem::IsFeatureEnabled())
+			{
+				if (UAsdaPkSubsystem* Pk = GI->GetSubsystem<UAsdaPkSubsystem>())
+				{
+					const int32 Lvl = Net ? (int32)Net->SelfLevel : 0;
+					FString Err;
+					if (!Pk->TogglePkMode(Lvl, Err))
+					{
+						AsdaNotice::ChatText(GI, EAsdaMsgCategory::Social, Err);
+						return false;
+					}
+					const bool bPkOn = (Pk->GetPkMode() == EAsdaPkMode::Pk);
+					if (Net && Net->bInGameConnected)
+					{
+						Net->SendPkModeReq6750(bPkOn ? 1 : 0);
+					}
+					const FString IconName = bPkOn ? TEXT("pk_mode_pk") : TEXT("pk_mode_peace");
+					if (EmotionSlots.IsValidIndex(25) && EmotionSlots[25].Icon.Get())
+					{
+						AsdaUi::ApplyFlatJuiIcon(EmotionSlots[25].Icon.Get(), IconName, 32.f);
+					}
+					if (UAsdaHotbarSubsystem* Hb = GI->GetSubsystem<UAsdaHotbarSubsystem>())
+					{
+						Hb->RefreshPage();
+					}
+					AsdaNotice::ChatText(GI, EAsdaMsgCategory::Social,
+						bPkOn ? TEXT("PK Mode enabled.") : TEXT("Peace Mode enabled."));
+					return true;
+				}
+			}
+			// Fallback to Private Shop if PK feature is disabled via CVar
 			if (UAsdaSelfStoreSubsystem* SS = GI->GetSubsystem<UAsdaSelfStoreSubsystem>())
 			{
 				return SS->DispatchPrivateShop(TEXT("функции 2/7 (эмоция 207 / хоткей 65 / доп-меню 2)"));

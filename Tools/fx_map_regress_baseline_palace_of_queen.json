@@ -1,6 +1,6 @@
 {
  "map": "palace_of_queen",
- "log": "@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_map_regress\\palace_of_queen_snapshot_20260927_195521.log",
+ "log": "D:/game/Newfolder2/Reports/fx_map_regress\\palace_of_queen_snapshot_20260927_195521.log",
  "actors": {
   "AsdaEffectActor_0": {
    "fx": "eff_glow_003",

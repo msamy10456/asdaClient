@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
-# make_app_icon.py — многоразмерная иконка игры из @@ASTORY_DEV_ROOT@@\Data\OwnerArt\icon.png (решение владельца 16.10.2026, agent-retail-branding).
+# make_app_icon.py — многоразмерная иконка игры из D:\game\Newfolder2\Data\OwnerArt\icon.png (решение владельца 16.10.2026, agent-retail-branding).
 #
 # Что делает:
 #   • icon.png (RGBA, квадрат) → AstoryClient/Build/Windows/Application.ico: размеры 16, 20, 24, 32, 40, 48, 64, 96, 128, 256;
@@ -24,7 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))                         # …\AsdaReborn\Tools
 PROJECT_DIR = os.path.dirname(HERE)                                        # …\AsdaReborn
-SRC_PNG = os.path.join(os.path.dirname(PROJECT_DIR), "Data", "OwnerArt", "icon.png")           # @@ASTORY_DEV_ROOT@@\Data\OwnerArt\icon.png — исходник владельца
+SRC_PNG = os.path.join(os.path.dirname(PROJECT_DIR), "Data", "OwnerArt", "icon.png")           # D:\game\Newfolder2\Data\OwnerArt\icon.png — исходник владельца
 APP_ICO = os.path.join(PROJECT_DIR, "Build", "Windows", "Application.ico")  # куда смотрит UBT
 SIZES = (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)                         # размеры внутри ico
 PNG_SIZES = (256,)                                                         # эти — PNG-сжатые, прочие — BMP

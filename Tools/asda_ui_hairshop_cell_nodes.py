@@ -26,7 +26,7 @@
 # ★ Цвет подписи в данных — `CaptionInfo` контрола 15006 (`FFFF80FF`, розовый). Это НЕ «фиолетовый
 #   баг» (закон `ui-text-color-exs`), а авторские данные, поэтому берём цвет у образца КАК ЕСТЬ.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_hairshop_cell_nodes.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_hairshop_cell_nodes.py
 #   Сухой прогон: set ASDA_HAIRCELL_DRYRUN=1
 import os
 import sys

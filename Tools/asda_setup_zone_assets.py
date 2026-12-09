@@ -11,7 +11,7 @@
 import unreal
 
 EAL = unreal.EditorAssetLibrary
-CSV = r"@@ASTORY_DEV_ROOT@@\Reports\map_table.csv"
+CSV = r"D:\game\Newfolder2\Reports\map_table.csv"
 DATA_DIR = "/Game/AsdaAssets/Data"
 MUSIC_DIRS = ["/Game/AsdaAssets/Sounds/Music"]   # канон музыки (Sound/BGM удалён 2026-08-02 как дубль)
 NAMETEX_DIRS = ["/Game/AsdaAssets/Textures/NPC/Image", "/Game/AsdaAssets/Textures/NPC/Portrait"]
@@ -84,7 +84,7 @@ def set_bgm_looping():
 
 
 # ── 3) UI-настройки текстур названий локаций (+ импорт недостающих) ──────────────────────────────
-RAW_NAMETEX = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\Data\NPC\Image"
+RAW_NAMETEX = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\Data\NPC\Image"
 
 
 def import_missing_name_textures():

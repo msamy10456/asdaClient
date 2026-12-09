@@ -56,10 +56,10 @@ if _uwc_os.path.dirname(_uwc_os.path.abspath(__file__)) not in _uwc_sys.path:
     _uwc_sys.path.insert(0, _uwc_os.path.dirname(_uwc_os.path.abspath(__file__)))
 import asda_ui_widget_common as _UWC   # noqa: E402
 
-# Бэкап ДО записи (★ Т3, 11.10.2026): набор `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_icon_caption_fit\<путь от @@ASTORY_DEV_ROOT@@>`
+# Бэкап ДО записи (★ Т3, 11.10.2026): набор `D:\game\Newfolder2\_backup\<дата запуска>_icon_caption_fit\<путь от D:\game\Newfolder2>`
 #   (была прошитая папка `2026-10-07_audit_fixes`)
 BACKUP_SET = "icon_caption_fit"
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
 
 GAP_L = 1.0                 # зазор между правым краем значка и прямоугольником подписи, px базы (как шаг ремесла)
 PAD_R = 3.0                 # правое поле подписи до края кнопки (рамка скина), px базы (как шаг ремесла)

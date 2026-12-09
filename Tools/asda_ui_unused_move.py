@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # Перенос ПОДТВЕРЖДЁННО неиспользуемых виджетов UI игрока в /Game/AsdaAssets/UI/Player_UI/Unused/<Группа>/
-#   Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_unused_move.py
+#   Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_unused_move.py
 #
 #   Список формируется ТОЛЬКО из окон, по которым доказано отсутствие ссылок в клиенте
 #   (0 immediate-форм idnum окна и всех его контролов во всём AsdaStory.exe, 0 ссылок в

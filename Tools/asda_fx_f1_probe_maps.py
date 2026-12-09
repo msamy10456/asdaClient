@@ -11,7 +11,7 @@ import unreal
 
 EAL = unreal.EditorAssetLibrary
 LEVELS = (("alpen", "/Game/Map/alpen/alpen"), ("nightvalley", "/Game/Map/nightvalley/nightvalley"))
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/fx_map_actors.json"
+OUT = r"D:/game/Newfolder2/Reports/fx_f1/fx_map_actors.json"
 
 
 def mat_name(m):

@@ -13,11 +13,11 @@
 #   ss1     — 1×, временное сглаживание ВЫКЛ;
 #   ss2     — 2× (дефолт после правки), временное сглаживание ВЫКЛ.
 #
-# Запуск: run_headless_rhi.bat @@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/asda_gacha_quality_check.py
+# Запуск: run_headless_rhi.bat D:/game/Newfolder2/AstoryClient/Tools/asda_gacha_quality_check.py
 #   (через -ExecutePythonScript БЕЗ -NullRHI: тик даёт как раз slate-колбэк).
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 LEVEL = "/Temp/L_GachaQuality"
 MACHINES = 2                 # столько записей в premium_gatya_data.bin
 WARMUP_TICKS = 420           # компиляция шейдеров + стриминг текстур

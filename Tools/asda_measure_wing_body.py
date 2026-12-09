@@ -10,7 +10,7 @@ try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\wing_body_measure.txt"
+OUT = r"D:\game\Newfolder2\Reports\wing_body_measure.txt"
 L = []
 def log(m):
     L.append(str(m)); unreal.log_warning("[wingbody] %s" % m)

@@ -5,6 +5,7 @@
 //   отмена баффа, навыки 5256/5231/5253, панель 5067, HP/MP и стат-блоки своего персонажа, консоль asda.Vitals.Dump.
 //   #include — те же, что у AsdaNetSubsystem.cpp, в том же порядке; общие хелперы — AsdaNetSubsystemInternal.h.
 #include "AsdaNetSubsystem.h"
+#include "AsdaPkSubsystem.h"
 #include "AsdaWeightWire.h"   // ★ 29.10.2026 (вес ×2): AsdaWeightFromWire / AsdaWeightUnsignedOn — вес по проводу u16
 #include "World/AsdaAttackRhythmSubsystem.h"   // ★ 15.10.2026: серверные часы обычной атаки (4026/4028/5256)
 #include "AsdaTimedSend.h"                     // ★ 15.10.2026: поток точной отправки (стендовая постановка 4028)
@@ -549,12 +550,27 @@ bool UAsdaNetSubsystem::SendPvpAttackBody(uint16 Op, int32 TargetUserIdx, float 
 	return SendSecured(Op, P, (int32)sizeof(P));
 }
 
+bool UAsdaNetSubsystem::IsSelfPvpOn() const
+{
+	const FAsdaPvpState* S = bSelfUserNumKnown ? PvpStates.Find((int32)SelfUserNum) : nullptr;
+	if (S && S->bOn) { return true; }
+	if (UAsdaPkSubsystem::IsFeatureEnabled())
+	{
+		const UGameInstance* GI = GetGameInstance();
+		const UAsdaPkSubsystem* Pk = GI ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+		if (Pk && Pk->GetPkMode() != EAsdaPkMode::Peace) { return true; }
+	}
+	return false;
+}
+
 bool UAsdaNetSubsystem::SendAttackPlayer4201(int32 TargetUserIdx, float SelfX, float SelfZ)
 {
 	const uint16 Op = (uint16)OP_RECV_USER_ATTACK_TO_PLAYER;
 	if (TargetUserIdx < 0) { return false; }
 	// [ОРИГИНАЛ] `+209060 == 1` — флаг PvP-режима своего персонажа (4206), иначе боевая стойка и пакета нет.
-	if (!IsSelfPvpOn())
+	const UAsdaPkSubsystem* Pk = (UAsdaPkSubsystem::IsFeatureEnabled() && GetGameInstance())
+		? GetGameInstance()->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+	if (!IsSelfPvpOn() && !(Pk && Pk->IsRemoteFlagged(TargetUserIdx)))
 	{
 		UE_LOG(LogAsdaNet, Log, TEXT("4201 не отправлен: PvP-режим своего персонажа выключен (эталонный гейт [160])"));
 		ASDA_CTRACE(EAsdaCT::Refuse, TEXT("ОТПР 4201 НЕ отправлен: PvP-режим своего персонажа выключен (гейт [160]), цель userIdx=%d"), TargetUserIdx);
@@ -579,7 +595,9 @@ bool UAsdaNetSubsystem::SendAttackedPlayer4203(int32 TargetUserIdx, float SelfX,
 	const uint16 Op = (uint16)OP_RECV_USER_ATTACKED_TO_PLAYER;
 	if (TargetUserIdx < 0) { return false; }
 	// [ОРИГИНАЛ] гейт `charHasAnyEquippedItemType(LocalPlayer) || [160] != 1` → `CharFx_AutoSabzil_State(…, 20)` (network.c:5414–5419).
-	if (!IsSelfPvpOn())
+	const UAsdaPkSubsystem* Pk = (UAsdaPkSubsystem::IsFeatureEnabled() && GetGameInstance())
+		? GetGameInstance()->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+	if (!IsSelfPvpOn() && !(Pk && Pk->IsRemoteFlagged(TargetUserIdx)))
 	{
 		UE_LOG(LogAsdaNet, Log, TEXT("4203 не отправлен: PvP-режим своего персонажа выключен (эталонный гейт [160])"));
 		ASDA_CTRACE(EAsdaCT::Refuse, TEXT("ОТПР 4203 НЕ отправлен: PvP-режим своего персонажа выключен (гейт [160]), цель userIdx=%d"), TargetUserIdx);

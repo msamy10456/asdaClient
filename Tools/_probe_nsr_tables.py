@@ -2,7 +2,7 @@
 # _probe_nsr_tables.py — сверка ЗАЛИТЫХ DataTable против исходного `Nsr.bsz` (не против CSV/JSON).
 #   Проверяется ровно то, чем пользуется подсистема диалога: ключи строк, подписи кнопок, коды
 #   команд, текст страниц, подписи и состояния шагов, а также ModelName в DT_NpcQuestNpc.
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_nsr_tables.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_nsr_tables.py
 import os as _os
 import sys as _sys
 

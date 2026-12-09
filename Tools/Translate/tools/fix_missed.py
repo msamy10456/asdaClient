@@ -16,15 +16,15 @@ fix_missed.py — доперенос переводов, пропущенных 
 import os, io, sys, struct, zipfile, hashlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB")
+sys.path.insert(0, r"D:\game\Newfolder2\AstoryClient\Tools\ItemDB")
 import decode_item_db as D
 from merge_translate import BBZ_SPECS, LOOSE_SPECS, parse_loose, loose_key
 from langdet import lang
 
-CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
-FANTA = r"@@ASTORY_DEV_ROOT@@\Donors\Fantazium"
-FANTA_BBZ_DIR = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked\tables_fanta\data\Character"
-REPORT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\fix_missed.txt"
+CLIENT = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
+FANTA = r"D:\game\Newfolder2\Donors\Fantazium"
+FANTA_BBZ_DIR = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked\tables_fanta\data\Character"
+REPORT = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\fix_missed.txt"
 
 PATCHED = {
     ("item_list.bin", "ItemName"), ("item_tooltip.bin", "Description"),

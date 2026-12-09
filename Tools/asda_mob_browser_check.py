@@ -17,7 +17,7 @@ import sys
 import time
 
 MARKER = "ЗАВЕРШЕНО: обозреватель мобов"
-DEFAULT_OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/mob_browser/frames"
+DEFAULT_OUT = r"D:/game/Newfolder2/Reports/mob_browser/frames"
 W, H = 1600, 1000
 
 

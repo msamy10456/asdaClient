@@ -18,10 +18,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jui_codec as J
 from merge_translate import lang, _RANK
 
-ORIG = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\juidata"
-FANTA = r"@@ASTORY_DEV_ROOT@@\Donors\Fantazium\juidata"
-OUT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\out_client\juidata"
-REPORTS = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\jui"
+ORIG = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\juidata"
+FANTA = r"D:\game\Newfolder2\Donors\Fantazium\juidata"
+OUT = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\out_client\juidata"
+REPORTS = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\jui"
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(REPORTS, exist_ok=True)
 

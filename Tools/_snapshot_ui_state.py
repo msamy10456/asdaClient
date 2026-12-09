@@ -19,7 +19,7 @@
 #     • реестр `DA_JuiWindowMeta`: окна, ручки перетаскивания (полями), NoSelect-виджеты.
 #
 #   ЗАПУСК (headless, редактор должен быть ЗАКРЫТ):
-#     set ASDA_SNAP_OUT=@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\ui_snapshot_before.json
+#     set ASDA_SNAP_OUT=D:\game\Newfolder2\AstoryClient\RawAssets\Data\ui_snapshot_before.json
 #     UnrealEditor-Cmd.exe <проект> -ExecutePythonScript=<этот файл> ...
 import json
 import os
@@ -32,7 +32,7 @@ B = unreal.AsdaUmgBuilder
 ROOT = "/Game/AsdaAssets/UI"
 META_PATH = "/Game/AsdaAssets/UI/DA_JuiWindowMeta"
 OUT = os.environ.get("ASDA_SNAP_OUT",
-                     r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\ui_snapshot.json")
+                     r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\ui_snapshot.json")
 
 
 def _hex(c):

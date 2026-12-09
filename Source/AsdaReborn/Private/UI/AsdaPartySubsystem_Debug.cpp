@@ -7,6 +7,7 @@
 #include "UI/AsdaNotice.h"   // ★ волна 1: фасад нотисов (Loc / Chat / MsgBox)
 
 #include "AsdaBytes.h"
+#include "AsdaNetSubsystem.h"
 #include "Login/AsdaLoginData.h"          // DecodeCp1251 — имя из тела пакета
 #include "Resources/AsdaSoundSubsystem.h" // звук 215 при приходе заявки
 #include "UI/AsdaHotbarSubsystem.h"       // иконка уведомления (statusBarAddIcon)
@@ -449,5 +450,58 @@ static FAutoConsoleCommandWithWorldAndArgs GPartyShowJoin(
 		UAsdaPartySubsystem* S = PartySub(W);
 		if (!S) { return; }
 		UE_LOG(LogAsdaParty, Log, TEXT("2245 показано: %s"), S->ShowJoinBox() ? TEXT("да") : TEXT("нет"));
+	}));
+#endif // ASDA_DEV_CONSOLE
+
+#if ASDA_DEV_CONSOLE
+static FAutoConsoleCommandWithWorldAndArgs GPartyMock(
+	TEXT("asda.Party.Mock"),
+	TEXT("asda.Party.Mock [count=2|0] — show mock party HUD with N teammates (0 = hide/disband) without a second client."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+	{
+		UAsdaPartySubsystem* S = PartySub(W);
+		UGameInstance* GI = W ? W->GetGameInstance() : nullptr;
+		UAsdaNetSubsystem* Net = GI ? GI->GetSubsystem<UAsdaNetSubsystem>() : nullptr;
+		if (!S || !Net) { return; }
+
+		const int32 Count = (A.Num() > 0) ? FMath::Clamp(FCString::Atoi(*A[0]), 0, 5) : 2;
+		if (Count == 0)
+		{
+			TArray<uint8> D; D.SetNumZeroed(2);
+			AsdaBytes::WrI16(&D[0], 42);
+			Net->DebugFeedPacket(5103, D);
+			return;
+		}
+
+		if (Net->SelectedCharId == 0)
+		{
+			Net->SelectedCharId = 1001;
+			Net->SetSelfUserNumForDebug(321);
+		}
+		const int32 MyCharId = Net->SelectedCharId;
+		const int32 MyUserNum = Net->SelfUserNum;
+
+		TArray<uint8> B; B.SetNumZeroed(15);
+		B[0] = 1;
+		AsdaBytes::WrI16(&B[1], MyUserNum);
+		AsdaBytes::WrI32(&B[3], MyCharId);
+		AsdaBytes::WrI16(&B[7], 322);
+		AsdaBytes::WrI32(&B[9], 2001);
+		AsdaBytes::WrI16(&B[13], 42);
+		Net->DebugFeedPacket(5093, B);
+
+		TArray<uint8> R; R.SetNumZeroed(144);
+		for (int32 i = 0; i < 6; ++i)
+		{
+			const int32 Cid = (i == 0) ? MyCharId : (i <= Count ? (2000 + i) : -1);
+			AsdaBytes::WrI32(&R[4 * i], Cid);
+			if (Cid != -1)
+			{
+				const FString Name = (i == 0) ? TEXT("Me") : FString::Printf(TEXT("Player%d"), i);
+				FAsdaLoginData::EncodeCp1251(Name, &R[24 + 20 * i], 19);
+			}
+		}
+		Net->DebugFeedPacket(5107, R);
+		UE_LOG(LogAsdaParty, Log, TEXT("[party] mock roster shown with %d teammates"), Count);
 	}));
 #endif // ASDA_DEV_CONSOLE

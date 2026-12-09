@@ -27,8 +27,8 @@
 #                   уровень сцены логина и через них не открывается без ASDA_ALLOW_LOGIN_MAP_WRITE=1 (проверка в audit_level)
 #   ASDA_LIGHT_MODE=audit (умолч.) | dryfix | fix — fix: Movable, max_draw_distance/fade из fix_defaults, cast_volumetric_shadow=false,
 #                   DF-тени off. Интенсивность/радиус/цвет/тени НЕ трогает (авторские). Перед save — бэкап .umap в
-#                   @@ASTORY_DEV_ROOT@@\_backup\<дата>_lightsfix\AstoryClient\Content\... (★ Т3: asda_headless_tool.backup_file) и ДИФФ-ГЕЙТ: изменились ТОЛЬКО разрешённые поля, иначе НЕ сохраняет.
-#   ASDA_LIGHT_OUT=<dir>  (умолч. @@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/lights) → lights_<map>.json + lights_<map>.md (+ lights_SUMMARY.md при ALL)
+#                   D:\game\Newfolder2\_backup\<дата>_lightsfix\AstoryClient\Content\... (★ Т3: asda_headless_tool.backup_file) и ДИФФ-ГЕЙТ: изменились ТОЛЬКО разрешённые поля, иначе НЕ сохраняет.
+#   ASDA_LIGHT_OUT=<dir>  (умолч. D:/game/Newfolder2/Reports/render_sets_2026-09-05/lights) → lights_<map>.json + lights_<map>.md (+ lights_SUMMARY.md при ALL)
 #   ASDA_LIGHT_PRESETS=<json> (умолч. Tools/asda_light_presets.json)
 #   ASDA_LIGHT_SELFTEST=1  (или аргумент --selftest) — самопроверка правил на синтетических записях БЕЗ UE (python Tools/asda_audit_local_lights.py --selftest)
 #
@@ -42,7 +42,7 @@ TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))                          
 PROJECT_DIR = os.path.abspath(os.path.join(TOOLS_DIR, ".."))                          # корень проекта AstoryClient
 MAP = os.environ.get("ASDA_MAP", "alpen")                                             # карта | ALL
 MODE = os.environ.get("ASDA_LIGHT_MODE", "audit").lower()                             # audit | dryfix | fix
-OUT_DIR = os.environ.get("ASDA_LIGHT_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/lights")   # куда писать json/md
+OUT_DIR = os.environ.get("ASDA_LIGHT_OUT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/lights")   # куда писать json/md
 PRESETS_PATH = os.environ.get("ASDA_LIGHT_PRESETS", os.path.join(TOOLS_DIR, "asda_light_presets.json"))  # пресеты/пороги
 LEVELS_ENV = os.environ.get("ASDA_LIGHT_LEVELS", "")                                  # явные пути уровней через '||'
 MARKER = "ЗАВЕРШЕНО (LIGHTS-FINISHED)"                                                # маркер для run_headless_safe.py --marker
@@ -340,7 +340,7 @@ def gate_changes(before, after, allowed=FIX_ALLOWED_FIELDS):
 
 def backup_umap(level_path):
     """Копия .umap до правки (закон backup-before-edit) — `asda_headless_tool.backup_file` (★ Т3, 11.10.2026):
-    @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_lightsfix\\<путь от @@ASTORY_DEV_ROOT_ESC@@>, сверка размера. Было: AstoryClient\\_backup\\…\\Content\\…,
+    D:\\game\\Newfolder2\\_backup\\<дата>_lightsfix\\<путь от D:\\game\\Newfolder2>, сверка размера. Было: AstoryClient\\_backup\\…\\Content\\…,
     и повторный запуск в тот же день ПЕРЕЗАПИСЫВАЛ копию уже правленым уровнем; теперь первая копия дня не трогается.
     Нет файла уровня — исключение (как прежний copy2). Возвращает путь копии."""
     import asda_headless_tool as HT

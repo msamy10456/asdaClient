@@ -13,14 +13,14 @@ scan_deployed.py — отчёт о НЕПЕРЕВЕДЁННОМ тексте п�
 Классификация: rus / lat (английский) / kor (непереведённый корейский) / neutral (цифры,
 знаки, имена ресурсов) / empty. В отчёты идут ТОЛЬКО lat и kor.
 
-Вывод: @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\untranslated_deployed\
+Вывод: D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\untranslated_deployed\
   _СВОДКА.txt        — счётчики по всем источникам
   <таблица>.txt      — построчно: ключ, поле, язык, текст
 """
 import os, io, sys, struct, zipfile, glob
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB")
+sys.path.insert(0, r"D:\game\Newfolder2\AstoryClient\Tools\ItemDB")
 import decode_item_db as D
 from merge_translate import dec_text, BBZ_SPECS, LOOSE_SPECS, parse_loose, loose_key
 # ВАЖНО: детектор берём из langdet, а НЕ из merge_translate. Тот проверял cp949 первым и
@@ -28,8 +28,8 @@ from merge_translate import dec_text, BBZ_SPECS, LOOSE_SPECS, parse_loose, loose
 # показывал переведённые строки как непереведённые.
 from langdet import lang
 
-CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
-OUTDIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\untranslated_deployed"
+CLIENT = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
+OUTDIR = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\untranslated_deployed"
 os.makedirs(OUTDIR, exist_ok=True)
 # Каталог ОЧИЩАЕТСЯ перед каждым прогоном: иначе таблица, где непереведённых стало ноль,
 # сохраняла бы старый отчёт с прошлого запуска и выглядела бы непереведённой.

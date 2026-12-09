@@ -20,7 +20,7 @@
 #   `SHELLITEM_ITEMLIST_grp`           → T 149 (контрол 6083  `Origin "4 149"`)
 #   `SHELLITEM_STORE_Packageshop_grp`  → T 149 (контрол 58300 `Origin "4 149"`)
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_premium_shop_layout.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_premium_shop_layout.py
 #   Сухой прогон: set ASDA_PREMLAYOUT_DRYRUN=1
 import os
 import sys

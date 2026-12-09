@@ -3,7 +3,7 @@
 # Только ЧТЕНИЕ, ничего не пишет в ассеты. Отчёт → Reports/npc_name_tables_probe.txt
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\npc_name_tables_probe.txt"
+OUT = r"D:\game\Newfolder2\Reports\npc_name_tables_probe.txt"
 
 
 def rows(path):

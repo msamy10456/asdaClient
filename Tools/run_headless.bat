@@ -7,11 +7,11 @@ REM Без аргумента — запускает импорт скелетн
 setlocal
 call "%~dp0asda_ue_engine.bat"
 set ENGINE=%ASDA_UE_EDITOR_CMD%
-set PROJECT=@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject
+set PROJECT=D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject
 set SCRIPT=%~1
-if "%SCRIPT%"=="" set SCRIPT=@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_skinned_models.py
+if "%SCRIPT%"=="" set SCRIPT=D:\game\Newfolder2\AstoryClient\Tools\asda_import_skinned_models.py
 for %%F in ("%SCRIPT%") do set NAME=%%~nF
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\headless_%NAME%.log
+set LOG=D:\game\Newfolder2\Reports\headless_%NAME%.log
 
 echo === Headless: %SCRIPT% ===
 echo === Лог: %LOG% ===

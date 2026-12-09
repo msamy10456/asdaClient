@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 import unreal, os
-SRC=r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\Util\T_Transparent.png"
+SRC=r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\Util\T_Transparent.png"
 DEST="/Game/AsdaAssets/Textures/Util"
 
 

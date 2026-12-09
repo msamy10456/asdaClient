@@ -42,7 +42,7 @@
 #
 #   Шаг ИДЕМПОТЕНТЕН: если `ZOrder` уже -1, правок 0 и ассет не сохраняется.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_title_tab_cover_z.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_title_tab_cover_z.py
 import traceback
 import os
 import sys

@@ -55,7 +55,7 @@ import asda_headless_tool as HT         # единая резервная коп
 EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder
 DRYRUN_ENV = "ASDA_OPTDMG_DRYRUN"   # ключ сухого прогона (его включает и `asda_ui_post_import --dry-run`)
-BACKUP_SET = "damage_text_option"   # набор бэкапа: @@ASTORY_DEV_ROOT@@\_backup\<дата>_damage_text_option\<путь>
+BACKUP_SET = "damage_text_option"   # набор бэкапа: D:\game\Newfolder2\_backup\<дата>_damage_text_option\<путь>
 
 TAG = "I1"                                # тег строки (вкладка «Интерфейс», строка 1)
 N = 9500                                  # база номеров планов строки (свободна: фаза 2 — 9110…9330, «Язык» 9160, «Эмоции» 9400)

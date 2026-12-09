@@ -173,7 +173,7 @@ namespace AsdaCloudSetTest
 			CheckStep(C, S);
 			if (S.bShot && !C->ShotTag.IsEmpty())
 			{
-				const FString File = FString::Printf(TEXT("@@ASTORY_DEV_ROOT_FWD@@/Reports/batch14_fog_pop/shots/%s_%s.png"), *C->ShotTag, S.Name);
+				const FString File = FString::Printf(TEXT("D:/game/Newfolder2/Reports/batch14_fog_pop/shots/%s_%s.png"), *C->ShotTag, S.Name);
 				FScreenshotRequest::RequestScreenshot(File, /*bShowUI=*/false, /*bAddUniqueSuffix=*/false);
 				C->Phase = 2; C->T0 = FPlatformTime::Seconds();
 				return true;

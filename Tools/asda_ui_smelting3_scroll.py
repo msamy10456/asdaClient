@@ -60,14 +60,14 @@ import asda_headless_tool as HT  # noqa: E402  ★ Т3 (11.10.2026): едина�
 
 # Ассет окна и его файл на диске (для проверки бэкапа).
 ASSET = "/Game/AsdaAssets/UI/Player_UI/Craft/WBP_Smelting3_Win"
-ASSET_FILE = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content\AsdaAssets\UI\Player_UI\Craft\WBP_Smelting3_Win.uasset"
-# Бэкап ДО записи (закон backup-before-edit; ★ Т3, 11.10.2026): набор `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_smelting3_scroll\
-#   <путь от @@ASTORY_DEV_ROOT@@>` (была прошитая папка `2026-09-25_smelting3_scroll`).
+ASSET_FILE = r"D:\game\Newfolder2\AstoryClient\Content\AsdaAssets\UI\Player_UI\Craft\WBP_Smelting3_Win.uasset"
+# Бэкап ДО записи (закон backup-before-edit; ★ Т3, 11.10.2026): набор `D:\game\Newfolder2\_backup\<дата запуска>_smelting3_scroll\
+#   <путь от D:\game\Newfolder2>` (была прошитая папка `2026-09-25_smelting3_scroll`).
 BACKUP_SET = "smelting3_scroll"
-AREA_ROOT = r"@@ASTORY_DEV_ROOT@@"
+AREA_ROOT = r"D:\game\Newfolder2"
 # Файлы данных — те же, что читает импортёр.
-INI = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui\gamemain_loc.ini"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+INI = r"D:\game\Newfolder2\Data\Decoded\jui\gamemain_loc.ini"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 # Атлас скина `Nomal_Scr` (`N_01.tga`) — тот же путь, что `AsdaNomalScr::kAtlasPath` в коде порта.
 ATLAS = "/Game/AsdaAssets/Textures/JUI/n_01.n_01"
 

@@ -16,11 +16,11 @@
 import os, io, json, glob, shutil, time
 
 TAG  = os.environ.get("ASDA_FXOFF_TAG", "BEFORE")
-OUTD = os.environ.get("ASDA_FXOFF_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_offset")
+OUTD = os.environ.get("ASDA_FXOFF_OUTD", r"D:/game/Newfolder2/Reports/fx_offset")
 RES  = os.environ.get("ASDA_FXOFF_RES", "1600x900")
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 
 # ярлык актора → (дистанция по горизонтали, подъём камеры над центром)
 TARGETS = [

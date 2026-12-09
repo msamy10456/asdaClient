@@ -16,7 +16,7 @@
 # Запуск: run_headless_rhi_tick.bat asda_check_propagate_alpha.py
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 LEVEL = os.environ.get("GACHA_PROBE_LEVEL", "/Game/Map/Login")
 WARMUP_TICKS = 600
 SETTLE_TICKS = 200

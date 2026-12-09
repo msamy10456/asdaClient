@@ -23,7 +23,7 @@
 # Запуск: UnrealEditor-Cmd.exe <проект> -ExecutePythonScript=<этот файл> -unattended -stdout
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 LEVEL = "/Temp/L_GachaGrey2"
 MACHINES = 2
 WARMUP_TICKS = 420

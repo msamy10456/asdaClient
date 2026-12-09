@@ -24,7 +24,7 @@
 #                                                              карманы, крыша, рассинхрон .TER↔.sim у подхода)
 #   python Tools/asda_portal_pockets.py --write              — записать `Tools/data/walk_closed/<карта>.json`
 #   --sim-dir <папка .SIM сервера> — ЖИВЫЕ `.sim` GameServer (после выкладки плавания 28.10 они отличаются от стока). Снять копию
-#     только чтением: scp -i %USERPROFILE%\.ssh\@@ASTORY_SSH_KEY_NAME@@ "Administrator@@@ASTORY_SERVER_VPN_IP@@:@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/GameServer/MapData_Info/*.sim" <папка>
+#     только чтением: scp -i %USERPROFILE%\.ssh\astory_server "Administrator@127.0.0.1:D:/game/Newfolder2/ASDA/Working_ASDA/v2/GameServer/MapData_Info/*.sim" <папка>
 #     (и `*.SIM` — у части файлов имя в верхнем регистре). md5 каждого .sim пишется в выходной json.
 # Ассет пишет `Tools/asda_export_closedbits.py` (headless). Самотест — `asda.SelfTest.ClosedTiles`.
 #

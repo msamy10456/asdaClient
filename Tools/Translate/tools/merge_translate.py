@@ -10,7 +10,7 @@ AsdaChroniclesInterlude_MINE строго ПО ID записей, без изм�
   * всё непокрытое (ID без пары / пустой текст в fanta / таблицы без раскладки) —
     в отдельные файлы-отчёты AstoryClient/Tools/Translate/reports/.
 
-Источник раскладок = @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB\decode_item_db.py (REGISTRY, реверс 1:1) и
+Источник раскладок = D:\game\Newfolder2\AstoryClient\Tools\ItemDB\decode_item_db.py (REGISTRY, реверс 1:1) и
 AstoryClient/Tools/extract_text_tables.py (loose-таблицы). Никаких выдуманных полей:
 меняются только задокументированные текст-поля; ресурс-ссылки (меши/иконки/текстуры)
 НЕ трогаются.
@@ -26,12 +26,12 @@ AstoryClient/Tools/extract_text_tables.py (loose-таблицы). Никаких
 """
 import os, sys, struct, hashlib, io
 
-sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB")
+sys.path.insert(0, r"D:\game\Newfolder2\AstoryClient\Tools\ItemDB")
 import decode_item_db as D
 
-ORIG_CLIENT  = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
-FANTA_CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\Fantazium"
-T            = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked"
+ORIG_CLIENT  = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
+FANTA_CLIENT = r"D:\game\Newfolder2\Donors\Fantazium"
+T            = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked"
 ORIG_BBZ_DIR  = os.path.join(T, r"tables_orig\Data\Character")
 FANTA_BBZ_DIR = os.path.join(T, r"tables_fanta\data\Character")
 OUT      = os.path.join(T, "out_client")

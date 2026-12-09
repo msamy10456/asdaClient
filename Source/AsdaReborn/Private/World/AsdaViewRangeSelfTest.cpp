@@ -166,7 +166,7 @@ namespace AsdaViewRangeTest
 	static void Shoot(const FCtxRef& C, const FString& Name)
 	{
 		++C->Shot;
-		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("@@ASTORY_DEV_ROOT_FWD@@/Reports/view_distance_1106/frames/%s.png"), *Name), /*bShowUI=*/false, /*bAddUniqueSuffix=*/false);
+		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("D:/game/Newfolder2/Reports/view_distance_1106/frames/%s.png"), *Name), /*bShowUI=*/false, /*bAddUniqueSuffix=*/false);
 	}
 
 	// Поставить ползунок.

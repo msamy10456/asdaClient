@@ -51,7 +51,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 DATA = os.path.join(HERE, "data", "ui_label_band.json")
-# Бэкап до записи (★ Т3, 11.10.2026): набор `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_labelband\<путь от @@ASTORY_DEV_ROOT@@>`
+# Бэкап до записи (★ Т3, 11.10.2026): набор `D:\game\Newfolder2\_backup\<дата запуска>_labelband\<путь от D:\game\Newfolder2>`
 #   (`T._ensure_backup` → `asda_headless_tool.backup_file`; была прошитая папка `2026-10-07_labelband`)
 BACKUP_SET = "labelband"
 # ASDA_LABELBAND_BACKUP — готовая папка набора целиком (переопределение, как прежде); не задана — None

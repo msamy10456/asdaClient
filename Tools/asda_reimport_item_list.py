@@ -9,7 +9,7 @@ asda_reimport_item_list.py — headless UE5 Python: точечный переи�
 Логика импорта идентична (CSVImportFactory + FAsdaItemRow), чтобы ассет остался прежним по схеме.
 
 Запуск:
-  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_reimport_item_list.py
+  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_reimport_item_list.py
 """
 import io
 import json
@@ -17,7 +17,7 @@ import os
 
 import unreal
 
-PROJECT  = r'@@ASTORY_DEV_ROOT@@\AstoryClient'
+PROJECT  = r'D:\game\Newfolder2\AstoryClient'
 MANIFEST = os.path.join(PROJECT, 'Tools', '_out', 'itemdb_manifest.json')
 CSV_DIR  = os.path.join(PROJECT, 'RawAssets', 'Data', 'ItemDB')
 TMP_DIR  = os.path.join(PROJECT, 'Tools', '_out', 'dt_csv')
@@ -73,7 +73,7 @@ def main():
         log('  itemCode=%d -> %s' % (i, id2row.get(i, '<НЕТ СТРОКИ>')))
 
     # компактный отчёт в файл (в чат — только итог)
-    outp = r'@@ASTORY_DEV_ROOT@@\Reports\item_names_reimport.json'
+    outp = r'D:\game\Newfolder2\Reports\item_names_reimport.json'
     with io.open(outp, 'w', encoding='utf-8') as f:
         f.write(json.dumps({'rows': len(names), 'dash': dash,
                             'probes': {str(k): v for k, v in id2row.items()}},

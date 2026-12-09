@@ -16,13 +16,13 @@
 # Запуск:
 #   python Tools/set0_run_game.py Tools/cpu_insights_measure.py --map /Game/Map/alpen/alpen
 #     --arg "-trace=cpu,frame,gpu,counters" --arg "-statnamedevents"
-#     --arg "-tracefile=@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/cpu_alpen_L3.utrace"
+#     --arg "-tracefile=D:/game/Newfolder2/Reports/render_sets_2026-09-05/cpu_alpen_L3.utrace"
 #     --env ASDA_CPU_LEVEL=3 --env ASDA_CPU_TAG=alpen_L3 --marker "ЗАВЕРШЕНО"
 import os, json
 
 import unreal
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"          # каталог отчётов волны
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"          # каталог отчётов волны
 LEVEL = int(os.environ.get("ASDA_CPU_LEVEL", "3"))                # уровень качества sg.* (0 = Low, 3 = Epic)
 TAG = os.environ.get("ASDA_CPU_TAG", "L%d" % LEVEL)               # тег прогона в именах файлов
 MAP = os.environ.get("ASDA_CPU_MAP", "/Game/Map/alpen/alpen")     # карта прогона

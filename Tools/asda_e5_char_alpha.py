@@ -17,9 +17,9 @@
 import os, sys, io, struct, argparse, collections
 import asda_fmt_tex as _FT   # общий декодер .TEX (волна 2 аудита дублей, E9)
 
-ORIG_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Donors/TRANSLATE_unpacked/textures_orig/Data/Character/Texture"
-PORT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Textures/Data/Character/Texture"
-OUT_DEFAULT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/e5a_char_alpha.md"
+ORIG_DIR = r"D:/game/Newfolder2/Donors/TRANSLATE_unpacked/textures_orig/Data/Character/Texture"
+PORT_DIR = r"D:/game/Newfolder2/AstoryClient/RawAssets/Textures/Data/Character/Texture"
+OUT_DEFAULT = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/e5a_char_alpha.md"
 TEX_MAGIC = 0x20040603
 FMT_NAMES = {22: "X8R8G8B8", 21: "A8R8G8B8", 20: "R8G8B8", 23: "R5G6B5", 25: "A1R5G5B5", 26: "A4R4G4B4"}
 

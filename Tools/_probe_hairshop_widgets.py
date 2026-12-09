@@ -8,7 +8,7 @@ B = unreal.AsdaUmgBuilder
 # ★ Ассет и файл вывода переопределяются переменными окружения — чтобы этим ЖЕ зондом
 #   смотреть любое окно и не плодить второй скрипт.
 A = os.environ.get("ASDA_PROBE_ASSET", "/Game/AsdaAssets/UI/Player_UI/Trade/WBP_HAIRSHOP_WIN")
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_hairshop_wbp_tree.txt"
+OUT = r"D:\game\Newfolder2\Reports\_hairshop_wbp_tree.txt"
 
 def walk(w, depth, lines):
     if w is None: return

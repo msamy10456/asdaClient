@@ -230,7 +230,7 @@ def _dump_node(bp, root, path, name, kind):
     node = _find(bp, name)
     if not node:
         unreal.log_error("[ручные-узлы] СНИМОК: в %s нет узла %s — снимать нечего "
-                         "(восстанови ассет из @@ASTORY_DEV_ROOT_ESC@@\\_backup\\UI_*)" % (path, name))
+                         "(восстанови ассет из D:\\game\\Newfolder2\\_backup\\UI_*)" % (path, name))
         return None
     parent = _parent_of(bp, node)
     siblings = _children(parent) if parent else []

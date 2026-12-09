@@ -58,7 +58,7 @@ from asda_login_guard import login_write_allowed   # единая проверк
 if not login_write_allowed():
     MAPS.pop("Login", None)
 # Куда класть план прогона. Переопределяется ASDA_FXB_OUT, чтобы новый прогон не затирал улики прошлого.
-OUT = os.environ.get("ASDA_FXB_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/fx_boost_plan.json")
+OUT = os.environ.get("ASDA_FXB_OUT", r"D:/game/Newfolder2/Reports/fx_f1/fx_boost_plan.json")
 
 MODE = os.environ.get("ASDA_FXB_MODE", "report")
 ONLY = {FXB.jeb_key(x) for x in os.environ.get("ASDA_FXB_ONLY", "").split(",") if x.strip()}

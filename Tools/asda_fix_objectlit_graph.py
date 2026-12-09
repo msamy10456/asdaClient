@@ -31,8 +31,8 @@ EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
 MP = unreal.MaterialProperty
 PATH = "/Game/Materials/M_AsdaObjectLit"
-FILE = "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content/Materials/M_AsdaObjectLit.uasset"
-READONLY_LIST = "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/_backup/2026-09-05_setC2/_readonly_list.txt"
+FILE = "D:/game/Newfolder2/AstoryClient/Content/Materials/M_AsdaObjectLit.uasset"
+READONLY_LIST = "D:/game/Newfolder2/AstoryClient/_backup/2026-09-05_setC2/_readonly_list.txt"
 EXPECTED = GEN.WIRE_OBJECT_EXPRESSIONS                       # ★ сет D: (9 + 7 листва) + 28 = 44
 # Соединений wire_object(): C — Tex.RGB→bc.A, bc→em.A, floor→em.B, Tex.A→om.A, fade→om.B = 5 (+1 заведомо пустой VertexColor→bc.B);
 #   P — BaseColor, Roughness, Metallic, Emissive, OpacityMask = 5. + листва (сет D): C 6, P 2 (ShadingModel, SubsurfaceColor).

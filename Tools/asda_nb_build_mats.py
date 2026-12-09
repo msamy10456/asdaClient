@@ -13,7 +13,7 @@
 # Запуск: run_headless.bat asda_nb_build_mats.py
 import os
 
-SRC_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/_out/nb_preview"
+SRC_DIR = r"D:/game/Newfolder2/AstoryClient/Tools/_out/nb_preview"
 PKG = "/Game/_PreviewNB"
 ROUGH_CONST = 0.9   # ровно то, что стоит в мастерах проекта (asda_build_materials_lit.py, ROUGH)
 

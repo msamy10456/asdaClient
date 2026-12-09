@@ -5,7 +5,7 @@
 import os, unreal
 MAP = os.environ.get("ASDA_MAP", "alpen")
 SEL = int(os.environ.get("ASDA_NPC_IDX", "0"))
-OUT = os.environ.get("ASDA_SHOT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/ue_npc_%s.png" % MAP)
+OUT = os.environ.get("ASDA_SHOT", r"D:/game/Newfolder2/Reports/ue_npc_%s.png" % MAP)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 

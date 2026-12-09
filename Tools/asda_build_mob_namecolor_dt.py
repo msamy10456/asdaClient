@@ -16,7 +16,7 @@
 #     [[ui-srgb-gamma-rule]] (FLinearColor(FColor)).
 #
 # Заполняет /Game/AsdaAssets/Data/Mob/DT_MobNameColors (RowStruct FAsdaMobNameColorRow).
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_build_mob_namecolor_dt.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_build_mob_namecolor_dt.py
 import unreal
 import os as _os_dtc  # noqa: E402  ★ дедуп №2 В2 Т4: общий шаг «заливка → сохранение» DataTable
 import sys as _sys_dtc  # noqa: E402

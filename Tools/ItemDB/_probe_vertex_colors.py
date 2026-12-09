@@ -11,7 +11,7 @@
 # «нормаль вверх», с высотой, с запечённым AO плитки (TerrainAlpha.b) и с яркостью цветовой плитки (TerrainColor.rgb)
 # в той же точке; однородность цвета внутри меша (объекты).
 #
-# Запуск:  python Tools/_probe_vertex_colors.py [--root @@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude] [--maps alpen,StagnantDesert,...]
+# Запуск:  python Tools/_probe_vertex_colors.py [--root D:/game/Newfolder2/Donors/AsdaChroniclesInterlude] [--maps alpen,StagnantDesert,...]
 #          [--md out.md]   — таблицы markdown в файл (по умолчанию печать в stdout)
 # Без numpy работает, с numpy — быстрее.
 
@@ -511,11 +511,11 @@ def fmt(v):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--root', default=r'@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude')
+    ap.add_argument('--root', default=r'D:/game/Newfolder2/Donors/AsdaChroniclesInterlude')
     ap.add_argument('--maps', default='alpen,StagnantDesert,nightvalley,alpen_dungeon')
     ap.add_argument('--md', default='')
     ap.add_argument('--jbm-limit', type=int, default=0)
-    ap.add_argument('--mapraw-dir', default=r'@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps', help='откуда брать lightDir карты (.mapraw, поле lightDir)')
+    ap.add_argument('--mapraw-dir', default=r'D:/game/Newfolder2/Data/Export/maps', help='откуда брать lightDir карты (.mapraw, поле lightDir)')
     a = ap.parse_args(argv)
     out = []
     P = out.append

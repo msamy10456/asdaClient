@@ -52,7 +52,7 @@ EXCLUDE = [x for x in os.environ.get("ASDA_EXCLUDE", "eff_0_npc_99_exclam").spli
 DRY = os.environ.get("ASDA_DRY", "0") == "1"                  # сухой режим
 FORCE = os.environ.get("ASDA_FORCE", "0") == "1"              # переписывать чужой ShadowPhysicsAsset
 CLEAR = os.environ.get("ASDA_CLEAR", "0") == "1"              # обратимость: снять ShadowPhysicsAsset
-REPORT = os.environ.get("ASDA_PA_REPORT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/shadow_pa_report.json")
+REPORT = os.environ.get("ASDA_PA_REPORT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/shadow_pa_report.json")
 LOGIN_SKIPPED = []   # ★ 15.09.2026 (раздел 16): пропущенные пакеты сцены логина за прогон
 
 
@@ -141,8 +141,8 @@ PA_MAX = float(os.environ.get("ASDA_PA_MAX", "3200"))
 PA_DROP = float(os.environ.get("ASDA_PA_DROP", "100"))
 PA_LEN = float(os.environ.get("ASDA_PA_LEN", "1.0"))
 PA_FORCE = os.environ.get("ASDA_PA_FORCE", "0") == "1"
-CONTENT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
-READONLY_LIST = "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/_backup/2026-09-05_setC2/_readonly_list.txt"
+CONTENT = "D:/game/Newfolder2/AstoryClient/Content"
+READONLY_LIST = "D:/game/Newfolder2/AstoryClient/_backup/2026-09-05_setC2/_readonly_list.txt"
 
 
 def _writable(pkg):

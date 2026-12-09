@@ -7,7 +7,7 @@
 #   Ничего в проекте не меняет. Запуск: run_headless.bat asda_nb_export_src.py
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/_out/nb_preview"
+OUT_DIR = r"D:/game/Newfolder2/AstoryClient/Tools/_out/nb_preview"
 
 # Пятёрка образцов — РАЗНЫЕ типы поверхности. Пути сняты дампом asda_dump_mesh_textures.py.
 SAMPLES = [

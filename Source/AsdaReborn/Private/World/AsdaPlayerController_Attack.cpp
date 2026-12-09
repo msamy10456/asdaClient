@@ -2,6 +2,7 @@
 // AsdaPlayerController_Attack.cpp — ★ R2 10.11.2026 (разрез AsdaPlayerController.cpp, дословный перенос): атака: отложенный 4201, AttackTick, подбор лута, атака игрока.
 //   Общее для частей — в AsdaPlayerControllerInternal.h; шапка и реверс — в AsdaPlayerController.cpp.
 #include "World/AsdaPlayerController.h"
+#include "AsdaPkSubsystem.h"
 #include "World/AsdaOrbitCursor.h"   // ★ 07.11.2026: курсор при зажатой ПКМ скрыт и стоит на месте
 #include "World/AsdaAttackExit.h"   // ★ 01.11.2026: 4024/400 — выход своего из действия атаки (AsdaLeaveAttackAction)
 #include "Quest/AsdaBoardQuestSubsystem.h"   // ★ 28.10.2026: клик по миру при открытой доске объявлений — только закрыть (input.c:177)
@@ -783,7 +784,9 @@ void AAsdaPlayerController::EngagePlayerFromClick(AActor* Pl)
 		ASDA_CTRACE(EAsdaCT::Refuse, TEXT("PvP-клик: нет сети/мира/персонажа/цели-персонажа — атаки нет"));
 		return;
 	}
-	if (!Net->IsSelfPvpOn())
+	const int32 EarlyTU = WS->FindUserIdxByActor(Tgt);
+	const UAsdaPkSubsystem* Pk = UAsdaPkSubsystem::IsFeatureEnabled() ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+	if (!Net->IsSelfPvpOn() && !(Pk && EarlyTU >= 0 && Pk->IsRemoteFlagged(EarlyTU)))
 	{
 		ASDA_CTRACE(EAsdaCT::Pvp, TEXT("PvP-клик по '%s': свой PvP-режим выключен — ветки атаки нет (эталон)"), *Tgt->GetName());
 		return;   // [ОРИГИНАЛ] `localPlayer[1].buffFxSlots[160] == 1` — иначе ветки нет вовсе

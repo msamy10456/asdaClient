@@ -10,7 +10,7 @@ ASSETS = [
     "/Game/AsdaAssets/UI/Player_UI/Premium/WBP_SHELLITEM_STORE_WIN",
     "/Game/AsdaAssets/UI/Player_UI/Trade/WBP_HAIRSHOP_WIN",
 ]
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_premshop_wbp_tree.txt"
+OUT = r"D:\game\Newfolder2\Reports\_premshop_wbp_tree.txt"
 
 def walk(w, depth, lines, maxdepth):
     if w is None or depth > maxdepth:

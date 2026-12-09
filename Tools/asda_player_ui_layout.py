@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # Раскладка виджетов «UI игрока» (GameMain.JUI) по тематическим папкам /Game/AsdaAssets/UI/Player_UI/*.
-#   Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_player_ui_layout.py
+#   Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_player_ui_layout.py
 #   Перенос — ШТАТНЫЙ EditorAssetLibrary.rename_asset (ссылки не рвутся), затем починка редиректоров.
 #   Проверка: счётчик до/после, загрузка КАЖДОГО перенесённого ассета, отсутствие ObjectRedirector.
 import unreal

@@ -52,7 +52,7 @@
 #   Стало 133 узла. Заодно шаг ЧИНИТ ПОРЯДОК СЛОЁВ у узлов первой волны: styled-кнопка
 #   кладётся в панель последней и закрывала бы собственную подпись (см. `sink_under_caption`).
 #
-# Запуск:      run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_missing_interactive.py
+# Запуск:      run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_missing_interactive.py
 #   сухой:     set ASDA_MISSIACT_DRYRUN=1
 #   подробно:  set ASDA_MISSIACT_VERBOSE=1
 import importlib.util
@@ -63,7 +63,7 @@ import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX_DEST = "/Game/AsdaAssets/Textures/JUI"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 
 EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder

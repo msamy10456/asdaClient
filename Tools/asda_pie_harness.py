@@ -37,7 +37,7 @@ import subprocess
 UE_CMD = (os.path.join(os.environ["ASDA_UE_DIR"], "Engine", "Binaries", "Win64", "UnrealEditor-Cmd.exe")
           if os.environ.get("ASDA_UE_DIR") else r"D:/Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe")
 # Проект порта
-UPROJECT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject"
+UPROJECT = r"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject"
 # Программа анализа трасс (разбор .utrace без интерфейса)
 UNREAL_INSIGHTS = (os.path.join(os.environ["ASDA_UE_DIR"], "Engine", "Binaries", "Win64", "UnrealInsights.exe")
                    if os.environ.get("ASDA_UE_DIR") else r"D:/Games/UE_5.8/Engine/Binaries/Win64/UnrealInsights.exe")

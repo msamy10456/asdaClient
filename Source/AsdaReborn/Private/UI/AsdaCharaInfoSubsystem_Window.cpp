@@ -6,6 +6,8 @@
 
 #include "Components/PanelWidget.h"
 #include "AsdaCharaInfoSubsystem_Private.h"   // ★ R3-c 12.11.2026: общее для частей AsdaCharaInfoSubsystem*.cpp
+#include "AsdaPkSubsystem.h"
+#include "Text/AsdaLang.h"
 
 // ★★★ ОКНО «ОБО МНЕ» — `My_Introduction_Win`, IDNum 8300 (`gamemain_jui.ini:422364`, 300x175).
 //   Открывается кнопкой 987 страницы «Информация» (эталон `UI_Window_OnControlMessage`, case 0x3DB →
@@ -361,8 +363,22 @@ void UAsdaCharaInfoSubsystem::ApplyStaticTexts()
 	Vis(StatFmt.IsValidIndex(12) ? StatFmt[12].Node.Get() : nullptr, !bHideDead);  // 943  ST13
 	// 944/12323 («навык обработки предметов») мертвы всегда: единственный писатель `g_pStatValueLabel`
 	//   в оригинале НИКОГДА не присваивается (отчёт §6, дефект Д2) — оставляем скрытыми.
-	Vis(StatLabels.IsValidIndex(13) ? StatLabels[13].Get() : nullptr, false);
-	Vis(StatFmt.IsValidIndex(13) ? StatFmt[13].Node.Get() : nullptr, false);
+	const bool bShowPk = UAsdaPkSubsystem::IsFeatureEnabled();
+	if (bShowPk)
+	{
+		if (UTextBlock* PkLbl = StatLabels.IsValidIndex(13) ? Cast<UTextBlock>(StatLabels[13].Get()) : nullptr)
+		{
+			SetText(PkLbl, FAsdaLang::Current() == EAsdaLang::Ar ? TEXT("نقاط PK") : TEXT("PK Points"));
+			PkLbl->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+			PkLbl->SetRenderTranslation(FVector2D(0.f, 6.f));
+		}
+		if (UWidget* PkVal = StatFmt.IsValidIndex(13) ? StatFmt[13].Node.Get() : nullptr)
+		{
+			PkVal->SetRenderTranslation(FVector2D(0.f, 6.f));
+		}
+	}
+	Vis(StatLabels.IsValidIndex(13) ? StatLabels[13].Get() : nullptr, bShowPk);
+	Vis(StatFmt.IsValidIndex(13) ? StatFmt[13].Node.Get() : nullptr, bShowPk);
 	// Премиум-баланс: эталон гасит обе строки сразу после инициализации.
 	Vis(PreCashLabel.Get(), false);
 	Vis(PreCashValue.Get(), false);

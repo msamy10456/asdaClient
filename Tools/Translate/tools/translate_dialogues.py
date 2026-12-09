@@ -24,9 +24,9 @@ import os, io, sys, struct, glob, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from langdet import lang
 
-CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
-BACKUP = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\out_client"
-REPORT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\translate_dialogues.txt"
+CLIENT = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
+BACKUP = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\out_client"
+REPORT = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\translate_dialogues.txt"
 
 DIALOGUES = {
     "There is an Obelisk":

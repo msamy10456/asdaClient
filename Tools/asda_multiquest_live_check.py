@@ -25,8 +25,8 @@ import glob
 import os
 import shutil
 
-OUT_DIR = os.environ.get("ASDA_MQ_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/multiquest_live")
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = os.environ.get("ASDA_MQ_OUT", r"D:/game/Newfolder2/Reports/multiquest_live")
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 # NPC 108 «Grave Of Brave Worrior»: в SNQInfo у него есть и выдача (квест 150), и приём (149).
 LEVEL = "/Game/Map/alpen/alpen"
 

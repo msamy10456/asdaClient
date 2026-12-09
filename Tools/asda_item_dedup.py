@@ -22,7 +22,7 @@ r"""asda_item_dedup.py — ОБЩАЯ точка дедупликации пре
     функцией `remap()`/`remap_list()`/`remap_nsr()`; отключение для аудита — переменная окружения ASDA_NO_DEDUP_MAP=1.
   • ТОЧЕЧНАЯ правка боевых файлов (`python asda_item_dedup.py --apply`): меняются только значения-коды в известных
     полях, остальные байты файла (порядок ключей, отступы, кавычки, BOM, перевод строк) сохраняются побайтово; бэкап
-    каждого файла до правки — `@@ASTORY_DEV_ROOT@@\_backup\<дата>_item-dedup\<путь от @@ASTORY_DEV_ROOT@@>` (asda_headless_tool.backup_file).
+    каждого файла до правки — `D:\game\Newfolder2\_backup\<дата>_item-dedup\<путь от D:\game\Newfolder2>` (asda_headless_tool.backup_file).
 
 Запуск:
   python asda_item_dedup.py              — пробный прогон: сколько замен по каждому файлу (ничего не пишется)

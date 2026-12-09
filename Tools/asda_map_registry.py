@@ -6,7 +6,7 @@
 #   Сверки между ними не было, и новая карта (FlammioPlain, слоты сервера P30) требовала правки в 5–7 местах наугад.
 #
 # ЧТО ГЕНЕРИРУЕТСЯ из JSON (руками не править; правка = JSON + запуск этого скрипта):
-#   1. @@ASTORY_DEV_ROOT@@\Reports\map_table.csv              → DT_MapTable (строка FAsdaMapRow)
+#   1. D:\game\Newfolder2\Reports\map_table.csv              → DT_MapTable (строка FAsdaMapRow)
 #   2. Tools/asda_maps.py                                 — списки карт для инструментов (API прежний)
 #   3. RawAssets/Text/World/Map_info.csv                  → DT_Map_info (русские имена карт, id = mapId)
 #   4. Source/AsdaReborn/Public/World/AsdaMapRegistry.h   — C++: id, континенты, области карты мира, кроп городской
@@ -27,7 +27,7 @@
 #                                                    (затем обычный запуск — перегенерировать заголовок)
 #       --no-server   не ходить на живой сервер (нет сети)
 #       --no-client   не читать клиент (Map_info.BIN, папки map\)
-#       --dump        сверить ещё и с реестром клиента g_aMapEntityTable из живого дампа @@ASTORY_DEV_ROOT@@\RE\dumps\asda.dmp (долго)
+#       --dump        сверить ещё и с реестром клиента g_aMapEntityTable из живого дампа D:\game\Newfolder2\RE\dumps\asda.dmp (долго)
 #
 # ── ★ КАК ДОБАВИТЬ КАРТУ (пример: FlammioPlain) ──────────────────────────────────────────────────────────────
 #   0. Номер карты = следующий свободный id (сейчас 24). Id идут подряд без дыр — от них зависят массивы C++.
@@ -85,8 +85,8 @@ OUT_CPP = os.path.join(PROJECT_DIR, "Source", "AsdaReborn", "Public", "World", "
 OUT_ZONE_TOOL = os.path.join(TOOLS_DIR, "asda_export_map_zone_data.py")
 OUT_INI = os.path.join(PROJECT_DIR, "Config", "DefaultGame.ini")
 CONTENT_MAP = os.path.join(PROJECT_DIR, "Content", "Map")
-# ★ Т3 (11.10.2026, решение владельца): единый корень резервных копий @@ASTORY_DEV_ROOT@@\_backup (был AstoryClient\_backup;
-#   старые наборы там не трогаются). Путь внутри набора — от @@ASTORY_DEV_ROOT@@ (asda_headless_tool.backup_rel_path).
+# ★ Т3 (11.10.2026, решение владельца): единый корень резервных копий D:\game\Newfolder2\_backup (был AstoryClient\_backup;
+#   старые наборы там не трогаются). Путь внутри набора — от D:\game\Newfolder2 (asda_headless_tool.backup_rel_path).
 BACKUP_ROOT = _P.ROOT + os.sep + "_backup"
 # Живой сервер — ТОЛЬКО ЧТЕНИЕ. Путь со скобками; переопределяется переменной окружения.
 SERVER_V2 = _ST.LIVE_V2   # ★ дедуп №2 В2 Т7: один путь к живому серверу на все инструменты (переменная ASDA_SERVER_V2 — та же)
@@ -591,7 +591,7 @@ def rendered_outputs(reg):
 
 
 def _backup_path(path):
-    """Путь бэкапа: @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_map_registry\\<путь относительно @@ASTORY_DEV_ROOT_ESC@@> (★ Т3, 11.10.2026: был
+    """Путь бэкапа: D:\\game\\Newfolder2\\_backup\\<дата>_map_registry\\<путь относительно D:\\game\\Newfolder2> (★ Т3, 11.10.2026: был
     AstoryClient\\_backup\\…\\<путь от проекта | _root\\путь от корня>). Правило «копия дня + промежуточная со
     временем» — в _write_if_changed."""
     import asda_headless_tool as HT   # лениво: модулю реестра не нужен каркас при импорте
@@ -1009,7 +1009,7 @@ ASDA_MAPS_TEMPLATE = r'''# asda_maps.py — ЕДИНЫЙ список карт �
 #   Правка: источник (JSON) → `python Tools/asda_map_registry.py`; сверка со всеми слоями — `--check`.
 #
 # СВЕРЕНО С ДАННЫМИ (2026-08-01), а не «по большинству копий»:
-#   каталоги @@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\map              — 24 шт
+#   каталоги D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\map              — 24 шт
 #   минус  "flamio"  — заглушка: в каталоге только TILE11.TEX, .mapraw = 114 байт, .TER нет
 #   минус  "load"    — не карта: экраны загрузки (Start_logo.TEX, ad_img*.TEX)
 #   = 22 карты, и это ровно тот список, который был у 8 из 13 копий. Все 22 имеют .TER.
@@ -1094,7 +1094,7 @@ def main(argv=None):
     ap.add_argument("--diff", action="store_true", help="показать разницу, ничего не писать")
     ap.add_argument("--no-server", action="store_true", help="без живого сервера")
     ap.add_argument("--no-client", action="store_true", help="без клиента")
-    ap.add_argument("--dump", action="store_true", help="сверка с g_aMapEntityTable из @@ASTORY_DEV_ROOT_ESC@@\\RE\\dumps\\asda.dmp")
+    ap.add_argument("--dump", action="store_true", help="сверка с g_aMapEntityTable из D:\\game\\Newfolder2\\RE\\dumps\\asda.dmp")
     ap.add_argument("--fill-sce-fog", action="store_true", help="поля sce_fog из клиентских .SCE → JSON (без генерации)")
     a = ap.parse_args(argv)
     if a.fill_sce_fog:

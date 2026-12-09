@@ -15,7 +15,7 @@
 #   Запуск (UE закрыт на этих ассетах; дату файла сверяет обёртка):
 #     MSYS_NO_PATHCONV=1 python Tools/run_headless_safe.py Tools/asda_fx_jem_model_patch.py --marker "[jemmodel] ГОТОВО"
 #   ASDA_JEMPATCH_ONLY="jeb1;jeb2" — только перечисленные; ASDA_JEMPATCH_DRY=1 — посчитать и ничего не сохранять.
-#   Откат: бэкап .uasset (@@ASTORY_DEV_ROOT@@\_backup\2026-10-30_jem_multimesh\) или пересборка канала с ASDA_FX_JEM_FIRST_MESH=1.
+#   Откат: бэкап .uasset (D:\game\Newfolder2\_backup\2026-10-30_jem_multimesh\) или пересборка канала с ASDA_FX_JEM_FIRST_MESH=1.
 # ★ ЗАКОН [[tools-no-import-side-effects]]: при импорте модуль НИЧЕГО не делает.
 import os
 import sys

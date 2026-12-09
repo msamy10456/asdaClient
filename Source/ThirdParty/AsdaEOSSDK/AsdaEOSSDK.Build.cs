@@ -4,7 +4,7 @@
 // ЗАЧЕМ СВОЙ МОДУЛЬ. В движке UE 5.8 есть модуль `EOSSDK` (SDK 1.19.1.2, Engine/Source/ThirdParty/EOSSDK) и плагины
 //   EOSShared/OnlineSubsystemEOS. Античит в OSS EOS не входит (eac_docs_research.md §6), а SDK нам нужен свой — 1.19.2.1
 //   (план EAC_PLAN.md §1.6). Имя модуля НЕ `EOSSDK`, чтобы не столкнуться с движковым; плагины EOSShared/OSS EOS НЕ включены.
-//   Источник файлов — `@@ASTORY_DEV_ROOT@@\ThirdParty\EOS-SDK-58105819-Release-v1.19.2.1\SDK` (копия без изменений: Include, Lib, Bin):
+//   Источник файлов — `D:\game\Newfolder2\ThirdParty\EOS-SDK-58105819-Release-v1.19.2.1\SDK` (копия без изменений: Include, Lib, Bin):
 //   md5 DLL a1d5113a8709bd31d070aa5a78a766ef, md5 lib f6f61392814fdbd3448e212e2666fee5.
 //
 // КАК ГРУЗИТСЯ DLL. Импорт-библиотека линкуется, а сама DLL — ОТЛОЖЕННО (delay-load): клиентский модуль

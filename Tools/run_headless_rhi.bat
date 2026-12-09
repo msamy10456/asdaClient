@@ -12,7 +12,7 @@ chcp 65001 >nul
 set "SCRIPT=%~1"
 if not exist "%SCRIPT%" if exist "%~dp0%SCRIPT%" set "SCRIPT=%~dp0%SCRIPT%"
 for %%F in ("%SCRIPT%") do set NAME=%%~nF
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\headless_%NAME%.log
+set LOG=D:\game\Newfolder2\Reports\headless_%NAME%.log
 python "%~dp0run_headless_safe.py" "%SCRIPT%" --log "%LOG%" --exec-cmds --render-offscreen --quit-after --marker "%~2" %3 %4 %5 %6 %7 %8 %9
 set RC=%ERRORLEVEL%
 chcp %ASDA_CP_WAS% >nul

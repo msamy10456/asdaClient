@@ -2,7 +2,7 @@
 import unreal
 AT=unreal.AssetToolsHelpers.get_asset_tools()
 EAL=unreal.EditorAssetLibrary
-src=r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Fonts/AsdaUIFont.ttf"
+src=r"D:/game/Newfolder2/AstoryClient/RawAssets/Fonts/AsdaUIFont.ttf"
 dest="/Game/AsdaAssets/Fonts"
 
 

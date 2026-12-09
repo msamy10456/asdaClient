@@ -20,7 +20,7 @@ def main():
         except Exception:
             pass
     rows.sort(reverse=True)
-    with open(r"@@ASTORY_DEV_ROOT@@\Reports\alpen_actors.txt", "w", encoding="utf-8") as f:
+    with open(r"D:\game\Newfolder2\Reports\alpen_actors.txt", "w", encoding="utf-8") as f:
         for r in rows[:25]:
             f.write("%s | %s | origin=%s ext=%s\n" % (r[1], r[2], r[3], r[4]))
     unreal.log("ALPEN_ACTORS_DONE")

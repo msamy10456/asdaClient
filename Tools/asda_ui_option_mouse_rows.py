@@ -52,7 +52,7 @@ import asda_headless_tool as HT         # единая резервная коп
 EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder
 DRYRUN_ENV = "ASDA_OPTMOUSE_DRYRUN"   # ключ сухого прогона (его включает и `asda_ui_post_import --dry-run`)
-BACKUP_SET = "mouse_rows_v2"          # набор бэкапа: @@ASTORY_DEV_ROOT@@\_backup\<дата>_mouse_rows_v2\<путь> (★ v2: копия ассета ДО перекладки)
+BACKUP_SET = "mouse_rows_v2"          # набор бэкапа: D:\game\Newfolder2\_backup\<дата>_mouse_rows_v2\<путь> (★ v2: копия ассета ДО перекладки)
 
 PAGE = "SYSTEM_Op_INT_3_grp"              # под-страница 70350 «Разное»
 PAGE_LAST_ROW = "Box_Check_grp_33"        # последняя строка страницы с подписью (loc 30480)

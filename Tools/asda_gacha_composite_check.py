@@ -21,7 +21,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-FRAME_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+FRAME_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 FLOOR = 190.0            # светлый фон окна, на котором владелец видит «серую» тень
 SHADOW_TEX_COLOR = 31.0  # байт текстуры `gachya_shadow` в ядре пятна (α = 204/255)
 

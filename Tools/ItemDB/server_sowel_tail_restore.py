@@ -507,7 +507,7 @@ def write_live():
     it_data = open(os.path.join(DIR_OUT, "item_table.txt"), "rb").read() if out_mode() == "reverse" else None
     stamp = time.strftime("%Y%m%d_%H%M")   # ★ свой суффикс на каждую выкладку: бэкапы прежних выкладок не перекрываются
     suffix = ".bak_sowelrestore_" + stamp
-    srv_bak = "@@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\_backup\\sowelrestore_" + stamp
+    srv_bak = "D:\\game\\Newfolder2\\ASDA\\Working_ASDA\\v2\\_backup\\sowelrestore_" + stamp
     for gs in stack_layout.GS_FOLDERS:
         print("площадка %s:" % gs)
         srv_io.put_live(gs + "/" + REL, data, suffix, srv_bak, os.path.join(WORK, "live_backup_" + stamp))

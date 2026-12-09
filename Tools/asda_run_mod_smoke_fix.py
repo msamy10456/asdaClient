@@ -2,7 +2,7 @@
 # asda_run_mod_smoke_fix.py — одна headless-сессия: мастера Modulate/ModAdd (D3D 6:4 «тёмный дым»)
 # + переимпорт эффектов 5 карт с mod-эффектами (eff_flammio-a_09/10, mdel_worker02-a_00/01).
 import os, unreal
-TOOLS = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools"
+TOOLS = r"D:/game/Newfolder2/AstoryClient/Tools"
 
 def run(script):
     p = os.path.join(TOOLS, script)

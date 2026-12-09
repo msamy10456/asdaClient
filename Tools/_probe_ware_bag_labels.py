@@ -2,7 +2,7 @@
 # Проверка: сколько ячеек-иконок и подписей количества реально лежит в группах сумок 1…8
 #   окна склада `WBP_WARE_WIN`. Нужна после `asda_ware_bag58_cell_names.py`, который достраивает
 #   подписи сумкам 5…8 (в `.JUI` их ячейки объявлены с пустым idc и приехали безымянными).
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_ware_bag_labels.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_ware_bag_labels.py
 import traceback
 import unreal
 

@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # Headless-дамп дерева WBP_CHAT_NEW_SYSTEM: имя/класс/слот(анкоры SPAN|POINT, оффсеты)/родитель.
-#   Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_chat_system_widget.py
+#   Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_chat_system_widget.py
 #   Нужен, чтобы увидеть контролы, добавленные пользователем ВРУЧНУЮ в редакторе (RESIZE, SCROLL_*).
 import traceback
 import unreal

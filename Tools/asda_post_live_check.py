@@ -16,14 +16,14 @@
 #   5. ДЕФЕКТ A: клик по иконке МЕНЯЕТ выбранную строку      — `asda.Post.ClickIcon` (выбор X -> Y)
 #   6. окно реально рисуется на экране                       — снимок `post_window.png`
 #
-# ЗАПУСК: Tools\run_headless_rhi_tick.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_post_live_check.py
+# ЗАПУСК: Tools\run_headless_rhi_tick.bat D:\game\Newfolder2\AstoryClient\Tools\asda_post_live_check.py
 #   (именно `_tick`: без тика редактора PIE не крутит кадры и снимков не будет).
 import glob
 import os
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/post_live"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = r"D:/game/Newfolder2/Reports/post_live"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 LEVEL = "/Game/Map/Login"
 
 WARMUP = 240        # прогрев PIE: шейдеры, стриминг, GameMode

@@ -9,7 +9,7 @@ import os
 
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Data/_alpha_check"
+OUT = r"D:/game/Newfolder2/AstoryClient/RawAssets/Data/_alpha_check"
 TARGETS = [
     "/Game/AsdaAssets/Textures/Items/Texture/itm1_n_98_othr207_00",
     "/Game/AsdaAssets/Textures/system/Texture/font",

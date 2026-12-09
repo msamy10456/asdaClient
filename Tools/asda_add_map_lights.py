@@ -12,7 +12,7 @@ import asda_maps as _MAPS
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 import asda_mapraw as _MR   # ★ единый ридер .mapraw (была инлайн-копия чтения сцены на лямбдах)
 ML=unreal.MathLibrary
-MAP=os.environ.get("ASDA_MAP","alpen"); RAW=os.environ.get("ASDA_RAW",r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+MAP=os.environ.get("ASDA_MAP","alpen"); RAW=os.environ.get("ASDA_RAW",r"D:/game/Newfolder2/Data/Export/maps")
 def to_ue(x,y,z): return _C.to_ue(x,y,z,SCALE)   # ★ единая конверсия осей (asda_coords)
 les=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem); eas=unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 

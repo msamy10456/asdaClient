@@ -22,8 +22,8 @@ import glob
 import os
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/quest_reward_tip_exp"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = r"D:/game/Newfolder2/Reports/quest_reward_tip_exp"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 LEVEL = "/Game/Map/alpen/alpen"
 PAWN_LABEL = "TipExpProbePawn"
 

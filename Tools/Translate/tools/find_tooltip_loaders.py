@@ -11,7 +11,7 @@ find_tooltip_loaders.py — ищет загрузчики тултип-табл�
 import struct, sys
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
-EXE = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\system\AsdaStory.exe"
+EXE = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\system\AsdaStory.exe"
 STRLEN = 0x93BB78
 NAMES = [b"Item_tooltip.BIN", b"sowell_tooltip.BIN", b"SpecialItem_TooltipList.BIN",
          b"SpecialItem_BufTooltipList.BIN", b"stateInfotip.BIN", b"SoulstateInfotip.BIN"]

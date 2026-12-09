@@ -25,7 +25,7 @@ import sys as _sys_lg   # ★ 15.09.2026: защита сцены логина (
 _sys_lg.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_login_guard as _LG
 
-RAW_ROOT  = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Models"
+RAW_ROOT  = r"D:\game\Newfolder2\AstoryClient\RawAssets\Models"
 DEST_BASE = "/Game/AsdaAssets/Models"
 CATS      = ("Char", "Mob")          # Items многотекстурных не содержит (проверено: 0 из 243)
 

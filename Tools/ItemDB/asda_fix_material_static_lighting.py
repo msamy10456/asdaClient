@@ -21,7 +21,7 @@
 #   audit — ТОЛЬКО проверить и напечатать список, ничего не менять. Гонять ПЕРЕД УПАКОВКОЙ.
 #
 # Запуск (headless):
-#   UnrealEditor-Cmd.exe <проект> -ExecutePythonScript="@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/ItemDB/asda_fix_material_static_lighting.py"
+#   UnrealEditor-Cmd.exe <проект> -ExecutePythonScript="D:/game/Newfolder2/AstoryClient/Tools/ItemDB/asda_fix_material_static_lighting.py"
 #     -unattended -nopause -nosplash -nosound
 import os
 

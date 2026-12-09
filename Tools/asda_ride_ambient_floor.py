@@ -17,7 +17,7 @@
 #   МОДИФИЦИРУЮТСЯ, а не пересоздаются (пересоздание сбросило бы usage-флаги и порвало ссылки
 #   инстансов) — тот же приём, что у `asda_add_ambient_floor.py`.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ride_ambient_floor.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ride_ambient_floor.py
 import traceback
 import unreal
 

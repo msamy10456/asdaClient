@@ -8,7 +8,7 @@
 import os
 import unreal
 
-SRC = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\MapImage"
+SRC = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\MapImage"
 DST = "/Game/AsdaAssets/Textures/MapImage"
 EAL = unreal.EditorAssetLibrary
 

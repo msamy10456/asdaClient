@@ -10,7 +10,7 @@
 # ЧТО ДЕЛАЕТ: исправленные .glb (сборщик уже правлен) импортирует во ВРЕМЕННУЮ папку, сверяет, что все прочие дорожки совпадают с
 #   рабочими ассетами (иначе запись запрещена), и переносит в рабочие AnimSequence ТОЛЬКО отличающиеся дорожки. Меши, скелеты,
 #   материалы и прочие клипы не трогаются (полный переимпорт пересоздал бы папку NPC целиком). Бэкап каждого .uasset до записи
-#   (`@@ASTORY_DEV_ROOT@@\_backup\2026-11-04_npcanim\…`, md5). Временная папка удаляется. Идемпотентен (совпало — 0 правок).
+#   (`D:\game\Newfolder2\_backup\2026-11-04_npcanim\…`, md5). Временная папка удаляется. Идемпотентен (совпало — 0 правок).
 # ★ 04.11.2026 мобы: ASDA_NPCANIM_ROOT=/Game/AsdaAssets/Models/MobSkel, ASDA_NPCANIM_SET=mobanim, GLB_DIR=RawAssets/Models/Skeletal/Mob.
 # Вход: ASDA_NPCANIM_GLB_DIR — папка с исправленными .glb (по умолчанию RawAssets/Models/Skeletal/NPC), модели — ASDA_NPCANIM_MODELS
 #   (через запятую; по умолчанию пять моделей из отчёта). Сухой прогон: ASDA_NPCANIM_DRYRUN=1. Маркер «КЛИПЫ NPC ПО ИНДЕКСУ: ГОТОВО».
@@ -22,7 +22,7 @@ import sys
 ROOT = os.environ.get("ASDA_NPCANIM_ROOT") or "/Game/AsdaAssets/Models/NPC"   # ★ мобы: /Game/AsdaAssets/Models/MobSkel
 BACKUP_SET = os.environ.get("ASDA_NPCANIM_SET") or "npcanim"   # набор бэкапа: _backup/2026-11-04_<набор>
 TMP = "/Game/_Tmp_NpcClipBoneIndex"
-CONTENT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
+CONTENT = r"D:\game\Newfolder2\AstoryClient\Content"
 DEFAULT_MODELS = ["npc_m_m_ian-a_00", "mdel_mcrystal01-a_00", "npc_m_h_mine_sold_1-a_00",
                   "npc_m_h_mine_sold_2-a_00", "npc_m_h_mine_sold_3-a_00"]
 MAX_CHANGED = int(os.environ.get("ASDA_NPCANIM_MAXCHG") or 4)   # предохранитель: столько СУЩЕСТВУЮЩИХ дорожек клипа может отличаться (opara01 клип 11 — 11 костей за родителем)

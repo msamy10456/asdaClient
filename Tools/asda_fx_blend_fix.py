@@ -60,7 +60,7 @@ FX_DIR = "/Game/AsdaAssets/Effects"          # BP_Fx_<jeb>
 MAT_DIR = FX_DIR + "/Mat"                    # MIC канала
 TEX_DIR = FX_DIR + "/Tex"                    # текстуры канала
 MASTER_DIR = "/Game/Effects"                 # мастера эффектов
-REPORT_JSON = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/owner_1010/fx_blend_fix/plan_%s.json"   # план/итог прогона (%s = режим)
+REPORT_JSON = r"D:/game/Newfolder2/Reports/owner_1010/fx_blend_fix/plan_%s.json"   # план/итог прогона (%s = режим)
 
 # суффикс MIC → мастер
 MASTERS = {

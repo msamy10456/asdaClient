@@ -18,8 +18,8 @@
 import sys, os, re, codecs
 
 # --- пути по умолчанию (реальные источники) ---
-JUI_INI  = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui\login_jui.ini"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+JUI_INI  = r"D:\game\Newfolder2\Data\Decoded\jui\login_jui.ini"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 
 SCREEN_W = 1024
 SCREEN_H = 768

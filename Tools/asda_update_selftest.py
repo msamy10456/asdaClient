@@ -15,7 +15,7 @@
 # --client <exe> (волна 4): все сценарии гоняются через C++-клиент (AsdaLauncherCli.exe) вместо эталона на Python —
 #   те же проверки, те же ключевые слова отказов (тексты ошибок C++ совпадают с эталоном).
 # --server (волна 3): синтетическое хранилище с временными ключами выкладывается командой upload в /www/_selftest на
-#   @@ASTORY_UPDATE_HOST@@ (на сервере должен быть временно открыт префикс /_selftest/), эталонный клиент работает по
+#   127.0.0.1 (на сервере должен быть временно открыт префикс /_selftest/), эталонный клиент работает по
 #   HTTPS (Range, 206/Content-Range): установка, обновление, восстановление, повторная выкладка = 0 загрузок, удаление
 #   ненужного после третьей версии; в конце /www/_selftest на сервере очищается.
 #
@@ -403,7 +403,7 @@ def run_server(work):
             check(".tmp не отдаётся", False)
         except urllib.error.HTTPError as e:
             check(".tmp не отдаётся", e.code == 404, "HTTP %d" % e.code)
-        expect_fail("http:// к боевому адресу запрещён клиентом", lambda: C.HttpSource("http://@@ASTORY_UPDATE_HOST@@"), "https")
+        expect_fail("http:// к боевому адресу запрещён клиентом", lambda: C.HttpSource("http://127.0.0.1"), "https")
     finally:
         R.resolve_game_root = orig
         try:                                             # очистка /www/_selftest на сервере
@@ -429,7 +429,7 @@ def main(argv=None):
     """Точка входа."""
     ap = argparse.ArgumentParser(description="Сквозной самотест обновлений")
     ap.add_argument("--unit", action="store_true", help="синтетика, без настоящих сборок")
-    ap.add_argument("--server", action="store_true", help="выкладка синтетики на @@ASTORY_UPDATE_HOST@@/_selftest + клиент по HTTPS")
+    ap.add_argument("--server", action="store_true", help="выкладка синтетики на 127.0.0.1/_selftest + клиент по HTTPS")
     ap.add_argument("--build-a")
     ap.add_argument("--build-b")
     ap.add_argument("--work", help="рабочая папка (по умолчанию — новая во временной; существующую без маркера не трогаем)")

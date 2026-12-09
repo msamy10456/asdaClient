@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 import unreal, sys
-sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools")
+sys.path.insert(0, r"D:\game\Newfolder2\AstoryClient\Tools")
 import asda_ui_handmade as H
 
 

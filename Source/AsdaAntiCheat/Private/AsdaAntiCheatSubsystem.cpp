@@ -179,8 +179,8 @@ bool FAsdaEacEosBackend::CreatePlatform(const UAsdaAntiCheatSettings& S, FString
 	//   /token не уходил ни разу. В ini значение теперь в кавычках; здесь — страховка: адрес без хоста → адрес по умолчанию.
 	if (AuthBaseUrl.Len() <= 8 || !AuthBaseUrl.Contains(TEXT("://")))
 	{
-		ASDA_EAC_LOG(Warning, TEXT("[EAC] AuthBaseUrl из настроек «%s» без хоста — беру адрес по умолчанию https://@@ASTORY_AUTH_HOST@@"), *AuthBaseUrl);
-		AuthBaseUrl = TEXT("https://@@ASTORY_AUTH_HOST@@");
+		ASDA_EAC_LOG(Warning, TEXT("[EAC] AuthBaseUrl из настроек «%s» без хоста — беру адрес по умолчанию https://127.0.0.1"), *AuthBaseUrl);
+		AuthBaseUrl = TEXT("https://127.0.0.1");
 	}
 #if WITH_ASDA_EOSSDK
 	Platform = AsdaEacCreatePlatform(S, OutWhy);

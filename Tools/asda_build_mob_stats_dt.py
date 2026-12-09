@@ -16,7 +16,7 @@
 #   half=(+0x84), центр=позиция, центр.Y += half.Y; плашка = верх AABB (+50.0).
 #
 # Заполняет /Game/AsdaAssets/Data/Mob/DT_MobStats (RowStruct FAsdaMobStatsRow, RowName = MobId−1).
-# Запуск (headless): Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_build_mob_stats_dt.py
+# Запуск (headless): Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_build_mob_stats_dt.py
 import os as _os
 import struct
 import sys as _sys

@@ -26,9 +26,9 @@ _DBG = os.environ.get("JUI_DUMP_POS")   # если задан — путь к ф
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TRANS_JSON = os.path.join(HERE, "kor_ru_ui.json")   # словарь корейский→русский (переводим captions статически)
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
-TEX_SRC = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\JUI"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
+TEX_SRC = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\JUI"
 TEX_DEST = "/Game/AsdaAssets/Textures/JUI"
 CLASSES = {"gamemain": "GameMain", "commonwin": "CommonWin", "temp": "Temp", "login": "Login"}
 sel = ([a.lower() for a in os.environ.get("ASDA_JUI_CLASS", "").split() if a.lower() in CLASSES]
@@ -220,7 +220,7 @@ plane_screen_rects = J.plane_screen_rects
 # ── Проверка прозрачности UV-региона в атласе (PNG-альфа) — для авто-починки битых сегментов рамок ──
 #   В UE-python нет PIL → минимальный декодер PNG (zlib + un-filter). Кэш на путь. Даёт долю непрозрачных пикселей.
 import zlib as _zlib, struct as _struct
-_RAW_TEX_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures"
+_RAW_TEX_DIR = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures"
 _png_cache = {}   # path → (W,H,pixels bytes,bpp,alpha_index|None)
 _tex_path_cache = {}
 

@@ -7,7 +7,7 @@ REM   * БЕЗ -NullRHI     — иначе Slate не рисует, геомет
 REM   Сервера нет: самотест синтезирует 6597/6599/6601/6603/6605 и прогоняет их БОЕВЫМИ приёмниками
 REM   (asda.Craft.SelfTest, AsdaCraftWindowSubsystem.cpp); исходящие 6598/6600/6602/6604 ловит узкий перехват
 REM   (только свой опкод, снимается сам после первого пакета).
-REM   Кадры: @@ASTORY_DEV_ROOT@@\AstoryClient\Saved\Screenshots\WindowsEditor\asda_craft_w012_*.png
+REM   Кадры: D:\game\Newfolder2\AstoryClient\Saved\Screenshots\WindowsEditor\asda_craft_w012_*.png
 REM   Строки проверок — «САМОТЕСТ-76000», итог — «САМОТЕСТ-76000 ИТОГ».
 REM   ★ Волна В3 (26.09.2026): второй проход `asda.Craft.SelfTestRecipe` (через 10 с) — окно состава 77000, под-окна
 REM     77100/77200, выбор стека (К-6), снимок открытых окон (К-7), гейты «ремесло открыто»; кадры w3_*.png;
@@ -34,8 +34,8 @@ REM     закрыты после снимка) в обоих значениях
 setlocal
 call "%~dp0asda_ue_engine.bat"
 set ENGINE=%ASDA_UE_EDITOR_CMD%
-set PROJECT=@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\craft\headless_craft_game.log
+set PROJECT=D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject
+set LOG=D:\game\Newfolder2\Reports\craft\headless_craft_game.log
 set EXTRA=%~1
 if "%EXTRA%"=="-" set EXTRA=
 set PREFIX=

@@ -5,7 +5,7 @@ import os, unreal
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import asda_maps as _MAPS
-TOOLS = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools"
+TOOLS = r"D:/game/Newfolder2/AstoryClient/Tools"
 # ★ Список карт — ЕДИНЫЙ источник asda_maps.py (17 карт с НЕПУСТЫМ списком NPC (у inferion/t_castle_of_chess .npc пуст)).
 #   Было: локальный литерал (13 копий по тулам). Состав сверен 1:1.
 MAPS = _MAPS.MAPS_WITH_NPC

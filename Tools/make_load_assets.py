@@ -26,7 +26,7 @@ def main():
         factory = unreal.CSVImportFactory()
         factory.automated_import_settings.import_row_struct = row_struct
         task = unreal.AssetImportTask()
-        task.filename = r"@@ASTORY_DEV_ROOT@@\Reports\map_table.csv"
+        task.filename = r"D:\game\Newfolder2\Reports\map_table.csv"
         task.destination_path = data_dir
         task.destination_name = "DT_MapTable"
         task.factory = factory

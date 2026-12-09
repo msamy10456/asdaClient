@@ -2,7 +2,7 @@
 # import_login_music.py — импорт Login.wav (BGM логина, зациклённая) → /Game/AsdaAssets/Sounds/Music/Login.
 # Эталон: CSoundStream_PlayMusic("Login.mp3", loop=1) в state 4/9 (логин/char-make сцена creback).
 import unreal
-SRC = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Sounds\Music\Login.wav"
+SRC = r"D:\game\Newfolder2\AstoryClient\RawAssets\Sounds\Music\Login.wav"
 DEST = "/Game/AsdaAssets/Sounds/Music"
 FULL = DEST + "/Login"
 def log(m): unreal.log("[login_music] " + str(m))

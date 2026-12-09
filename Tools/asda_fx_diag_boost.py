@@ -22,7 +22,7 @@
 #   ASDA_FXD_KEY    alpen | nightvalley
 #   ASDA_FXD_CAM    метка камеры из fx_f1_<карта>.json (дефолт: первая)
 #   ASDA_FXD_ROW    ряд значений буста (дефолт "1,10,100,1000")
-#   ASDA_FXD_OUT    папка кадров (дефолт @@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1_diag)
+#   ASDA_FXD_OUT    папка кадров (дефолт D:/game/Newfolder2/Reports/fx_f1_diag)
 #   ASDA_FXD_RES    разрешение (дефолт 2560x1440)
 # Запуск:
 #   python Tools/set0_run_game.py Tools/asda_fx_diag_boost.py --map /Game/Map/alpen/alpen \
@@ -39,11 +39,11 @@ import asda_ue_paths as _UP   # ★ дедуп №2 В1 Т14: путь уров�
 KEY = os.environ.get("ASDA_FXD_KEY", "alpen")
 CAMLBL = os.environ.get("ASDA_FXD_CAM", "")
 ROW = [float(x) for x in os.environ.get("ASDA_FXD_ROW", "1,10,100,1000").split(",") if x.strip()]
-OUTD = os.environ.get("ASDA_FXD_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1_diag")
+OUTD = os.environ.get("ASDA_FXD_OUT", r"D:/game/Newfolder2/Reports/fx_f1_diag")
 RES = os.environ.get("ASDA_FXD_RES", "2560x1440")
 MODE = os.environ.get("ASDA_FXD_MODE", "curve")   # curve | roundtrip
-CAMS_IN = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/frames/fx_f1_%s.json" % KEY
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+CAMS_IN = r"D:/game/Newfolder2/Reports/fx_f1/frames/fx_f1_%s.json" % KEY
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 MAPS = {k: _UP.level_path(k) for k in ("alpen", "nightvalley")}   # карта → путь уровня /Game/Map/<a>/<a>
 SETTLE = 90
 WARMUP = 210

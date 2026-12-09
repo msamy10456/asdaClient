@@ -62,7 +62,7 @@ namespace AsdaChannelStopTest
 	static TArray<uint8> Body6015(int32 Map, uint8 Channel)
 	{
 		TArray<uint8> B; B.SetNumZeroed(26);
-		const char* Ip = "@@ASTORY_SERVER_WAN_IP@@";
+		const char* Ip = "127.0.0.1";
 		for (int32 i = 0; Ip[i]; ++i) { B[i] = (uint8)Ip[i]; }
 		B[16] = 0xF1; B[17] = 0x3C;
 		B[18] = 0x89; B[19] = 0x01; B[20] = 0x8D; B[21] = 0x01;

@@ -21,9 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from corpus import read_name
 from langdet import lang
 
-CLIENT_BBZ = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
-BACKUP = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\out_client\Data\Character\Bin.bbz.items_bak"
-REPORT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\translate_items.txt"
+CLIENT_BBZ = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
+BACKUP = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\out_client\Data\Character\Bin.bbz.items_bak"
+REPORT = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\translate_items.txt"
 
 SLOT = {35: "head", 36: "top", 37: "bottom", 38: "feet", 39: "hands"}
 

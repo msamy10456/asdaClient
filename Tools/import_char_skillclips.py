@@ -61,7 +61,7 @@ def guard_targets(g, expect):
 
 def backup_uasset(g, n):
     """Копия .uasset клипа до перезаписи — `asda_headless_tool.backup_file` (★ Т3, 11.10.2026): набор
-    @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_skillclips\\<путь от @@ASTORY_DEV_ROOT_ESC@@> (корень и раскладка те же), сверка размера. Было: повторный
+    D:\\game\\Newfolder2\\_backup\\<дата>_skillclips\\<путь от D:\\game\\Newfolder2> (корень и раскладка те же), сверка размера. Было: повторный
     импорт в тот же день ПЕРЕЗАПИСЫВАЛ копию; теперь первая копия дня — исходник до правки — не трогается.
     Возвращает True — копия есть и сверена (или исходника нет, перезаписывать нечего); False — сверка не прошла."""
     import asda_headless_tool as HT

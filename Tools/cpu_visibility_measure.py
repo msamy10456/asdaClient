@@ -21,8 +21,8 @@ import os, json, glob, shutil
 
 import unreal
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 LEVEL = int(os.environ.get("ASDA_VIS_LEVEL", "3"))          # уровень качества sg.* (0 = Low, 3 = Epic)
 TAG = os.environ.get("ASDA_VIS_TAG", "L%d" % LEVEL)
 MEASURE_SEC = float(os.environ.get("ASDA_VIS_SEC", "30"))   # суммарное время замера одной фазы (сумма срезов)

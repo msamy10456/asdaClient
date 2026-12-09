@@ -769,9 +769,8 @@ void UAsdaSystemOptionSubsystem::RebuildExtraComboItems()
 			AddLoc(SysOptLoc::kDx12, 1); AddLoc(SysOptLoc::kDx11, 0);
 			break;
 		case S7_Lang:
-			// ★ 09.10.2026: только выбираемые языки (арабский пока неактивен — решение владельца), порядок окна первого
-			//   запуска: English, Русский. Значение пункта — `EAsdaLang`.
-			AddLoc(SysOptLoc::kLangEn, (int32)EAsdaLang::En); AddLoc(SysOptLoc::kLangRu, (int32)EAsdaLang::Ru);
+			// Порядок языков в настройках: English, Русский, العربية. Значение пункта — `EAsdaLang`.
+			AddLoc(SysOptLoc::kLangEn, (int32)EAsdaLang::En); AddLoc(SysOptLoc::kLangRu, (int32)EAsdaLang::Ru); AddTxt(TEXT("العربية"), (int32)EAsdaLang::Ar);
 			break;
 		case I1_DmgText:
 			// ★ 18.10.2026: три режима поля `DamageTextMode` в порядке значений (разбор режимов — у поля профиля).

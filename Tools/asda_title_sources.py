@@ -31,7 +31,7 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 # ── пути источников ──────────────────────────────────────────────────────────
-ROOT = r'@@ASTORY_DEV_ROOT@@'
+ROOT = r'D:\game\Newfolder2'
 P_OURS   = os.path.join(ROOT, r'AstoryClient\RawAssets\Data\Character\title_list.bin')
 P_CSV    = os.path.join(ROOT, r'AstoryClient\RawAssets\Data\ItemDB\title_list.csv')
 P_ORIG   = os.path.join(ROOT, r'Donors\TRANSLATE_unpacked\tables_orig\Data\Character\title_list.bin')

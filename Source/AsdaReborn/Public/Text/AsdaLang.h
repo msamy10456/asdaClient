@@ -65,8 +65,8 @@ struct ASDAREBORN_API FAsdaLang
 	static bool ParseCode(const FString& S, EAsdaLang& Out);
 	// Код оригинала (`CConfig+0x14`): 7 RU, 2 EN, 8 AR — для сверок/журнала.
 	static int32 ToOriginalCode(EAsdaLang L);
-	// Активен ли язык для выбора игроком (арабский пока нет — решение владельца 09.10.2026).
-	static bool IsSelectable(EAsdaLang L) { return L != EAsdaLang::Ar; }
+	// Активен ли язык для выбора игроком (RU, EN, AR).
+	static bool IsSelectable(EAsdaLang L) { return true; }
 
 	// ── ПРОФИЛЬ (выбор игрока; действует со следующего запуска) ──
 	// Язык выбран игроком (в профиле есть значение) ИЛИ задан на сессию ключом командной строки.

@@ -14,7 +14,7 @@
 #     `Premium_PickBAR_{i+1}_grp` off(L−128 T0 R267 B148), внутри `Premium_PickBAR_{i+1}_{idx}_0`
 #     off(L128 T0 R76 B62) ⇒ локальное смещение (128, 0), размер контрола 76×62.
 #
-# ЗАПУСК:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_gacha_layout_check.py
+# ЗАПУСК:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_gacha_layout_check.py
 #   ASDA_GACHA_RT="2554x1354"  — размер кадра (по умолчанию как в живом логе владельца).
 #   ASDA_GACHA_N=2             — сколько автоматов (у нашей premium_gatya_data.bin записей две).
 import unreal, os

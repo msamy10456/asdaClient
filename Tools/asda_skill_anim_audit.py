@@ -29,7 +29,7 @@ import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))                # @@ASTORY_DEV_ROOT@@ (Tools → проект → ROOT)
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))                # D:\game\Newfolder2 (Tools → проект → ROOT)
 PORT = ROOT                                                           # раскладка клонов: всё наше — прямо в ROOT
 UE = os.path.dirname(HERE)                                            # проект UE (папка над Tools)
 DONOR = os.path.join(ROOT, "Donors", "AsdaChroniclesInterlude")

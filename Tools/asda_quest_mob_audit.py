@@ -18,10 +18,10 @@
 
 Источники (только чтение): клиент эталона `Donors\\AsdaChroniclesInterlude\\Data`, рабочий клиент `_MINE\\Data`
 (из него импортирован порт), данные порта `RawAssets`, сервер — копия `NpcServer\\Monster` и `\\Quest`, которую
-скрипт сам снимает по SSH/scp (`--fetch`, шару \\\\@@ASTORY_SERVER_HOSTNAME@@ НЕ трогаем) или берёт из `--server-dir`.
+скрипт сам снимает по SSH/scp (`--fetch`, шару \\\\DESKTOP-JR1PC97 НЕ трогаем) или берёт из `--server-dir`.
 
 Запуск:
-  python asda_quest_mob_audit.py --fetch --out @@ASTORY_DEV_ROOT_ESC@@\\Reports\\quest_mobs
+  python asda_quest_mob_audit.py --fetch --out D:\\game\\Newfolder2\\Reports\\quest_mobs
   python asda_quest_mob_audit.py --server-dir <копия NpcServer> --out <папка>
 Код возврата: 0 — все цели-мобы QDT по правилу эталона совпадают с сервером/спауном (кроме перечисленных
 в KNOWN_ORIG_DEFECTS); 1 — есть новые расхождения; 2 — нет данных.
@@ -42,10 +42,10 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_paths as _P  # noqa: E402  (пути — только через asda_paths)
 
-# Реквизиты dev-сервера (правило: только SSH, правка/чтение в @@ASTORY_SERVER_ROOT@@\Working_ASDA\v2).
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/NpcServer"
+# Реквизиты dev-сервера (правило: только SSH, правка/чтение в D:\game\Newfolder2\ASDA\Working_ASDA\v2).
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"
+SSH_HOST = "Administrator@127.0.0.1"
+SRV_ROOT = "D:/game/Newfolder2/ASDA/Working_ASDA/v2/NpcServer"
 
 # Размеры записей.
 QDT_REC, MOB_REC, MAI_REC, SVR_REC = 36, 272, 479, 74

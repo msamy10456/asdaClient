@@ -12,7 +12,7 @@
 import os
 import unreal
 
-CSV = r'@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\MessageRoutes.csv'
+CSV = r'D:\game\Newfolder2\AstoryClient\RawAssets\Data\MessageRoutes.csv'
 DST_DIR = '/Game/AsdaAssets/Data'
 DST_NAME = 'DT_MessageRoutes'
 ROW_STRUCT = '/Script/AsdaReborn.AsdaMsgRoute'

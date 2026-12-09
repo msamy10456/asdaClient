@@ -635,7 +635,7 @@ namespace AsdaSowelLevelTest
 		At(C, T + 1.0f, [C, TipOn]()
 		{
 			C->Expect(TipOn(C, EAsdaTipOwner::InfoSocket), TEXT("H1 наведение на камень списка 430…435 — подсказка камня на экране (`invSlotBuildTooltip`, ветка 0x1AE…0x1B3)"));
-			const FString File = FString::Printf(TEXT("@@ASTORY_DEV_ROOT_FWD@@/Reports/batch13/sowel_tip/%s_tray.png"), FAsdaLang::Code(FAsdaLang::Current()));
+			const FString File = FString::Printf(TEXT("D:/game/Newfolder2/Reports/batch13/sowel_tip/%s_tray.png"), FAsdaLang::Code(FAsdaLang::Current()));
 			FScreenshotRequest::RequestScreenshot(File, /*bShowUI*/ true, /*bAddFilenameSuffix*/ false);
 		});
 		At(C, T + 1.5f, [kAway]() { FSlateApplication::Get().SetCursorPos(kAway); });
@@ -679,7 +679,7 @@ namespace AsdaSowelLevelTest
 			const int32 ZBox = WM5->GetWindowZOrder(FName(TEXT("SOWELL_SELBOX")));
 			const int32 ZTip = WM5->GetWindowZOrder(FName(TEXT("ITEM_TIPWIN")));
 			C->Expect(ZTip > ZBox, FString::Printf(TEXT("H5б плашка над окном 1530: z %d > %d"), ZTip, ZBox));
-			const FString File = FString::Printf(TEXT("@@ASTORY_DEV_ROOT_FWD@@/Reports/batch13/sowel_tip/%s_selbox.png"), FAsdaLang::Code(FAsdaLang::Current()));
+			const FString File = FString::Printf(TEXT("D:/game/Newfolder2/Reports/batch13/sowel_tip/%s_selbox.png"), FAsdaLang::Code(FAsdaLang::Current()));
 			FScreenshotRequest::RequestScreenshot(File, /*bShowUI*/ true, /*bAddFilenameSuffix*/ false);
 		});
 		At(C, T + 5.4f, [kAway]() { FSlateApplication::Get().SetCursorPos(kAway); });

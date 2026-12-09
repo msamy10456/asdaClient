@@ -94,7 +94,7 @@ import unreal
 PKG = "/Game/Materials"
 NAME = "M_AsdaGachaScene3D"
 # Выгрузка графа текстом — единственный способ прочитать узлы из Python.
-T3D_DUMP = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d/M_AsdaGachaScene3D.T3D"
+T3D_DUMP = r"D:/game/Newfolder2/Reports/gacha_3d/M_AsdaGachaScene3D.T3D"
 
 # ★ Нижняя граница делителя: 1/255 — шаг самого 8-битного кадра. Меньше op в RT не бывает
 #   (там уже 0), а деление на ноль дало бы NaN и чёрные точки по краю тени.

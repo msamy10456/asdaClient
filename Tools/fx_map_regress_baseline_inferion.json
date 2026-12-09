@@ -1,6 +1,6 @@
 {
  "map": "inferion",
- "log": "@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_map_regress\\inferion_snapshot_20260927_195159.log",
+ "log": "D:/game/Newfolder2/Reports/fx_map_regress\\inferion_snapshot_20260927_195159.log",
  "actors": {
   "AsdaEffectActor_0": {
    "fx": "eff_waterfall-a_02",

@@ -37,10 +37,10 @@ import os
 import shutil
 import sys
 
-SRC = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Textures\JUI"
+SRC = r"D:\game\Newfolder2\AstoryClient\RawAssets\Textures\JUI"
 DEST = "/Game/AsdaAssets/Textures/JUI"
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content\AsdaAssets\Textures\JUI"
-BACKUP_ROOT = r"@@ASTORY_DEV_ROOT@@\_backup"
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content\AsdaAssets\Textures\JUI"
+BACKUP_ROOT = r"D:\game\Newfolder2\_backup"
 DEFAULT_REF = "/Game/AsdaAssets/Textures/JUI/s_item_l_18"
 
 # атласы, у которых слияние добавило ячейки (merge_atlases → merged_cells.csv) — список ПО УМОЛЧАНИЮ
@@ -69,7 +69,7 @@ def _tex_mip_levels(name):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import asda_fmt_tex as _FT
     import asda_paths as _P
-    roots = [_P.JUIDATA, r"@@ASTORY_DEV_ROOT@@\Donors\XYT\juidata", r"@@ASTORY_DEV_ROOT@@\Donors\ArabicASDAStory\juidata"]
+    roots = [_P.JUIDATA, r"D:\game\Newfolder2\Donors\XYT\juidata", r"D:\game\Newfolder2\Donors\ArabicASDAStory\juidata"]
     for root in roots:
         for dp, _dn, fns in os.walk(root):
             for fn in fns:

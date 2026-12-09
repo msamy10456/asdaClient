@@ -44,22 +44,22 @@ import asda_foliage as _FOL
 import asda_login_guard as _LG   # ★ 15.09.2026: меши сцены логина — только с ASDA_ALLOW_LOGIN_WRITE=1
 
 MODE = os.environ.get("ASDA_DF_MODE", "dry").lower()
-OUT = os.environ.get("ASDA_DF_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/setE1_df_%s.json" % MODE)
+OUT = os.environ.get("ASDA_DF_OUT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/setE1_df_%s.json" % MODE)
 # ★ Т3 (11.10.2026): ASDA_DF_BACKUP=<папка> — явная папка бэкапа в ПРЕЖНЕЙ раскладке (путь от корня проекта: <папка>\Content\…;
 #   её так читают драйверы сетов E1/E2 в Reports/render_sets_2026-09-05). Не задана (None) — единый корень:
-#   asda_headless_tool.backup_file, набор @@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_df_settings\<путь от @@ASTORY_DEV_ROOT@@>
+#   asda_headless_tool.backup_file, набор D:\game\Newfolder2\_backup\<дата запуска>_df_settings\<путь от D:\game\Newfolder2>
 #   (был прошитый AstoryClient\_backup\2026-09-06_setE1).
 BACKUP = os.environ.get("ASDA_DF_BACKUP") or None
-BACKUP_SET = "df_settings"   # имя набора в @@ASTORY_DEV_ROOT@@\_backup при незаданном ASDA_DF_BACKUP
+BACKUP_SET = "df_settings"   # имя набора в D:\game\Newfolder2\_backup при незаданном ASDA_DF_BACKUP
 TERRAIN_SCALE = float(os.environ.get("ASDA_DF_TERRAIN_SCALE", "2.0"))
 VERIFY1 = os.environ.get("ASDA_DF_VERIFY1", "") == "1"
 LIMIT = int(os.environ.get("ASDA_DF_LIMIT", "0") or 0)
 WAIT_SEC = float(os.environ.get("ASDA_DF_WAIT", "7200"))
 # ★ Сет E-2: пути (не карты) — StaticMesh под ними получают scale 0.0 (класс nodf)
 PATHS = [x.strip() for x in os.environ.get("ASDA_DF_PATHS", "").split("||") if x.strip()]
-CONTENT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
+CONTENT = r"D:/game/Newfolder2/AstoryClient/Content"
 def backup_dir():
-    """Папка набора бэкапа этого запуска: ASDA_DF_BACKUP или @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_df_settings (★ Т3; дата — при вызове,
+    """Папка набора бэкапа этого запуска: ASDA_DF_BACKUP или D:\\game\\Newfolder2\\_backup\\<дата>_df_settings (★ Т3; дата — при вызове,
     не при импорте)."""
     if BACKUP:
         return BACKUP
@@ -96,7 +96,7 @@ def backup_and_writable(package_name):
         return False
     if BACKUP:
         # прежняя раскладка явной папки (путь от корня проекта) — её читают драйверы сетов E
-        dst = os.path.join(BACKUP, os.path.relpath(src, r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient"))
+        dst = os.path.join(BACKUP, os.path.relpath(src, r"D:/game/Newfolder2/AstoryClient"))
         if not os.path.isfile(dst):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
@@ -111,7 +111,7 @@ def backup_and_writable(package_name):
         rl = readonly_list()
         os.makedirs(os.path.dirname(rl), exist_ok=True)
         with open(rl, "a", encoding="utf-8") as fh:
-            fh.write(os.path.relpath(src, r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient").replace("\\", "/") + "\n")
+            fh.write(os.path.relpath(src, r"D:/game/Newfolder2/AstoryClient").replace("\\", "/") + "\n")
     return True
 
 

@@ -58,7 +58,7 @@ B = unreal.AsdaUmgBuilder
 EPS = 0.05
 
 ASSET = "/Game/AsdaAssets/UI/Player_UI/System/WBP_SYSTEM_Option_NEW"
-JUI_INI = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui\gamemain_jui.ini"
+JUI_INI = r"D:\game\Newfolder2\Data\Decoded\jui\gamemain_jui.ini"
 
 # Узлы планов полос (имена импортёра `SideBar_Scr_<jui>_<план>`; план 0 жёлоб, 1 «−», 2 «+», 3 бегунок).
 #   232 — громкость музыки 70013, 235 — громкость эффектов 70016,

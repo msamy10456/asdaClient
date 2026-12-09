@@ -14,7 +14,7 @@ import re
 def main():
     import unreal
     EAL = unreal.EditorAssetLibrary
-    out = os.environ.get("ASDA_CDO_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/skillglow_1104/cdo_check.csv")
+    out = os.environ.get("ASDA_CDO_OUT", r"D:/game/Newfolder2/Reports/skillglow_1104/cdo_check.csv")
     names = [n for n in EAL.list_assets("/Game/AsdaAssets/Effects", False, False) if "/BP_Fx_" in n]
     stat = collections.Counter()
     rows = []

@@ -4,7 +4,7 @@
 #   портала под геометрией объектов) + `parity_tiles` (открыт в .TER, закрыт битом 0 .sim GameServer). Пишется ТОЛЬКО поле
 #   `closed_bits` (точечная запись, прочие поля ассета не трогаются). Карта без json: поле непустое — ОЧИЩАЕТСЯ (закрытий больше
 #   нет), пустое — ассет не трогается. Проверка: после сохранения поле перечитывается и сверяется с ожидаемым побайтно.
-#   Бэкап `.uasset` до записи — `@@ASTORY_DEV_ROOT@@\_backup\<ASDA_BACKUP_TAG или дата_closedbits>\AstoryClient\Content\Map\<карта>\`.
+#   Бэкап `.uasset` до записи — `D:\game\Newfolder2\_backup\<ASDA_BACKUP_TAG или дата_closedbits>\AstoryClient\Content\Map\<карта>\`.
 # Запуск: headless (run_headless_safe.py). Опц. ASDA_MAPS="firewayforest||silalis". Маркер успеха — «ЗАВЕРШЕНО: closedbits».
 import os, sys, json, shutil, datetime, unreal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

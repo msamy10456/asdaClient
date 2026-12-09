@@ -1,7 +1,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # _probe_await_maps.py — СВЕРКА уже залитых DT_TimList / DT_NmsList с байтами оригинальных .BIN.
 #   Читает АССЕТЫ (а не JSON, из которого их делали) и сравнивает с независимым разбором файла.
-#   Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_await_maps.py
+#   Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_await_maps.py
 import json as _json
 import os as _os
 import struct

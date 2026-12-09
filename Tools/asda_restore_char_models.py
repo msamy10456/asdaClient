@@ -32,7 +32,7 @@
 #   ASDA_RESTORE_LIMIT="N"        — взять первые N недостающих (дымовой прогон).
 #
 # Запуск (охват ОБЯЗАТЕЛЕН — см. ASDA_RESTORE_LIST ниже):
-#   ASDA_RESTORE_LIST=@@ASTORY_DEV_ROOT@@\Reports\audit_2026-09-02\lost_char_models_2026-09-04.txt \
+#   ASDA_RESTORE_LIST=D:\game\Newfolder2\Reports\audit_2026-09-02\lost_char_models_2026-09-04.txt \
 #   python Tools/run_headless_safe.py Tools/asda_restore_char_models.py \
 #             --marker "ВОССТАНОВЛЕНИЕ ЗАВЕРШЕНО" --idle 600 --timeout 10800
 import os

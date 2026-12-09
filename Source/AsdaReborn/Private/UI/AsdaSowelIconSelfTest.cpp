@@ -66,7 +66,7 @@ namespace AsdaSowelIconTest
 	// Кадр экрана с интерфейсом.
 	static void Shot(const TCHAR* Name)
 	{
-		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("@@ASTORY_DEV_ROOT_FWD@@/Reports/batch13/sowel_icons_check/%s_%s.png"),
+		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("D:/game/Newfolder2/Reports/batch13/sowel_icons_check/%s_%s.png"),
 			FAsdaLang::Code(FAsdaLang::Current()), Name), /*bShowUI*/ true, /*bAddFilenameSuffix*/ false);
 	}
 

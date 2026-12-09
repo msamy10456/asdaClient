@@ -35,9 +35,9 @@ import asda_jeb_parse as J
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 import asda_place_effects as PE
 
-SRC = os.path.join(r"@@ASTORY_DEV_ROOT@@", "Donors", "TRANSLATE_unpacked", "models_orig", "Data", "Effect", "Model")
-BPDIR = os.path.join(r"@@ASTORY_DEV_ROOT@@", "AstoryClient", "Content", "AsdaAssets", "Effects")
-OUT = os.path.join(r"@@ASTORY_DEV_ROOT@@", "Reports", "fx_mesh12_keys_patch.tsv")
+SRC = os.path.join(r"D:\game\Newfolder2", "Donors", "TRANSLATE_unpacked", "models_orig", "Data", "Effect", "Model")
+BPDIR = os.path.join(r"D:\game\Newfolder2", "AstoryClient", "Content", "AsdaAssets", "Effects")
+OUT = os.path.join(r"D:\game\Newfolder2", "Reports", "fx_mesh12_keys_patch.tsv")
 MESH_TYPES = (0x11, 0x12, 0x1F)
 
 

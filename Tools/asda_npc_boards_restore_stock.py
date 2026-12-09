@@ -15,8 +15,8 @@ import os
 import struct
 import sys
 
-STOCK = r"@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\NpcData_Info"
-CONTENT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
+STOCK = r"D:\game\Newfolder2\Donors\GameServer_stock\NpcData_Info"
+CONTENT = r"D:\game\Newfolder2\AstoryClient\Content"
 # (карта UE, файл .npc, NpcId, подстрока метки актора)
 BOARDS = [("silalis", "Sillaris.npc", 9, "raidboard"), ("rein", "Rein.npc", 148, "noticeboard")]
 

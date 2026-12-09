@@ -16,12 +16,12 @@ patch_name_len.py — снимает обрезку русских строк в
 хвост поля после имени заполняется 0x01 — после дешифровки это даёт 0x00, корректный
 терминатор C-строки. Маркер конца имени Фантазиума (0x7F) при этом убирается.
 
-Размеры полей взяты из проверенных раскладок REGISTRY (@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB\decode_item_db.py),
+Размеры полей взяты из проверенных раскладок REGISTRY (D:\game\Newfolder2\AstoryClient\Tools\ItemDB\decode_item_db.py),
 поэтому дешифровка не выходит за границу своего поля.
 """
 import os, struct, shutil, sys
 
-EXE = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\system\AsdaStory.exe"
+EXE = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\system\AsdaStory.exe"
 STRLEN = 0x93BB78
 
 # VA инструкции `call strlen` -> (размер поля, что это)

@@ -3,8 +3,8 @@
 # Не блокирует game thread: считает тики, на N-м делает HighResShot, копирует PNG в Reports.
 import unreal, os, glob, shutil
 def log(m): unreal.log("[shot_login] " + str(m))
-DEST  = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/casket_login_shot.png"
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+DEST  = r"D:/game/Newfolder2/Reports/casket_login_shot.png"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 

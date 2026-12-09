@@ -1,7 +1,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # Экспорт загрузочных текстур в PNG для визуальной проверки (есть ли белый паддинг снизу в самой текстуре).
 import unreal
-out = r"@@ASTORY_DEV_ROOT@@\Reports"
+out = r"D:\game\Newfolder2\Reports"
 
 
 def main():

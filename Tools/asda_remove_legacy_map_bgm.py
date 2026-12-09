@@ -16,7 +16,7 @@
 #   2) удаляет осиротевшую папку /Game/Audio/BGM (дубликат /Game/AsdaAssets/Sounds/Music,
 #      откуда треки берёт UAsdaSoundSubsystem) — только если на ассеты больше никто не ссылается.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_remove_legacy_map_bgm.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_remove_legacy_map_bgm.py
 import unreal
 
 EAL = unreal.EditorAssetLibrary

@@ -33,12 +33,12 @@ FX_DIR = "/Game/AsdaAssets/Effects"                     # каталог BP_Fx_*
 HALVES = ("modadda", "modaddsq", "modaddinv", "modaddc")   # эталонные аддитивные половины src 4 / 2 / 9 / 3
 VAR_RX = re.compile(r"^(MI_(.+)_(%s))(_fxb\d{3}(?:s\d+)?)$" % "|".join(HALVES))   # вариант буста на такой половине
 OLD_RX = re.compile(r"^MI_(.+)_modadd(?:_fxb\d{3}(?:s\d+)?)?$")   # прежняя половина M_AsdaEffectModAdd (имя «было»)
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/owner_1011/fx_unboost"      # отчёты прогона
+OUT_DIR = r"D:/game/Newfolder2/Reports/owner_1011/fx_unboost"      # отчёты прогона
 REPORT_JSON = OUT_DIR + "/unboost_%s.json"                       # итог прогона (%s = режим)
 TEX_ALPHA_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "asda_fx_tex_alpha.json")   # таблица
 #   альф текстур эффектов (stem → [min, max, утечка]); читают ещё asda_fx_blend_fix и asda_apply_fx_boost (через prior_half_zero)
 _TEX_ALPHA_CACHE = {}                                          # кэш таблицы альф на процесс (ключ — путь)
-PLAN_JSON = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/owner_1010/fx_blend_fix/plan_apply.json"   # «было» правки fx_blend_fix
+PLAN_JSON = r"D:/game/Newfolder2/Reports/owner_1010/fx_blend_fix/plan_apply.json"   # «было» правки fx_blend_fix
 
 
 def log(m):

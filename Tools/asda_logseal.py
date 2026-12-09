@@ -61,8 +61,8 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.dirname(HERE)                                                     # @@ASTORY_DEV_ROOT@@\AstoryClient
-ROOT_DIR = os.path.dirname(PROJECT_DIR)                                                 # @@ASTORY_DEV_ROOT@@
+PROJECT_DIR = os.path.dirname(HERE)                                                     # D:\game\Newfolder2\AstoryClient
+ROOT_DIR = os.path.dirname(PROJECT_DIR)                                                 # D:\game\Newfolder2
 # ★ 16.10.2026: ОТКРЫТЫЕ части ключа — в проекте (Perforce), чтобы сборка шла на любом ПК без закрытого ключа:
 #   Tools/data/logseal/current.txt (keyId текущей пары) и logseal_<keyId>.pub (X||Y, 64 б). Закрытый ключ нужен ТОЛЬКО
 #   для расшифровки (decrypt) и живёт вне проекта — в хранилище DPAPI (PRIV_STORE ниже); на другом ПК — import-backup.
@@ -268,7 +268,7 @@ def _container_stores():
     if la:
         pats.append(os.path.join(la, "Packages", "*", tail))
     pats.append(os.path.join("?:" + os.sep, "WpSystem", "*", "AppData", "Local", "Packages", "*", tail))
-    # ★ 19.10.2026 (владелец): копия того же файла DPAPI в папке проекта вне депо — @@ASTORY_DEV_ROOT_FWD@@/_keys/LogSeal
+    # ★ 19.10.2026 (владелец): копия того же файла DPAPI в папке проекта вне депо — D:/game/Newfolder2/_keys/LogSeal
     pats.append(PROJECT_KEY_BACKUP)
     seen, out = set(), []
     for pat in pats:
@@ -528,7 +528,7 @@ def _backup(path):
         from asda_headless_tool import backup_file   # единая копия до правки (закон backup-before-edit)
         return backup_file(path, BACKUP_SET, reuse=False)
     except OSError:
-        # ★ 16.10: другой ПК без @@ASTORY_DEV_ROOT@@\_backup — копия в Saved проекта (вне Perforce), сборка не останавливается.
+        # ★ 16.10: другой ПК без D:\game\Newfolder2\_backup — копия в Saved проекта (вне Perforce), сборка не останавливается.
         import shutil
         dst = os.path.join(PROJECT_DIR, "Saved", "Backup", BACKUP_SET,
                            datetime.datetime.now().strftime("%Y%m%d-%H%M%S"), os.path.basename(path))

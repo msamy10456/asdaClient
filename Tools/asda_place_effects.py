@@ -18,7 +18,7 @@ import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни �
 import asda_fx_common as _FXC
 
 MAP_NAME = os.environ.get("ASDA_MAP", "alpen")
-RAW_DIR  = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW_DIR  = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 MAT_ADD  = "/Game/Effects/M_AsdaEffectAdd"
 MAT_ALPHA= "/Game/Effects/M_AsdaEffectAlpha"
 # ★ D3D 6:4 (INVSRCALPHA:INVSRCCOLOR, «тёмный дым» flammio-a_09/10, worker02-a_00/01): Final =
@@ -79,7 +79,7 @@ def ensure_texture(tstem):
     #   DefaultTexture → additive-квад). Фолбэк: fxtex ВСЕХ карт (после родной карты и tex_misc).
     import glob as _glob
     cands=[os.path.join(RAW_DIR,MAP_NAME,"fxtex",tstem+".png"),
-           r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/effects/tex_misc/"+tstem+".png"]
+           r"D:/game/Newfolder2/Data/Export/effects/tex_misc/"+tstem+".png"]
     cands+=sorted(_glob.glob(os.path.join(RAW_DIR,"*","fxtex",tstem+".png")))
     for src in cands:
         if os.path.isfile(src):

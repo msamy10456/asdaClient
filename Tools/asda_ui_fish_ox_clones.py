@@ -65,7 +65,7 @@ TAG = "asda_ui_fish_ox_clones"                                  # метка с�
 #   `_ensure_backup` роняла любой ручной запуск.
 # ★ Т3 (11.10.2026): обход больше не нужен — `_ensure_backup` идёт через `asda_headless_tool.backup_file`, у которой копия,
 #   уже лежащая в наборе, — исходник до первой правки: не перезаписывается и не роняет запуск (строка «файл уже изменён после
-#   бэкапа»). Набор — `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_fish_ox_clones\<путь от @@ASTORY_DEV_ROOT@@>` (вычисляется при записи,
+#   бэкапа»). Набор — `D:\game\Newfolder2\_backup\<дата запуска>_fish_ox_clones\<путь от D:\game\Newfolder2>` (вычисляется при записи,
 #   не при импорте модуля).
 BACKUP_SET = "fish_ox_clones"
 

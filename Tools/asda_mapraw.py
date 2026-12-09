@@ -140,7 +140,7 @@ def require_sun_dir(sc, path=""):
 
     Потребители света (asda_convert_map_lit и т.п.) обязаны звать это, а не читать 'lightDir':
     ver<=2 несёт неверный вектор, и молча светить им нельзя — файл надо перегнать
-    (`AsdaMapViewer.exe <mapRoot> --export ALL @@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps`)."""
+    (`AsdaMapViewer.exe <mapRoot> --export ALL D:/game/Newfolder2/Data/Export/maps`)."""
     sd = sc.get("sunDir")
     if sd is None:
         raise ValueError("%s: .mapraw ver=%s без sunDir — перегони экспорт (нужна ver>=%d)"

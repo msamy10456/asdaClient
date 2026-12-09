@@ -30,9 +30,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unreal
 import asda_jeb_parse as J
 
-SRC = os.path.join(r"@@ASTORY_DEV_ROOT@@", "Donors", "TRANSLATE_unpacked", "models_orig", "Data", "Effect", "Model")
-BPDIR = os.path.join(r"@@ASTORY_DEV_ROOT@@", "AstoryClient", "Content", "AsdaAssets", "Effects")
-OUT = os.path.join(r"@@ASTORY_DEV_ROOT@@", "Reports", "fx_ground_truth_verify.tsv")
+SRC = os.path.join(r"D:\game\Newfolder2", "Donors", "TRANSLATE_unpacked", "models_orig", "Data", "Effect", "Model")
+BPDIR = os.path.join(r"D:\game\Newfolder2", "AstoryClient", "Content", "AsdaAssets", "Effects")
+OUT = os.path.join(r"D:\game\Newfolder2", "Reports", "fx_ground_truth_verify.tsv")
 
 # контрольные случаи: (basename BP, имя эмиттера)
 CONTROL = [

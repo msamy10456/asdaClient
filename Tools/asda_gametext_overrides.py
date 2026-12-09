@@ -23,8 +23,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_ledger as _L  # noqa: E402  ★ дедуп №2 В2 Т8: одно чтение ведомостей, одна семантика ячейки, одна точечная заливка DT
 
-LEDGER = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/data/gametext_overrides.json"
-CSV_PATH = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Text/GameText.csv"
+LEDGER = r"D:/game/Newfolder2/AstoryClient/Tools/data/gametext_overrides.json"
+CSV_PATH = r"D:/game/Newfolder2/AstoryClient/RawAssets/Text/GameText.csv"
 DT_PATH = "/Game/AsdaAssets/Text/DT_GameText"
 
 

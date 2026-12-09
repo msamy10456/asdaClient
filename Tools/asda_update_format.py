@@ -2,7 +2,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # asda_update_format.py — ★ ОБЩИЙ КОД ФОРМАТА ОБНОВЛЕНИЙ v1 (17.10.2026, система обновлений, волна 2).
 #
-# Спецификация — @@ASTORY_DEV_ROOT@@\Reports\updater\FORMAT_v1.md (её же реализует C++-лаунчер, волна 4).
+# Спецификация — D:\game\Newfolder2\Reports\updater\FORMAT_v1.md (её же реализует C++-лаунчер, волна 4).
 # Здесь: версии, конверты подписи Ed25519, списки кусков .plst, нарезка (.ucas по пакетам IoStore, прочее — контентная),
 # проверка путей, хранилище закрытых ключей (DPAPI + резервная копия под пароль — по образцу Tools/asda_logseal.py).
 # Пользователи: Tools/asda_release.py (выпуск), Tools/asda_update_client.py (эталонный клиент и тесты).

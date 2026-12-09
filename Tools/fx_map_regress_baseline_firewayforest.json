@@ -1,6 +1,6 @@
 {
  "map": "firewayforest",
- "log": "@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_map_regress\\firewayforest_snapshot_20260927_195319.log",
+ "log": "D:/game/Newfolder2/Reports/fx_map_regress\\firewayforest_snapshot_20260927_195319.log",
  "actors": {
   "AsdaEffectActor_41": {
    "fx": "eff_0_mdel_99_move-a_00",

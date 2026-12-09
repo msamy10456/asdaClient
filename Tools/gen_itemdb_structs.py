@@ -4,7 +4,7 @@
 r"""
 gen_itemdb_structs.py — КОДОГЕНЕРАТОР USTRUCT-строк DataTable для item-БД.
 
-Источник истины = REGISTRY из @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB\decode_item_db.py (точные типы полей,
+Источник истины = REGISTRY из D:\game\Newfolder2\AstoryClient\Tools\ItemDB\decode_item_db.py (точные типы полей,
 1:1 с реверсом форматов Bin.bbz). Для КАЖДОЙ таблицы генерит:
   * USTRUCT(BlueprintType) FAsda<Table>Row : public FTableRowBase — по одному UPROPERTY
     BlueprintReadOnly на колонку (типы из registry), + DataHex (если таблица с _data_hex).
@@ -20,8 +20,8 @@ gen_itemdb_structs.py — КОДОГЕНЕРАТОР USTRUCT-строк DataTabl
 import os, sys, json, re
 
 TOOLS_DIR   = os.path.dirname(os.path.abspath(__file__))
-DECODE_DIR  = r'@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB'
-PROJECT     = r'@@ASTORY_DEV_ROOT@@\AstoryClient'
+DECODE_DIR  = r'D:\game\Newfolder2\AstoryClient\Tools\ItemDB'
+PROJECT     = r'D:\game\Newfolder2\AstoryClient'
 PUBLIC_ITEMS= os.path.join(PROJECT, 'Source', 'AsdaReborn', 'Public', 'Items')
 OUT_DIR     = os.path.join(TOOLS_DIR, '_out')
 MODULE      = 'AsdaReborn'   # структуры компилируются в этот рантайм-модуль

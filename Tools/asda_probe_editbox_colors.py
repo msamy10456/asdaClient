@@ -12,8 +12,8 @@ import sys
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 UI_ROOT = "/Game/AsdaAssets/UI"
 EAL = unreal.EditorAssetLibrary
 

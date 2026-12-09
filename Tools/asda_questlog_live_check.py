@@ -27,8 +27,8 @@ import glob
 import os
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/questlog_live"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = r"D:/game/Newfolder2/Reports/questlog_live"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 LEVEL = "/Game/Map/alpen/alpen"
 
 WARMUP = 300

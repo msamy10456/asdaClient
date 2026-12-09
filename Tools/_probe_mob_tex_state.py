@@ -7,7 +7,7 @@ import unreal, os
 
 MEL = unreal.MaterialEditingLibrary
 EAL = unreal.EditorAssetLibrary
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_mob_tex_state.tsv"
+OUT = r"D:\game\Newfolder2\Reports\_mob_tex_state.tsv"
 
 def tex_of(mi):
     if not mi or not isinstance(mi, unreal.MaterialInstanceConstant):

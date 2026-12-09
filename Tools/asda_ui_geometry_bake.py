@@ -50,7 +50,7 @@
 #
 # ЧЕГО ЗДЕСЬ НЕТ И ПОЧЕМУ — см. раздел «ОТКЛОНЕНО» в конце файла.
 #
-# Запуск:    Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_geometry_bake.py
+# Запуск:    Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_geometry_bake.py
 #   сухой:   set ASDA_GEOMBAKE_DRYRUN=1   (ничего не пишет, только считает)
 import os
 import traceback

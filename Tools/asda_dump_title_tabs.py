@@ -9,8 +9,8 @@
 #
 # ★ НИЧЕГО НЕ СОХРАНЯЕТ. Ассеты только загружаются.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_dump_title_tabs.py
-#   Лог: @@ASTORY_DEV_ROOT@@\Reports\headless_asda_dump_title_tabs.log
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_dump_title_tabs.py
+#   Лог: D:\game\Newfolder2\Reports\headless_asda_dump_title_tabs.log
 import re
 import traceback
 import unreal

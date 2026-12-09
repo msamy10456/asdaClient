@@ -55,7 +55,7 @@ if __name__ == "__main__":
     else:
         # ВАЛИДАЦИЯ на Login.JUI vs login_jui.ini
         j = decrypt_jui(open(_os.path.join(_P.JUIDATA, "Login.JUI"), "rb").read())
-        ref = open(r"@@ASTORY_DEV_ROOT_FWD@@/Data/Decoded/jui/login_jui.ini", "rb").read()
+        ref = open(r"D:/game/Newfolder2/Data/Decoded/jui/login_jui.ini", "rb").read()
         print("декод Login.JUI: %d байт | эталон login_jui.ini: %d байт | СОВПАДАЕТ: %s" % (
             len(j), len(ref), j == ref))
         if j != ref:

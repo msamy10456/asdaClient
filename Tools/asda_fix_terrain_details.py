@@ -19,7 +19,7 @@
 #     -unattended -nopause -nosplash -nosound -NullRHI
 import os, json
 
-JSON_PATH = os.environ.get("ASDA_TER_JSON", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps/ter_details.json")
+JSON_PATH = os.environ.get("ASDA_TER_JSON", r"D:/game/Newfolder2/Data/Export/maps/ter_details.json")
 DRY = os.environ.get("ASDA_DRY", "") not in ("", "0")
 
 

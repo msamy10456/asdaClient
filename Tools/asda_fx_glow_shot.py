@@ -16,7 +16,7 @@
 #           --marker "GLOW-SHOT ЗАВЕРШЕНО" --env "ASDA_GLOW_FILTER=eff_mdel_soulidol"
 import os, io, json, glob, shutil, time
 
-OUTD = os.environ.get("ASDA_GLOW_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_glowui")
+OUTD = os.environ.get("ASDA_GLOW_OUTD", r"D:/game/Newfolder2/Reports/fx_glowui")
 KEY = os.environ.get("ASDA_GLOW_KEY", "alpen")
 FILTER = os.environ.get("ASDA_GLOW_FILTER", "eff_mdel_soulidol")
 CAM = os.environ.get("ASDA_GLOW_CAM", "-30700 5754 1669 -19.7 0")
@@ -28,9 +28,9 @@ BACK_CD = float(os.environ.get("ASDA_GLOW_BACK_CD", "7.68"))
 # отдаёт окно Slate). ★ ЗАМЕР 10.09.2026: в сессии `-game -unattended` automation-вариант НЕ ПИШЕТ
 # НИЧЕГО и не ругается — четыре «разных» кадра оказались одним и тем же старым файлом.
 SHOTAPI = os.environ.get("ASDA_GLOW_SHOTAPI", "console")
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 
 
 def main():

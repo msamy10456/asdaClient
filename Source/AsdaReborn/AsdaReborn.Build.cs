@@ -54,7 +54,7 @@ public class AsdaReborn : ModuleRules
 			//   MD5 пароля для AsdaId, сброс сессии, разрыв по KICK/нарушению). Модуль: Source/AsdaAntiCheat; отчёт eac/CLIENT_REPORT.md.
 			"AsdaAntiCheat",
 			// ★ 18.10.2026 проверка новой версии на ходу (UAsdaUpdateCheckSubsystem): GET keyring.json/version.json с
-			//   @@ASTORY_UPDATE_HOST@@ (HTTP), разбор конвертов (Json), подпись Ed25519 и SHA-256 — OpenSSL 1.1.1t движка (как лаунчер).
+			//   127.0.0.1 (HTTP), разбор конвертов (Json), подпись Ed25519 и SHA-256 — OpenSSL 1.1.1t движка (как лаунчер).
 			"HTTP", "Json", "OpenSSL"
 		});
 		if (Target.bBuildEditor)

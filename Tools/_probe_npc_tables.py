@@ -8,7 +8,7 @@
 #     · DT_SnqIct      — ключ, talkId, флаги категорий и данные условия;
 #     · DT_NpcSnq      — questId и пять ключей у обеих таблиц NPC;
 #     · DT_WarpList / DT_EpisodeTable / DT_EventItem — ключевые поля.
-#   Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_npc_tables.py
+#   Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_npc_tables.py
 import json
 import os
 import sys

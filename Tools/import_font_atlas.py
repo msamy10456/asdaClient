@@ -4,7 +4,7 @@
 #   Запуск: run_headless.bat import_font_atlas.py   (после make_font_atlas.py).
 import unreal, os
 
-SRC  = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Fonts\FontAtlas0.png"
+SRC  = r"D:\game\Newfolder2\AstoryClient\RawAssets\Fonts\FontAtlas0.png"
 DEST = "/Game/AsdaAssets/Fonts"
 
 def log(m): unreal.log("[import_font] " + str(m))

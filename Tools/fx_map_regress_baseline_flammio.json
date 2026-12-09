@@ -1,6 +1,6 @@
 {
  "map": "flammio",
- "log": "@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_map_regress\\flammio_snapshot_20260927_195027.log",
+ "log": "D:/game/Newfolder2/Reports/fx_map_regress\\flammio_snapshot_20260927_195027.log",
  "actors": {
   "AsdaEffectActor_172": {
    "fx": "eff_flammio-a_10",

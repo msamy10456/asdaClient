@@ -26,7 +26,7 @@
 # ★ ПРАВИЛО ГЕНЕРАТОРА тоже поправлено, иначе пересборка неба вернула бы 10.0:
 #   `asda_build_sky_dome.py` — дефолт `ASDA_SKY_SCROLL_BOOST` 10.0 → 9.0.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_bake_sky_material_params.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_bake_sky_material_params.py
 #   Сухой прогон: set ASDA_SKYMAT_DRYRUN=1
 import os
 import sys as _sys

@@ -27,9 +27,9 @@ MEL = unreal.MaterialEditingLibrary
 AR = unreal.AssetRegistryHelpers.get_asset_registry()
 RULES = os.environ.get("ASDA_FOLIAGE_JSON", os.path.join(os.path.dirname(os.path.abspath(__file__)), "setD_foliage_rules.json"))
 MODE = os.environ.get("ASDA_FOLIAGE_MODE", "apply").lower()
-REPORT = os.environ.get("ASDA_FOLIAGE_REPORT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/setD_foliage_report.json")
-READONLY_LIST = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/_backup/2026-09-05_setD/_readonly_list_mics.txt"
-CONTENT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
+REPORT = os.environ.get("ASDA_FOLIAGE_REPORT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/setD_foliage_report.json")
+READONLY_LIST = r"D:/game/Newfolder2/AstoryClient/_backup/2026-09-05_setD/_readonly_list_mics.txt"
+CONTENT = r"D:/game/Newfolder2/AstoryClient/Content"
 SWITCH = "Foliage"
 
 

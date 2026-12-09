@@ -4,8 +4,8 @@ r"""
 asda_server_txt.py — ЧТЕНИЕ СЕРВЕРНЫХ ТАБЛИЦ `.txt` ТАК, КАК ИХ ЧИТАЕТ САМ GameServer, И ОДИН ПУТЬ К ЖИВОМУ СЕРВЕРУ.
 
 ★ Дедуп №2, волна В2, пункт Т7 (`Reports/dedup_audit2/04_tools_python.md` §Т7). До него:
-  • путь к живому серверу был прошит в 6 инструментах в 4 написаниях (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)`, `\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)`,
-    `\\?\UNC\@@ASTORY_SERVER_HOSTNAME@@\…`, `//@@ASTORY_SERVER_HOSTNAME@@/…`);
+  • путь к живому серверу был прошит в 6 инструментах в 4 написаниях (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)`, `\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)`,
+    `\\?\UNC\DESKTOP-JR1PC97\…`, `//DESKTOP-JR1PC97/…`);
   • числа серверных таблиц разбирались пятью способами: свой `_atol` на регулярке, эмуляция `sscanf`, `int()` (падает на
     «13.5», «(1)», «12abc», а сервер берёт префикс), СРАВНЕНИЕ СТРОК (`fields[3] == "4"` — для «04» сервер видит 4,
     скрипт — нет), разбор ПО СТРОКАМ и ТАБАМ (сервер читает ПОТОК слов, строки ему не важны).
@@ -36,7 +36,7 @@ import os
 #   (её же раньше читал `asda_map_registry.SERVER_V2`; значение по умолчанию взято оттуда без изменений).
 #   Проверено 11.10.2026: все четыре прежних написания открываются из Python одинаково (2396 б ExpTable.txt) —
 #   замечание «обычный UNC со скобками не открывается» в шапках asda_charexp_sync/asda_hairtable_sync устарело.
-LIVE_V2 = os.environ.get("ASDA_SERVER_V2", "//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2")
+LIVE_V2 = os.environ.get("ASDA_SERVER_V2", "//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2")
 
 # Каталоги живого GameServer (имена папок — как в `fopen` загрузчиков сервера).
 LIVE_GAMESERVER = LIVE_V2 + "/GameServer"

@@ -452,7 +452,7 @@ def real_badpin():
     p = write("Logs/Sessions/%s_%d.alog" % (time.strftime("%Y%m%d-%H%M%S"), os.getpid()),
               sealed(3, "launcher badpin check"), time.time() - 5)
     r = subprocess.run([CLI, "log-upload", "--saved", SAVED, "--install-id-file", IDF, "--endpoint",
-                        "https://@@ASTORY_AUTH_HOST@@/api/v1/ingest", "--pin", "00" * 32], capture_output=True, timeout=90)
+                        "https://127.0.0.1/api/v1/ingest", "--pin", "00" * 32], capture_output=True, timeout=90)
     out = r.stdout.decode("utf-8", "replace")
     print(out.strip())
     ok_ = "LOGUPLOAD retry" in out and "корень цепочки не наш" in out and os.path.isfile(p)
@@ -467,7 +467,7 @@ def real_check(account):
           sealed(3, "launcher log-upload real check %s" % time.strftime("%Y-%m-%d %H:%M:%S")), time.time() - 5,
           meta=('{"account":"%s","session":"real-check"}' % account) if account else None)
     r = subprocess.run([CLI, "log-upload", "--saved", SAVED, "--install-id-file", IDF, "--endpoint",
-                        "https://@@ASTORY_AUTH_HOST@@/api/v1/ingest"], capture_output=True, timeout=60)
+                        "https://127.0.0.1/api/v1/ingest"], capture_output=True, timeout=60)
     out = r.stdout.decode("utf-8", "replace")
     print(out.strip())
     ok_ = "LOGUPLOAD uploaded" in out and any("Uploaded" in x for x in tree())
@@ -486,7 +486,7 @@ def main(argv=None):
     ap.add_argument("--real-badpin", action="store_true",
                     help="один настоящий запрос с чужим пином корня — ждём отказ пиннинга без отправки тела")
     ap.add_argument("--real", action="store_true",
-                    help="вместо самотеста — ОДИН настоящий запрос на https://@@ASTORY_AUTH_HOST@@/api/v1/ingest (синтетический журнал)")
+                    help="вместо самотеста — ОДИН настоящий запрос на https://127.0.0.1/api/v1/ingest (синтетический журнал)")
     ap.add_argument("--account", default="", help="--real: логин в .alog.meta (пусто — без логина, ляжет в _unknown)")
     a = ap.parse_args(argv)
     sys.path.insert(0, os.path.join(PORT_DIR, "AstoryClient", "Tools"))

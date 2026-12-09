@@ -2,14 +2,14 @@
 # _smoke_weapon_glow.py — СМОК свечения заточенного оружия/щита: для КАЖДОГО надетого предмета
 # item-БД (оружие itemType 9, щит itemType 8) × уровни заточки 5/6/7 строим имя .jeb ТЕМ ЖЕ правилом,
 # что и C++ (UAsdaWorldSubsystem::BuildGlowJebName), и проверяем, что BP_Fx существует и НЕ пустой.
-# Запуск: Tools/run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_smoke_weapon_glow.py
+# Запуск: Tools/run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_smoke_weapon_glow.py
 import sys, os, struct, collections
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unreal
 
-DATA_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Character"
+DATA_DIR = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Character"
 OUT_PKG = "/Game/AsdaAssets/Effects"
 WEAPON_BASE = {0: "ohs", 1: "ohs", 2: "spr", 3: "ths", 5: "stf", 8: "bow", 9: "xbow", 10: "bow", 11: "bali"}
 GRADE_CODE = {0: "co", 1: "uc", 2: "ra", 3: "he", 4: "le"}

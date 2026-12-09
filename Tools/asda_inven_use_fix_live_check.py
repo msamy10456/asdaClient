@@ -11,7 +11,7 @@
 #   офлайн-дамп ассетов их не видит в принципе. Проверяем теми же консольными командами,
 #   которыми пользуется владелец.
 #
-# ЗАПУСК: Tools\run_headless_rhi_tick.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_inven_use_fix_live_check.py
+# ЗАПУСК: Tools\run_headless_rhi_tick.bat D:\game\Newfolder2\AstoryClient\Tools\asda_inven_use_fix_live_check.py
 import os
 
 LEVEL = "/Game/Map/Login"

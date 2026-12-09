@@ -12,7 +12,7 @@
 import os, json, hashlib
 
 MODE = os.environ.get("ASDA_FIX_MODE", "dump")
-OUT = os.environ.get("ASDA_FIX_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_shadows/fix/mesh_state_%s.json" % MODE)
+OUT = os.environ.get("ASDA_FIX_OUT", r"D:/game/Newfolder2/Reports/backdrop_shadows/fix/mesh_state_%s.json" % MODE)
 DEST = "/Game/AsdaAssets/Models/Backdrop"
 
 

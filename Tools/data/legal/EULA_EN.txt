@@ -96,4 +96,4 @@ acceptance of the updated Agreement. This Agreement is governed by the laws of [
 conflict of law rules.
 
 13. CONTACT
-Questions about this Agreement: [CONTACT E-MAIL] — https://@@ASTORY_DOMAIN@@
+Questions about this Agreement: [CONTACT E-MAIL] — https://localhost

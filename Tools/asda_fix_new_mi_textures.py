@@ -19,9 +19,9 @@ import asda_maps as _MAPS
 
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
-CONTENT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
-APPLY_REPORT = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/map_children_transforms/apply_report.json"
-RAW = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps"
+CONTENT = r"D:/game/Newfolder2/AstoryClient/Content"
+APPLY_REPORT = r"D:/game/Newfolder2/Reports/map_children_transforms/apply_report.json"
+RAW = r"D:/game/Newfolder2/Data/Export/maps"
 APPLY = os.environ.get("ASDA_APPLY", "0") == "1"
 BACKUP = os.environ.get("ASDA_BACKUP", "")
 REPORT = os.environ.get("ASDA_REPORT", "")

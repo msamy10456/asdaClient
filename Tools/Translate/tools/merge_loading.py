@@ -23,8 +23,8 @@ merge_loading.py — русификация ЗАГРУЗОЧНЫХ ЭКРАНО�
 """
 import os, sys, struct, shutil
 
-CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
-FANTA  = r"@@ASTORY_DEV_ROOT@@\Donors\Fantazium"
+CLIENT = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
+FANTA  = r"D:\game\Newfolder2\Donors\Fantazium"
 HDR = 0x24
 
 def tex_info(p):

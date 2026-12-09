@@ -45,12 +45,12 @@ if HERE not in sys.path:
 import asda_jui_parse as J  # noqa: E402
 import asda_headless_tool as HT  # noqa: E402  ★ Т3 (11.10.2026): единая резервная копия `backup_file`
 
-# Бэкап ДО записи (★ Т3, 11.10.2026): набор `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_caption_name_yield\<путь от @@ASTORY_DEV_ROOT@@>`
+# Бэкап ДО записи (★ Т3, 11.10.2026): набор `D:\game\Newfolder2\_backup\<дата запуска>_caption_name_yield\<путь от D:\game\Newfolder2>`
 #   (была прошитая папка `2026-09-25_optwin`).
 BACKUP_SET = "caption_name_yield"
-AREA_ROOT = r"@@ASTORY_DEV_ROOT@@"
-CONTENT_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
+AREA_ROOT = r"D:\game\Newfolder2"
+CONTENT_DIR = r"D:\game\Newfolder2\AstoryClient\Content"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
 CLASSES = ("gamemain", "commonwin", "temp", "login")   # порядок = приоритет имени, как у импортёра
 
 

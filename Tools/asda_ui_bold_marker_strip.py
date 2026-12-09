@@ -36,13 +36,13 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 # Бэкап до записи (★ Т3, 11.10.2026): `asda_headless_tool.backup_file` через `T._ensure_backup`, набор
-#   `@@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_bold_marker_strip\<путь от @@ASTORY_DEV_ROOT@@>` (была прошитая папка `2026-10-07_audit_fixes2`).
+#   `D:\game\Newfolder2\_backup\<дата запуска>_bold_marker_strip\<путь от D:\game\Newfolder2>` (была прошитая папка `2026-10-07_audit_fixes2`).
 #   Повторный запуск после записи больше не падает: копия есть — это исходник до первой правки, она не перезаписывается.
 BACKUP_SET = "bold_marker_strip"
 # ASDA_BOLDSTRIP_BACKUP_ROOT — готовая папка набора целиком (переопределение, как прежде); не задана — None
 BACKUP_DIR_OVERRIDE = os.environ.get("ASDA_BOLDSTRIP_BACKUP_ROOT") or None
 PAIRS_JSON = os.path.join(HERE, "data", "ui_bold_marker_pairs.json")   # «было → стало» по словарю (93 ключа, 85 строк)
-UI_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content\AsdaAssets\UI"    # где искать ассеты окон
+UI_DIR = r"D:\game\Newfolder2\AstoryClient\Content\AsdaAssets\UI"    # где искать ассеты окон
 MARKER = u"жирный"                                              # пометка в UTF-16 (так FText лежит в .uasset)
 
 
@@ -71,7 +71,7 @@ def find_assets():
             p = os.path.join(root, fn)
             with open(p, "rb") as f:
                 if pat in f.read():
-                    rel = os.path.relpath(p, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content")[:-len(".uasset")]
+                    rel = os.path.relpath(p, r"D:\game\Newfolder2\AstoryClient\Content")[:-len(".uasset")]
                     out.append("/Game/" + rel.replace(os.sep, "/"))
     return sorted(out)
 

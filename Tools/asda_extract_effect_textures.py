@@ -13,8 +13,8 @@ import asda_fmt_tex as _FT   # общий декодер .TEX (волна 2 ау
 from PIL import Image
 
 BTZ = os.environ.get("ASDA_EFFECT_BTZ", _P.EFFECT_TEX_BTZ)
-OUT = os.environ.get("ASDA_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
-MISC = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/effects/tex_misc"
+OUT = os.environ.get("ASDA_OUT", r"D:/game/Newfolder2/Data/Export/maps")
+MISC = r"D:/game/Newfolder2/Data/Export/effects/tex_misc"
 
 def decode_tex(payload_raw):
     """Байты .tex → RGBA PIL.Image или None. Общий декод `asda_fmt_tex` с unpremultiply=True:

@@ -59,7 +59,7 @@
 ; AppId установщика: свой GUID у каждой сборки-форка (иначе один деинсталлятор и запись реестра с чужим установщиком).
 ;   Подставляет _setup\configure (ASTORY_INSTALLER_APP_GUID) — GUID БЕЗ фигурных скобок, например 1A2B3C4D-....;
 ;   скобки добавляются ниже: AppId={{{#AppGuid}} ({{ — литерал «{» в Inno Setup) и ключ Uninstall\{GUID}_is1.
-#define AppGuid "@@ASTORY_INSTALLER_APP_GUID@@"
+#define AppGuid "16754114-948B-4056-9219-08332BE173FA"
 #if Pos("@@", AppGuid) == 1
   #error AppGuid не задан: запустите _setup\configure.bat (ASTORY_INSTALLER_APP_GUID, GUID без скобок)
 #endif
@@ -73,9 +73,9 @@ AppName={#AppName}
 AppVersion={#AppVer}
 AppVerName={#AppName} {#AppVer}
 AppPublisher=AStory Remake
-AppPublisherURL=https://@@ASTORY_DOMAIN@@
-AppSupportURL=https://@@ASTORY_DOMAIN@@
-AppUpdatesURL=https://@@ASTORY_DOMAIN@@
+AppPublisherURL=https://localhost
+AppSupportURL=https://localhost
+AppUpdatesURL=https://localhost
 AppCopyright=AStory Remake
 VersionInfoVersion={#AppVer}.0
 VersionInfoProductName={#AppName}

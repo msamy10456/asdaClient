@@ -22,8 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-CONTENT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"                 # для бэкапа .umap
-BACKUP = r"@@ASTORY_DEV_ROOT@@\_backup\2026-11-08_flammio_npc"            # бэкап до записи
+CONTENT = r"D:\game\Newfolder2\AstoryClient\Content"                 # для бэкапа .umap
+BACKUP = r"D:\game\Newfolder2\_backup\2026-11-08_flammio_npc"            # бэкап до записи
 # Номер карты → файл NPC сервера (NpcServer\ini\MapInfo.ini, NonPlayerInfo_NNN) и папка уровня порта.
 MAPINFO = ["Sillaris", "Rein", "Conquester", "Alpen", "Night_Valley", "LostValley", "SunnyCoast", "Flammio", "palace_of_queen",
            "Castle_of_Chess", "t_Palace_of_Queen", "t_Castle_of_chess", "MountainFlamion", "Flabis", "StagnantDesert", "DragonLaiR",

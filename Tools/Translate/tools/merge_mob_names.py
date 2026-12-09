@@ -22,10 +22,10 @@ import os, io, sys, struct, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from langdet import lang
 
-CLIENT = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\Mob\Mob list.BIN"
-FANTA = r"@@ASTORY_DEV_ROOT@@\Donors\Fantazium\data\Mob\Mob list.BIN"
-BACKUP_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\out_client\Data\Mob"
-REPORT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\reports\mob_names.txt"
+CLIENT = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\Mob\Mob list.BIN"
+FANTA = r"D:\game\Newfolder2\Donors\Fantazium\data\Mob\Mob list.BIN"
+BACKUP_DIR = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\out_client\Data\Mob"
+REPORT = r"D:\game\Newfolder2\AstoryClient\Tools\Translate\reports\mob_names.txt"
 
 STRIDE, BASE = 272, 20
 NAME_OFF, NAME_CAP = 100, 32

@@ -8,7 +8,7 @@ except Exception: pass
 import unreal
 
 MAP_NAME = os.environ.get("ASDA_MAP", "alpen")
-OUT = os.environ.get("ASDA_DUMP_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_dump_%s.json" % MAP_NAME)
+OUT = os.environ.get("ASDA_DUMP_OUT", r"D:/game/Newfolder2/Reports/fx_dump_%s.json" % MAP_NAME)
 
 
 def v3(v): return [round(v.x, 4), round(v.y, 4), round(v.z, 4)]

@@ -1,6 +1,6 @@
 {
  "map": "castle_of_chaos",
- "log": "@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_map_regress\\castle_of_chaos_snapshot_20260927_195413.log",
+ "log": "D:/game/Newfolder2/Reports/fx_map_regress\\castle_of_chaos_snapshot_20260927_195413.log",
  "actors": {
   "AsdaEffectActor_0": {
    "fx": "eff_chessspade_a_01",

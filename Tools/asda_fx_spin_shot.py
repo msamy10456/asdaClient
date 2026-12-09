@@ -18,13 +18,13 @@
 import os, io, json, glob, shutil, time, math
 
 TAG  = os.environ.get("ASDA_FXSPIN_TAG", "BEFORE")
-OUTD = os.environ.get("ASDA_FXSPIN_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_spin")
+OUTD = os.environ.get("ASDA_FXSPIN_OUTD", r"D:/game/Newfolder2/Reports/fx_spin")
 RES  = os.environ.get("ASDA_FXSPIN_RES", "1600x900")
 PHASES = int(os.environ.get("ASDA_FXSPIN_PHASES", "4"))
 PHASE_DT = float(os.environ.get("ASDA_FXSPIN_PHASE_DT", "1.0"))
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 
 # ярлык актора → (дистанция, подъём камеры, азимут)
 TARGETS = [("MapEffect_eff_mdel_obsdoor02-a_00_03", 1400.0, 400.0, 35.0)]

@@ -31,7 +31,7 @@
 # `--verify` печатает разобранные строки и сверяет их число с числом непустых строк файла
 #   до первого нулевого года.
 #
-# Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_event_schedule.py
+# Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_event_schedule.py
 #   без UE: python asda_import_event_schedule.py --json-only
 #   сверка: python asda_import_event_schedule.py --verify
 import os as _os

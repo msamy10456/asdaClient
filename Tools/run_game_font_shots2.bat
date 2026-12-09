@@ -9,10 +9,10 @@ REM   Кадры: <проект>\Saved\Screenshots\<тег>_<окно>.png (asda
 setlocal
 call "%~dp0asda_ue_engine.bat"
 set ENGINE=%ASDA_UE_EDITOR_CMD%
-set PROJECT=@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject
+set PROJECT=D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject
 set TAG=%~1
 if "%TAG%"=="" set TAG=after
-set LOG=@@ASTORY_DEV_ROOT@@\RE\reports\font_regular_2026-09-24\game2_%TAG%.log
+set LOG=D:\game\Newfolder2\RE\reports\font_regular_2026-09-24\game2_%TAG%.log
 set U=/Game/AsdaAssets/UI/Player_UI
 set "SEQ=asda.UI.Seq wait 8"
 set "SEQ=%SEQ%|asda.UI.OpenByPath COMMUNITY_WIN %U%/Social/WBP_COMMUNITY_WIN 100|wait 1|shot %TAG%_community|asda.UI.JuiCloseAll"

@@ -10,7 +10,7 @@
 #   слота, анкоры, отступы, alignment/autosize/z, а у TextBlock — цвет и текст. Строки внутри окна
 #   СОРТИРУЮТСЯ, чтобы порядок обхода дерева не давал ложных расхождений.
 #
-#   ЗАПУСК:  set ASDA_DUMPALL_OUT=@@ASTORY_DEV_ROOT@@\Reports\ui_snapshot_before.txt
+#   ЗАПУСК:  set ASDA_DUMPALL_OUT=D:\game\Newfolder2\Reports\ui_snapshot_before.txt
 #            Tools\run_headless.bat Tools\asda_ui_dump_all.py
 import os
 
@@ -19,7 +19,7 @@ import unreal
 EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder
 
-OUT = os.environ.get("ASDA_DUMPALL_OUT") or r"@@ASTORY_DEV_ROOT@@\Reports\ui_snapshot.txt"
+OUT = os.environ.get("ASDA_DUMPALL_OUT") or r"D:\game\Newfolder2\Reports\ui_snapshot.txt"
 
 
 def main():

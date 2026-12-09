@@ -4,7 +4,7 @@
 #   НА КАЖДУЮ СБОРКУ (решение владельца 11.10.2026, «Дополнение 11.10» в Reports/anticheat/00_PLAN.md;
 #   мера 5 плана античита; волна В2, 12.10.2026).
 #
-# ЧТО ПИШЕТ (оба файла перезаписываются при каждом запуске, до записи — копия в @@ASTORY_DEV_ROOT@@\_backup\<дата>_pakcrypto\…
+# ЧТО ПИШЕТ (оба файла перезаписываются при каждом запуске, до записи — копия в D:\game\Newfolder2\_backup\<дата>_pakcrypto\…
 #   плюс снимок с меткой времени — чтобы ключ ЛЮБОЙ прошлой сборки можно было найти):
 #   1. Config/DefaultCrypto.ini — в формате, который читают UBT (EncryptionAndSigning.cs:323–400) и UAT/UnrealPak
 #      (CopyBuildToStagingDirectory.cs:4720 → Metadata/Crypto.json → -cryptokeys/-sign/-encryptindex):
@@ -45,7 +45,7 @@ import secrets
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.dirname(HERE)                                   # @@ASTORY_DEV_ROOT@@\AstoryClient
+PROJECT_DIR = os.path.dirname(HERE)                                   # D:\game\Newfolder2\AstoryClient
 CRYPTO_INI = os.path.join(PROJECT_DIR, "Config", "DefaultCrypto.ini")
 GEN_HEADER = os.path.join(PROJECT_DIR, "Source", "AsdaCore", "Private", "Crypto", "AsdaPakKey.generated.h")
 BACKUP_SET = "pakcrypto"
@@ -371,7 +371,7 @@ def check(verbose=True):
 #   (≈300 МБ, все имена функций и переменных — подарок автору чита). Проверено: CopyBuildToStagingDirectory.Automation.cs:3043
 #   (`if (!Params.NoDebugInfo) CopyManifestFilesToStageDir(... NonUFSDebugFiles ...)`), упаковка 14.10 без ключа — pdb в архиве.
 UAT_CMD = (r'& "D:\Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun '
-           r'-project="@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject" -noP4 -platform=Win64 '
+           r'-project="D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject" -noP4 -platform=Win64 '
            r'-clientconfig={cfg} -build -cook -stage -pak -archive -nodebuginfo -archivedirectory="{out}" -utf8output')
 
 
@@ -389,7 +389,7 @@ def main(argv=None):
     ap.add_argument("--no-backup", action="store_true", help="без копии перед перезаписью (не для релиза)")
     ap.add_argument("--print-uat", action="store_true", help="напечатать команду упаковки и выйти")
     ap.add_argument("--uat-config", default="Shipping", help="конфигурация для --print-uat (Shipping/Development)")
-    ap.add_argument("--uat-out", default=r"@@ASTORY_DEV_ROOT@@\Build\Dev", help="каталог архива для --print-uat")
+    ap.add_argument("--uat-out", default=r"D:\game\Newfolder2\Build\Dev", help="каталог архива для --print-uat")
     a = ap.parse_args(argv)
     if a.print_uat:
         print(UAT_CMD.format(cfg=a.uat_config, out=a.uat_out))

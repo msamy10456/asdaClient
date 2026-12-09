@@ -4,7 +4,7 @@
 #          (2) свойства текстов 2251/2246 — ищем причину «дёрганья» надписи.
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_party_win_dump.txt"
+OUT = r"D:\game\Newfolder2\Reports\_party_win_dump.txt"
 ASSETS = [
     "/Game/AsdaAssets/UI/Player_UI/Social/WBP_PARTY_WIN.WBP_PARTY_WIN",
     "/Game/AsdaAssets/UI/Player_UI/Social/WBP_PARTYDISPERSION.WBP_PARTYDISPERSION",

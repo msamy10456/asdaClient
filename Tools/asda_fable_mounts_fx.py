@@ -12,8 +12,8 @@ NEED = [
     ("itm1_n_96_vehicle_0033_e", None),   # шлейф колёс из RideEffect_tail.csv, которого не было среди BP_Fx_*
     # ★ 23.10.2026: брызги плавания донора (Asda2.exe 0x4D33E0: mode 0 swimeffet01 стоя, mode 1 swimeffet в движении);
     #   .jeb выгружены в Data/Export/FableEffects, текстуры swim / eff_1_char_99_swim1/3 — в effects/tex_misc.
-    ("swimeffet", r"@@ASTORY_DEV_ROOT@@\Data\Export\FableEffects"),
-    ("swimeffet01", r"@@ASTORY_DEV_ROOT@@\Data\Export\FableEffects"),
+    ("swimeffet", r"D:\game\Newfolder2\Data\Export\FableEffects"),
+    ("swimeffet01", r"D:\game\Newfolder2\Data\Export\FableEffects"),
 ]
 
 

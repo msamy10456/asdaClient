@@ -20,7 +20,7 @@ import os
 import sys
 
 ROOT = "/Game/AsdaAssets/Models/NPC"
-CONTENT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\Content"
+CONTENT = r"D:\game\Newfolder2\AstoryClient\Content"
 
 
 def log(m):

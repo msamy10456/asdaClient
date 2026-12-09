@@ -34,7 +34,7 @@
 #       +1488 i32  длина описания, затем само описание
 #       +…    i32 ×10 длины текстовых блоков (шагов), затем блоки подряд (только ненулевые)
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_quest_tables.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_quest_tables.py
 #   без UE:  python asda_import_quest_tables.py --csv-only
 #
 # ★ ЗАКОН: промежуточные JSON пишем ТОЛЬКО в `RawAssets\Data\**` — в `Content` редактор завёл бы

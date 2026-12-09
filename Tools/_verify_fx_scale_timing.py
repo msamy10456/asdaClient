@@ -22,7 +22,7 @@ import unreal
 import asda_jeb_parse as J
 
 PKG = "/Game/AsdaAssets/Effects"
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\fx_scale_timing_dump.tsv"
+OUT = r"D:\game\Newfolder2\Reports\fx_scale_timing_dump.tsv"
 
 RING = (0xE, 4, 0x15, 0x1A)
 QUAD = (1, 2, 0xB, 0xC, 0x13, 0x14, 0x18, 0x19)

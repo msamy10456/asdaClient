@@ -10,7 +10,7 @@ import unreal
 #   font.tex: EXP +, IMMUNE, DODGE, MISS; клетки и ширины слов те же — код рисует их по оригиналу) в /Game/L10N/en/…;
 #   движок подменяет его в игре при культуре en (в PIE — AsdaLangUiAssets). Без ключа — русский атлас, как раньше.
 LANG = os.environ.get("ASDA_COMBATFONT_LANG", "").strip().lower()
-SRC = r"@@ASTORY_DEV_ROOT@@\Reports\font_tex_en.png" if LANG == "en" else r"@@ASTORY_DEV_ROOT@@\Reports\font_tex.png"
+SRC = r"D:\game\Newfolder2\Reports\font_tex_en.png" if LANG == "en" else r"D:\game\Newfolder2\Reports\font_tex.png"
 DEST = "/Game/L10N/en/AsdaAssets/UI" if LANG == "en" else "/Game/AsdaAssets/UI"
 
 

@@ -32,7 +32,7 @@
 #   его по всем 251 окну без разрешения владельца нельзя (закон `no-ui-regeneration-without-permission`):
 #   это перекрасило бы видимость тысяч узлов разом.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_panel_own_visibility.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_panel_own_visibility.py
 #   Сухой прогон: set ASDA_PANELVIS_DRYRUN=1
 import os
 import sys

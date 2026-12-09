@@ -35,7 +35,7 @@ import asda_ledger as _L  # noqa: E402  ★ дедуп №2 В2 Т8: общая 
 EAL = unreal.EditorAssetLibrary
 AT = unreal.AssetToolsHelpers.get_asset_tools()
 ROW_STRUCT = "/Script/AsdaReborn.AsdaLocRow"           # FAsdaLocRow
-SRC_ROOT = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Text\L10N"
+SRC_ROOT = r"D:\game\Newfolder2\AstoryClient\RawAssets\Text\L10N"
 DST_ROOT = "/Game/AsdaAssets/Text/L10N"
 
 

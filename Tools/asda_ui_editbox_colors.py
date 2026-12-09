@@ -28,7 +28,7 @@
 #   списка оригинал берёт из скина списка (`DarkGrey_List CaptionColor = FFE9D6BC`), и порт уже так
 #   и делает в общей точке `UAsdaJuiComboBox` (`AsdaJuiComboBox.cpp:107`).
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_editbox_colors.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_editbox_colors.py
 #   Сухой прогон (ничего не сохраняет):  set ASDA_EDITCOL_DRYRUN=1
 import importlib.util
 import os
@@ -39,8 +39,8 @@ import traceback
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 UI_ROOT = "/Game/AsdaAssets/UI"
 CLASSES = ("gamemain", "commonwin", "temp", "login")
 EPS = 1.0 / 512.0          # допуск сравнения цвета (полбайта) — шаг не должен «дёргать» ассет впустую

@@ -8,7 +8,7 @@
 #   Переменные: ASDA_GLOW_OUT — куда положить json; ASDA_GLOW_LIMIT — сколько ассетов (0 = все).
 import os, json
 
-OUT = os.environ.get("ASDA_GLOW_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_glowui/glow_dump_before.json")
+OUT = os.environ.get("ASDA_GLOW_OUT", r"D:/game/Newfolder2/Reports/fx_glowui/glow_dump_before.json")
 LIMIT = int(os.environ.get("ASDA_GLOW_LIMIT", "0"))
 
 # Все поля структуры по snake_case-именам UE-Python. Новые (эмиссия) читаем «мягко»: до пересборки их нет.

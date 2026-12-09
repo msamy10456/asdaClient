@@ -4,7 +4,7 @@
 #   Закон [[full-structural-analysis-always]]: перед правкой — дамп КАЖДОГО контрола.
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_party_wbp_dump.txt"
+OUT = r"D:\game\Newfolder2\Reports\_party_wbp_dump.txt"
 PATHS = [
     "/Game/AsdaAssets/UI/Player_UI/Social/WBP_PARTYTAKE_WIN.WBP_PARTYTAKE_WIN",
     "/Game/AsdaAssets/UI/Player_UI/Social/WBP_PARTYBOX_WIN.WBP_PARTYBOX_WIN",

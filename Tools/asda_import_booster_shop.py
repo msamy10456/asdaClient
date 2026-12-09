@@ -51,7 +51,7 @@
 #
 # `--verify` собирает байты файлов ОБРАТНО из разобранных строк и сверяет md5 с исходниками.
 #
-# Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_booster_shop.py
+# Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_booster_shop.py
 #   без UE: python asda_import_booster_shop.py --json-only
 #   сверка: python asda_import_booster_shop.py --verify
 import os as _os

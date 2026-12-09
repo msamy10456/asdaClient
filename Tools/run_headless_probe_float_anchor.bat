@@ -10,8 +10,8 @@ REM   исключение или потолок тиков давали «УС�
 REM   chcp 65001 — чтобы маркер с кириллицей дошёл до обёртки целым; прежняя кодовая страница возвращается в конце.
 for /f "tokens=2 delims=:" %%C in ('chcp') do set "ASDA_CP_WAS=%%C"
 chcp 65001 >nul
-set SCRIPT=@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_float_anchor.py
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\headless__probe_float_anchor.log
+set SCRIPT=D:\game\Newfolder2\AstoryClient\Tools\_probe_float_anchor.py
+set LOG=D:\game\Newfolder2\Reports\headless__probe_float_anchor.log
 python "%~dp0run_headless_safe.py" "%SCRIPT%" --log "%LOG%" --exec-cmds --render-offscreen --res 1920x1200 --marker "ANCHOR_PROBE_OK" %*
 set RC=%ERRORLEVEL%
 chcp %ASDA_CP_WAS% >nul

@@ -120,7 +120,7 @@ def build_one_fixed(T, conv, zmodel, zmot, jm, clips_meta, out, blend_mat_suffix
             rep["degenerate"], rep["tex_fixes"])
 
 def find_archive(name):
-    fs=glob.glob(r"@@ASTORY_DEV_ROOT@@\**\%s"%name, recursive=True)
+    fs=glob.glob(r"D:\game\Newfolder2\**\%s"%name, recursive=True)
     return fs[0] if fs else None
 
 def clip_index(clip_base, model):

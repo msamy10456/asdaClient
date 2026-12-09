@@ -32,7 +32,7 @@ def _load(mod, fn):
 # по слоту → .jeb-глиф (charselect_render.md §4.1: Source[slot%3])
 GLYPHS = {0: "eft_creation02-a_00", 1: "eft_creation03-a_00", 2: "eft_creation04-a_00"}
 LEVEL    = "/Game/Map/Login"
-TEX_SRC  = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/effects/tex_misc"                # PNG-текстуры эффектов (извлечены extract_effect_textures)
+TEX_SRC  = r"D:/game/Newfolder2/Data/Export/effects/tex_misc"                # PNG-текстуры эффектов (извлечены extract_effect_textures)
 TEX_DEST = "/Game/AsdaAssets/Textures/Effects"                   # каталог текстур эффектов (catalog-all-resources)
 MAT_DEST = "/Game/AsdaAssets/Textures/Effects/Mat"
 MAT_ADD  = "/Game/Effects/M_AsdaEffectAdd"

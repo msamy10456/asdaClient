@@ -17,7 +17,7 @@ import asda_paths as _P
 import asda_maps as _MAPS
 
 MAP_NAME = os.environ.get("ASDA_MAP", "alpen")
-MANIFEST = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps/%s/npc_manifest.json" % MAP_NAME
+MANIFEST = r"D:/game/Newfolder2/Data/Export/maps/%s/npc_manifest.json" % MAP_NAME
 NPC_LIST = _P.NPC_LIST_BIN
 NPC_ROOT = _U.G_MODELS_NPC
 

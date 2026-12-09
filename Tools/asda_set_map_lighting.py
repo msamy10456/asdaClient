@@ -17,7 +17,7 @@ import asda_maps as _MAPS
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
 ar  = unreal.AssetRegistryHelpers.get_asset_registry()
-RAW = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps"
+RAW = r"D:/game/Newfolder2/Data/Export/maps"
 OBJ_MASTER = "/Game/Materials/M_AsdaObject"
 
 asset = _MAPS.map_asset_name  # ★ единый санитайзер имени карты (asda_maps.map_asset_name)

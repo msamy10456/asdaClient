@@ -20,7 +20,7 @@
 # Корни задаются через ASDA_ROOTS (через ';'), по умолчанию — папка интерфейса.
 #
 # Запуск (headless, редактор ЗАКРЫТ):
-#   UnrealEditor-Cmd.exe <проект> -ExecutePythonScript="@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/ItemDB/asda_ui_textures_never_stream.py"
+#   UnrealEditor-Cmd.exe <проект> -ExecutePythonScript="D:/game/Newfolder2/AstoryClient/Tools/ItemDB/asda_ui_textures_never_stream.py"
 #     -unattended -nopause -nosplash -nosound
 import os
 

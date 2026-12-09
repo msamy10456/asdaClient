@@ -9,7 +9,7 @@ MAPS = ["/Game/Map/Login",
         "/Game/Map/rein/rein",
         "/Game/Map/silverion/silverion"]
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\sun_shadow_dump.json"
+OUT = r"D:\game\Newfolder2\Reports\sun_shadow_dump.json"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 result = {}

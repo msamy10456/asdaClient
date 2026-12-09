@@ -2,6 +2,7 @@
 // AsdaHotbarSubsystem_Slots.cpp — ★ R2 10.11.2026 (разрез AsdaHotbarSubsystem.cpp, дословный перенос): эмоции, иконки, перестройка слота, шторка отката, стиль стака, страницы.
 //   Общее для частей — в AsdaHotbarSubsystemInternal.h; шапка и реверс — в AsdaHotbarSubsystem.cpp.
 #include "UI/AsdaHotbarSubsystem.h"
+#include "AsdaPkSubsystem.h"
 #include "AsdaDevConsole.h"   // ★ античит А2: ASDA_DEV_CVAR / ASDA_DEV_CONSOLE — дев-ключи и команды вне Shipping
 #include "UI/AsdaSoulmateSubsystem.h"    // ★ 06.11.2026: пара и «Друг в игре» — из карточки (`asda.Soul.SlotTruth`)
 #include "UI/AsdaCharaInfoSubsystem.h"   // ★ 06.11.2026: перерисовка лотков действий при смене пары
@@ -204,6 +205,15 @@ void UAsdaHotbarSubsystem::BuildEmotionLists()
 		else if (R.Type == 1 && R.Tag != TEXT("act_cancellation")) { EmotionList[1].Add(R.Tag); EmotionTip[1].Add(R.Name); }
 		else if (R.Type == 2 && R.Tag != TEXT("mes_couple"))       { EmotionList[2].Add(R.Tag); EmotionTip[2].Add(R.Name); }
 	}
+	// Extra Party slot (Group 1, Idx 3 -> code 103): Voice Mute/Unmute toggle
+	EmotionList[1].Add(TEXT("assist_mic"));
+	EmotionTip[1].Add(TEXT("Mute / Unmute Voice"));
+	// Extra Skill slot (Group 2, Idx 7 -> code 207): PK / Peace toggle (feature-isolated)
+	if (UAsdaPkSubsystem::IsFeatureEnabled())
+	{
+		EmotionList[2].Add(TEXT("pk_mode_peace"));
+		EmotionTip[2].Add(TEXT("PK / Peace Mode (Lv.20+)"));
+	}
 	UE_LOG(LogAsdaQuick, Log, TEXT("[хотбар] эмоции: списки построены — группа0 %d, группа1 %d, группа2 %d (всего записей %d)"),
 		EmotionList[0].Num(), EmotionList[1].Num(), EmotionList[2].Num(), Count);
 }
@@ -220,6 +230,15 @@ bool UAsdaHotbarSubsystem::ResolveEmotionIcon(int32 Code, FString& OutTex, bool&
 	else if (Code >= 200 && Code < 300) { List = 2; Idx = Code % 200; }
 	if (List < 0 || !EmotionList[List].IsValidIndex(Idx)) { return false; }
 	OutTex = EmotionList[List][Idx];
+	if (OutTex == TEXT("pk_mode_peace"))
+	{
+		const UGameInstance* GI = GetGameInstance();
+		const UAsdaPkSubsystem* Pk = GI ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+		if (Pk && Pk->GetPkMode() == EAsdaPkMode::Pk)
+		{
+			OutTex = TEXT("pk_mode_pk");
+		}
+	}
 
 	// Спец-правила `CHotbar_RefreshPage` (ui_core.c:66400-66445):
 	//   • без соулмейта к трём «парным» действиям добавляется суффикс `_g` (серая версия);
@@ -559,6 +578,19 @@ bool UAsdaHotbarSubsystem::ApplyIconToImage(UImage* Img, const FAsdaHotbarSlot& 
 	//   прежняя (UV 0..1); правило одно — `AsdaUi::ApplyJuiIconRegionTex` (то же, что клетка атласа).
 	if (S.bIconWholeTexture)
 	{
+		if (S.IconAtlas == TEXT("assist_mic") || S.IconAtlas == TEXT("assist_mic_muted"))
+		{
+			extern bool GAsdaVoiceMicMuted;
+			const FString MicIcon = GAsdaVoiceMicMuted ? TEXT("assist_mic_muted") : TEXT("assist_mic");
+			return AsdaUi::ApplyFlatJuiIcon(Img, MicIcon, 32.f);
+		}
+		if (S.IconAtlas == TEXT("pk_mode_peace") || S.IconAtlas == TEXT("pk_mode_pk"))
+		{
+			const UGameInstance* GI = GetGameInstance();
+			const UAsdaPkSubsystem* Pk = GI ? GI->GetSubsystem<UAsdaPkSubsystem>() : nullptr;
+			const FString PkIcon = (Pk && Pk->GetPkMode() == EAsdaPkMode::Pk) ? TEXT("pk_mode_pk") : TEXT("pk_mode_peace");
+			return AsdaUi::ApplyFlatJuiIcon(Img, PkIcon, 32.f);
+		}
 		const int32 Rect = FMath::Max(1, S.IconSize);
 		return AsdaUi::ApplyJuiIconRegionTex(Img, Tex, 0, 0, Rect, Rect, 32.f, 32.f);
 	}

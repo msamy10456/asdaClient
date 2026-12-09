@@ -16,7 +16,7 @@
 # становится левой; для FQuat это тоже не ортонормированная матрица после RemoveScaling).
 #
 # Запуск: headless. ASDA_FIX=1 — чинить (NaN и нулевой масштаб → 1.0), иначе только отчёт.
-# Отчёт: ASDA_OUT (по умолчанию @@ASTORY_DEV_ROOT_FWD@@/Reports/level_transform_scan.txt).
+# Отчёт: ASDA_OUT (по умолчанию D:/game/Newfolder2/Reports/level_transform_scan.txt).
 import os
 import unreal
 
@@ -131,7 +131,7 @@ def scan_level(pkg, do_fix):
 
 def main():
     do_fix = os.environ.get("ASDA_FIX", "0") == "1"
-    out = os.environ.get("ASDA_OUT", "@@ASTORY_DEV_ROOT_FWD@@/Reports/level_transform_scan.txt")
+    out = os.environ.get("ASDA_OUT", "D:/game/Newfolder2/Reports/level_transform_scan.txt")
     levels = all_levels()
     # ★★★ ЗАЩИТА СВЕТА ВЛАДЕЛЬЦА В Login.umap (15.09.2026, Reports/dedup_audit/tex_rebind_2026-09-15.md, раздел 16): /Game/Map/Login без
     #   ASDA_ALLOW_LOGIN_WRITE=1 не открывается и не пересохраняется (обход сохранял уровень при найденном). Остальные — как раньше.

@@ -3,15 +3,15 @@
 """
 gen_itemdb_doc.py — генерирует мастер-справочник item-БД (методика + описание каждой
 таблицы с полями) ИЗ реестра decode_item_db.REGISTRY, чтобы доки были 1:1 с кодом.
-Вывод: @@ASTORY_DEV_ROOT_ESC@@\\Docs\\Port\\systems\\ITEM_DB_REFERENCE.md
+Вывод: D:\\game\\Newfolder2\\Docs\\Port\\systems\\ITEM_DB_REFERENCE.md
 """
 import io, sys, importlib.util, os
 
-SPEC = importlib.util.spec_from_file_location("decode_item_db", r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB\decode_item_db.py")
+SPEC = importlib.util.spec_from_file_location("decode_item_db", r"D:\game\Newfolder2\AstoryClient\Tools\ItemDB\decode_item_db.py")
 M = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(M)
 REG = M.REGISTRY
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Docs\Port\systems\ITEM_DB_REFERENCE.md"
+OUT = r"D:\game\Newfolder2\Docs\Port\systems\ITEM_DB_REFERENCE.md"
 
 # 1-строчное назначение каждой таблицы (что это в игре)
 DESC = {

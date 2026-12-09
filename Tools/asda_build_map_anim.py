@@ -13,7 +13,7 @@ import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни �
 
 import re as _re
 MAP_NAME = os.environ.get("ASDA_MAP", "alpen")
-RAW_DIR  = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW_DIR  = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 OBJ_MASTER = _U.M_OBJECT_LIT   # ★ Lit-мастер (курс «современно» 2026-07-23): пересборка НЕ должна откатывать MIC на unlit
 SCALE = 1.0
 

@@ -16,14 +16,14 @@
 #      СВЁРНУТА — иначе под виджетом остаётся второй контур;
 #   5. у 23 ОТСЕЯННЫХ контролов узла НЕТ (в т.ч. `_OPT0` у радио) — отказ действительно исполнен.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_missing_interactive.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_missing_interactive.py
 import importlib.util
 import os
 
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 BASE_W, BASE_H = 1024.0, 768.0
 
 EAL = unreal.EditorAssetLibrary

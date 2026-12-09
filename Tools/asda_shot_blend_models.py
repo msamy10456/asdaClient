@@ -23,7 +23,7 @@ import os
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/blend_rollout"
+OUT_DIR = r"D:/game/Newfolder2/Reports/blend_rollout"
 LEVEL = "/Temp/L_BlendShot"
 TAG = os.environ.get("ASDA_SHOT_TAG", "before")
 WARMUP_TICKS = 300     # компиляция шейдеров + стриминг текстур

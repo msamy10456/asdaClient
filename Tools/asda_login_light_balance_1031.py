@@ -16,7 +16,7 @@ import unreal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_login_guard   # без побочных эффектов при импорте
 
-OUTD = os.environ.get("ASDA_LL_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/login_light_1031")
+OUTD = os.environ.get("ASDA_LL_OUT", r"D:/game/Newfolder2/Reports/login_light_1031")
 MODE = os.environ.get("ASDA_LL_MODE", "export")
 TAG = os.environ.get("ASDA_LL_TAG", "t3d")
 # Целевые значения варианта B (метка актора → поле → значение)

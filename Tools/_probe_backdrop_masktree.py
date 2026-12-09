@@ -5,7 +5,7 @@
 #   задника против MIC шкатулки (у шкатулки тень есть, у элементов — нет, мастер общий).
 import os, json
 
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_shadows/probe_backdrop_masktree.json")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:/game/Newfolder2/Reports/backdrop_shadows/probe_backdrop_masktree.json")
 MASTER = "/Game/Materials/M_AsdaObjectLit"
 MICS = ["/Game/AsdaAssets/Models/Backdrop/MI_cre_creback-t_00_blend",
         "/Game/AsdaAssets/Models/Backdrop/MI_cre_creback-a_00",

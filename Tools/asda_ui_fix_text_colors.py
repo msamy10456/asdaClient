@@ -24,8 +24,8 @@
 import unreal, importlib.util, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INI_DIR = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui"
-SKIN_INI = r"@@ASTORY_DEV_ROOT@@\RE\docs\JuiSkin.ini"
+INI_DIR = r"D:\game\Newfolder2\Data\Decoded\jui"
+SKIN_INI = r"D:\game\Newfolder2\RE\docs\JuiSkin.ini"
 CLASSES = {"gamemain": "GameMain", "commonwin": "CommonWin", "temp": "Temp", "login": "Login"}
 
 spec = importlib.util.spec_from_file_location("Jc", os.path.join(HERE, "asda_jui_parse.py"))

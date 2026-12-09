@@ -18,9 +18,9 @@ import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни �
 import asda_mat_graph as MG
 
 EAL = unreal.EditorAssetLibrary; MEL = unreal.MaterialEditingLibrary; MP = unreal.MaterialProperty
-RAW = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
-RAW_OLD = os.environ.get("ASDA_RAW_OLD", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps_bak_v2_2026-09-03")
-OUT = os.environ.get("ASDA_VERIFY_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/audit_2026-09-02/lighting_verify.json")
+RAW = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
+RAW_OLD = os.environ.get("ASDA_RAW_OLD", r"D:/game/Newfolder2/Data/Export/maps_bak_v2_2026-09-03")
+OUT = os.environ.get("ASDA_VERIFY_OUT", r"D:/game/Newfolder2/Reports/audit_2026-09-02/lighting_verify.json")
 MASTERS = ["M_AsdaObjectLit", "M_AsdaTerrainLit", "M_AsdaCharLit", "M_AsdaCharLitSoul",
            "M_AsdaSoulSilhouette", "M_AsdaPreviewFade", "M_AsdaObjectBlendLit"]
 OLD_UNLIT_PARAMS = {"Ambient", "LightColor", "LightDir"}

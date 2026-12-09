@@ -39,7 +39,7 @@ sys.path.insert(0, HERE)
 import asda_paths as _P                                                            # noqa: E402
 import asda_wod_items as WI                                                        # noqa: E402
 
-PORT = _P.PORT_DIR                                                                 # @@ASTORY_DEV_ROOT@@\port
+PORT = _P.PORT_DIR                                                                 # D:\game\Newfolder2\port
 UPROJ = os.path.join(PORT, "AstoryClient")                                           # проект UE
 ITEMDB_LIVE = WI.ITEMDB_LIVE                                                       # боевые CSV ItemDB
 TAIL_DIR = os.path.join(UPROJ, "RawAssets", "ItemDB", "_tail_append")             # ведомости хвоста decode_item_db

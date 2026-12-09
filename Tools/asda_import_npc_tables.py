@@ -49,7 +49,7 @@
 #     `CItemManager_LoadEventItemList@0x9C6130`). `npcExchangeBuyRequest@0xDA3F60` перед отправкой
 #     6098 проверяет пять пар: id `i32 +68 + 4*j`, нужное количество `i32 +88 + 4*j`.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_npc_tables.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_npc_tables.py
 #   без UE:  python asda_import_npc_tables.py --csv-only
 import json
 import os

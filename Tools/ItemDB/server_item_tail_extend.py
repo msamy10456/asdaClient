@@ -52,7 +52,7 @@ import time
 
 # --- пути -------------------------------------------------------------------------------------
 # Живой сервер. Скобки в имени шары ОБЯЗАТЕЛЬНЫ (без них Test-Path/os.path дают ложное «нет»).
-# ★ 26.10.2026: живой сервер — ТОЛЬКО по SSH (srv_io); шара \\@@ASTORY_SERVER_HOSTNAME@@ запрещена (22.10). Площадка = (имя, папка ОТ v2, файл).
+# ★ 26.10.2026: живой сервер — ТОЛЬКО по SSH (srv_io); шара \\DESKTOP-JR1PC97 запрещена (22.10). Площадка = (имя, папка ОТ v2, файл).
 # Две площадки: у Indun_GameServer свой каталог ItemTable_Info и своё написание имени файла.
 SITES = [
     ("GameServer", "GameServer/ItemTable_Info", "item_table.txt"),
@@ -300,7 +300,7 @@ def snapshot():
     os.makedirs(DIR_ORIG, exist_ok=True)
     src = SITES[0][1]
     for name in ("item_table.txt", "SowelCombine.txt", "PackageItem_Table.txt", "GachaItemRateTable.txt"):
-        with open(os.path.join(DIR_ORIG, name), "wb") as f:   # по SSH (было: shutil.copy2 с \\@@ASTORY_SERVER_HOSTNAME@@)
+        with open(os.path.join(DIR_ORIG, name), "wb") as f:   # по SSH (было: shutil.copy2 с \\DESKTOP-JR1PC97)
             f.write(srv_io.read_live(src + "/" + name))
         print("снято:", name, md5(os.path.join(DIR_ORIG, name)))
 
@@ -308,12 +308,12 @@ def snapshot():
 def write_live(out_it, out_sc):
     for site, folder, itname in SITES:
         for src, dst_name in ((out_it, itname), (out_sc, "SowelCombine.txt")):
-            # по SSH: бэкап рядом (.BAK_SUFFIX), в v2\_backup и локально, scp + сверка md5 (srv_io; было: shutil с \\@@ASTORY_SERVER_HOSTNAME@@)
+            # по SSH: бэкап рядом (.BAK_SUFFIX), в v2\_backup и локально, scp + сверка md5 (srv_io; было: shutil с \\DESKTOP-JR1PC97)
             with open(src, "rb") as f:
                 data = f.read()
             print("площадка %s:" % site)
             srv_io.put_live(folder + "/" + dst_name, data, "." + BAK_SUFFIX,
-                            "@@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\_backup\\" + BAK_SUFFIX, os.path.join(WORK, "live_backup"))
+                            "D:\\game\\Newfolder2\\ASDA\\Working_ASDA\\v2\\_backup\\" + BAK_SUFFIX, os.path.join(WORK, "live_backup"))
 
 
 def check_live(out_it, out_sc):
@@ -322,7 +322,7 @@ def check_live(out_it, out_sc):
     for site, folder, itname in SITES:
         for src, dst_name in ((out_it, itname), (out_sc, "SowelCombine.txt")):
             local = os.path.join(DIR_CHECK, site + "_" + dst_name)
-            with open(local, "wb") as f:   # по SSH (было: shutil.copy2 с \\@@ASTORY_SERVER_HOSTNAME@@)
+            with open(local, "wb") as f:   # по SSH (было: shutil.copy2 с \\DESKTOP-JR1PC97)
                 f.write(srv_io.read_live(folder + "/" + dst_name))
             same = md5(local) == md5(src)
             print(("OK  " if same else "FAIL ") + "%s/%s перечитан, md5 %s" % (site, dst_name, md5(local)))

@@ -35,7 +35,7 @@
 #   Диагностика честности: colormap_alpha_mean, detail_hist, tiles_missing, vtx_tint_mean (средний тинт
 #   вершинного цвета террейна col/max(col) — Разработчик считает его ≈1, проверяем), area_weights.
 #
-# Запуск: python Tools/asda_ground_color.py [--raw @@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps] [--maps alpen,rein] [--table] [--equal]
+# Запуск: python Tools/asda_ground_color.py [--raw D:/game/Newfolder2/Data/Export/maps] [--maps alpen,rein] [--table] [--equal]
 #   Правило tools-no-import-side-effects: при импорте ничего не делает.
 import os, sys, json, math, argparse, glob
 
@@ -43,8 +43,8 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 import asda_mapraw as _MR
 
-RAW_DEFAULT = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps"
-RAWASSETS_MAP_TEX = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Textures/map"
+RAW_DEFAULT = r"D:/game/Newfolder2/Data/Export/maps"
+RAWASSETS_MAP_TEX = r"D:/game/Newfolder2/AstoryClient/RawAssets/Textures/map"
 FLOOR = 0.15          # пол канала нормированного тумана (developer_round2 §1.1)
 DESAT = 0.5           # −50 % насыщенности (ключ ASDA_LOWER_DESAT в UE-этапе)
 SKYTINTS = (0.5, 0.75)

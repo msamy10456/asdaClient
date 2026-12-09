@@ -45,7 +45,7 @@ namespace AsdaLoadScreen
 {
 	inline constexpr const TCHAR* kStartLogoTex = TEXT("/Game/AsdaAssets/Textures/Maps/load/Start_logo.Start_logo");   // заставка/фолбэк загрузки
 	// ★ 12.10.2026 (владелец): фоны экрана загрузки ТЕСТА ПРОИЗВОДИТЕЛЬНОСТИ по языку сессии (импорт —
-	//   Tools/asda_import_bench_load_textures.py из @@ASTORY_DEV_ROOT@@\Data\OwnerArt\pt_RU.png / pt_EN.png; формат штатных картинок загрузки:
+	//   Tools/asda_import_bench_load_textures.py из D:\game\Newfolder2\Data\OwnerArt\pt_RU.png / pt_EN.png; формат штатных картинок загрузки:
 	//   контент в верхних 0.75, крап материалом M_LoadingBG). Ставит UAsdaBenchSubsystem через SetNextLoadingTexture.
 	inline constexpr const TCHAR* kBenchLoadTexRu = TEXT("/Game/AsdaAssets/Textures/Maps/load/pt_RU.pt_RU");
 	inline constexpr const TCHAR* kBenchLoadTexEn = TEXT("/Game/AsdaAssets/Textures/Maps/load/pt_EN.pt_EN");

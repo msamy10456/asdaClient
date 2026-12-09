@@ -11,11 +11,11 @@
 import os, glob, shutil, time
 
 JEB  = os.environ.get("ASDA_FXREG_JEB", "eff_1_char_02_blsbuff01-a_00")
-OUTD = os.environ.get("ASDA_FXREG_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_offset")
+OUTD = os.environ.get("ASDA_FXREG_OUTD", r"D:/game/Newfolder2/Reports/fx_offset")
 TAG  = os.environ.get("ASDA_FXREG_TAG", "STAND")
-SSDIRS = [r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/Windows",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots/WindowsEditor",
-          r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"]
+SSDIRS = [r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/Windows",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots/WindowsEditor",
+          r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"]
 
 
 def main():

@@ -50,7 +50,7 @@ try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 import unreal
 
-RAW_DIR = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW_DIR = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 # реперы: разнотипные — кольцо 0xE, меш 0x12 (RotChain), квад 0xB, частицы-конус 0xD
 REPERS = {
     "alpen": [

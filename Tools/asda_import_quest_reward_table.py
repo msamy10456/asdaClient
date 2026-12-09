@@ -65,7 +65,7 @@
 # ⚠ Таблица НЕ подключается ни к попапу наград 540, ни к окну разговора: её потребитель в эталоне —
 #   окно журнала квестов и приём пакета 5044, а этой системы в порту ещё нет. Здесь только ДАННЫЕ.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_quest_reward_table.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_quest_reward_table.py
 #   без UE:  python asda_import_quest_reward_table.py --csv-only
 import json
 import os

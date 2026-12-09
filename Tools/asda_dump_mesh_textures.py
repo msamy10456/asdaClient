@@ -15,7 +15,7 @@ DIRS = [
     ("моб",     "/Game/AsdaAssets/Models/MobSkel"),
     ("npc",     "/Game/AsdaAssets/Models/NPC"),
 ]
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/_out/mesh_textures.tsv"
+OUT = r"D:/game/Newfolder2/AstoryClient/Tools/_out/mesh_textures.tsv"
 PER_DIR = int(os.environ.get("ASDA_PER_DIR", "120"))   # сколько ассетов смотреть в каждом каталоге
 
 

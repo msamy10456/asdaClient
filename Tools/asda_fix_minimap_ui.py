@@ -44,7 +44,7 @@
 #       из ОБЩЕЙ ТОЧКИ импортёра `J.label_mask` / `J.label_justify` (Text → `EXS TextAlign`, подпись → `CaptionInfo[3]`)
 #       по узлу .JUI ИЗ ПОДДЕРЕВА ЭТОГО ОКНА (`window_nodes`), а не по глобальному словарю ID.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_fix_minimap_ui.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_fix_minimap_ui.py
 #   Сухой прогон: `--dry-run` / ASDA_MMAPUI_DRYRUN=1 / ASDA_POSTSTEPS_DRYRUN=1 (`asda_ui_step_dryrun`).
 import os
 import re
@@ -62,7 +62,7 @@ DRYRUN_ENV = "ASDA_MMAPUI_DRYRUN"
 B = unreal.AsdaUmgBuilder
 EAL = unreal.EditorAssetLibrary
 
-JUI_INI = r"@@ASTORY_DEV_ROOT@@\Data\Decoded\jui\gamemain_jui.ini"
+JUI_INI = r"D:\game\Newfolder2\Data\Decoded\jui\gamemain_jui.ini"
 
 WBPS = [
     "/Game/AsdaAssets/UI/Player_UI/Map/WBP_MINIMAP_WIN",

@@ -13,8 +13,8 @@
 # Стили 5..9 (0-база) в оригинале ОТКЛЮЧЕНЫ (hairtable Enabled=0) и ассетов не имеют ни в одном клиенте —
 # они выводятся отдельным блоком «отключено в оригинале» и в ошибки НЕ считаются.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_verify_hair.py
-# Отчёт:  @@ASTORY_DEV_ROOT@@\Reports\hair_inventory.txt
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_verify_hair.py
+# Отчёт:  D:\game\Newfolder2\Reports\hair_inventory.txt
 import unreal, csv, os, io
 import os as _au_os, sys as _au_sys   # ★ волна 2 п. 7 (14.09.2026): реестр путей ассетов (Tools/asda_ue_paths.py)
 _au_sys.path.insert(0, _au_os.path.dirname(_au_os.path.abspath(__file__)))

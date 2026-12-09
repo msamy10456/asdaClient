@@ -2,7 +2,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 r"""Полный структурный дамп WBP_SOWELL_SELBOX и WBP_SOWEL_Tooltip
 (закон full-structural-analysis-always) — нужен для точного биндинга контролов окна выбора камня.
-Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_dump_sowell_selbox.py"""
+Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_dump_sowell_selbox.py"""
 import unreal
 
 PATHS = [

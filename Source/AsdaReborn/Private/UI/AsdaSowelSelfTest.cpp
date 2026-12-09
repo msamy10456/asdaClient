@@ -196,7 +196,7 @@ namespace AsdaSowelTest
 	static void Shot(const FCtxRef& C, const TCHAR* Name)
 	{
 		if (!C->bShot) { return; }
-		const FString File = FString::Printf(TEXT("@@ASTORY_DEV_ROOT_FWD@@/Reports/sowel_bugfix_2026-10-21/shots/%s_%s.png"),
+		const FString File = FString::Printf(TEXT("D:/game/Newfolder2/Reports/sowel_bugfix_2026-10-21/shots/%s_%s.png"),
 			FAsdaLang::Code(FAsdaLang::Current()), Name);
 		UE_LOG(LogAsdaSowelTest, Log, TEXT("САМОЦВЕТЫ-ТЕСТ кадр → %s"), *File);
 		FScreenshotRequest::RequestScreenshot(File, /*bShowUI*/ true, /*bAddFilenameSuffix*/ false);

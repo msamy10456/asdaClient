@@ -125,8 +125,8 @@ UUserWidget* UAsdaLangSelectSubsystem::ShowWindow(bool bNoRestart)
 		UButton* B = Cast<UButton>(W->GetWidgetFromName(FName(Node)));
 		if (!B) { UE_LOG(LogAsdaLangSelect, Warning, TEXT("[язык] нет кнопки %s"), Node); return; }
 		B->OnClicked.Clear();
-		// Неактивный язык (арабский): кнопка выключена В АССЕТЕ; обработчик не вешаем, даже если её включат.
 		if (!FAsdaLang::IsSelectable(L)) { return; }
+		B->SetIsEnabled(true);
 		AsdaUi::BindButton(this, B, (int32)L, [this](int32 Idx) { Pick((EAsdaLang)Idx); }, Relays);   // ★ U20: реле клика — общая точка
 	};
 	Bind(kBtnEn, EAsdaLang::En);

@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # Headless-дамп дерева WBP_CHAT_TAB_WIN и WBP_CHAT_Color_Select_Win: имя/класс/видимость/слот.
-#   Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_chat_tab_editor_widget.py
+#   Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_chat_tab_editor_widget.py
 #   Нужен ПЕРЕД правкой списка вкладок 2597: закон «полный структурный разбор» — увидеть КАЖДЫЙ
 #   контрол импортированного окна (как именно импортёр назвал ячейку 2597, её план и подпись).
 import traceback

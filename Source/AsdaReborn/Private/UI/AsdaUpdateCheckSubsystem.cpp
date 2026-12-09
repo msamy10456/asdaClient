@@ -50,7 +50,7 @@ static ASDA_DEV_CVAR(float, CVarUpdateIntervalSec,
 namespace
 {
 	// Адрес хранилища обновлений — тот же, что у лаунчера (`AstoryClient/Launcher/src/Config.h` kUpdateUrl).
-	const TCHAR* kDefaultBaseUrl = TEXT("https://@@ASTORY_UPDATE_HOST@@");
+	const TCHAR* kDefaultBaseUrl = TEXT("https://127.0.0.1");
 	// Канал игры лаунчера (`Config.h` kGameChannel): им считается установка без поля `channel`.
 	const TCHAR* kGameChannel = TEXT("alpha");
 	// Открытый корневой ключ Ed25519, hex — `Config.h` kRootPubHex (= `Releases/keys/root.pub` вашей сборки; задаётся `ASTORY_LAUNCHER_ROOT_PUBKEY`).

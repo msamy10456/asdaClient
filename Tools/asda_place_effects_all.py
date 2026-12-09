@@ -9,7 +9,7 @@ import asda_maps as _MAPS
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 import asda_login_guard as _LG   # ★ 16.09.2026 (ревизия savedir5, СРЕДН-2): гейт нужен ЗДЕСЬ, до удаления папок
 EAL = unreal.EditorAssetLibrary
-TOOLS = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools"
+TOOLS = r"D:/game/Newfolder2/AstoryClient/Tools"
 _asset = _MAPS.map_asset_name  # ★ единый санитайзер имени карты (asda_maps.map_asset_name)
 # ★ Список карт — ЕДИНЫЙ источник asda_maps.py (все 22 карты порта).
 #   Было: локальный литерал (13 копий по тулам). Состав сверен 1:1.

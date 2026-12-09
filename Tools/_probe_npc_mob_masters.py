@@ -5,7 +5,7 @@
 #   3) ★ ПРОВЕРКА МОДЕЛИ СЛОТОВ: гипотеза «UE сливает подсетки с ОДИНАКОВЫМ именем материала в ОДИН
 #      слот меша» (у экспортёра имя материала = имя текстуры без расширения). Тогда слот = уникальная
 #      текстура модели в порядке первого появления, и мастер выбирается ПО СЛОТУ, а не по мешу.
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_npc_mob_masters.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_npc_mob_masters.py
 import os, sys, zipfile, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unreal

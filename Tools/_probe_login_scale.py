@@ -15,7 +15,7 @@
 import os, io, json, math
 import unreal
 
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/login_scale/probe_scale.json")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:/game/Newfolder2/Reports/login_scale/probe_scale.json")
 CMP_MAP = os.environ.get("ASDA_CMP_MAP", "alpen")
 LEVELS = ["/Game/Map/Login", "/Game/Map/%s/%s" % (CMP_MAP, CMP_MAP)]
 

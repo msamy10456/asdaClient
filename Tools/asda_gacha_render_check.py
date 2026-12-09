@@ -8,7 +8,7 @@
 #   пустой, а `export_render_target` МОЛЧА не пишет файл. Поэтому скрипт — машина состояний на
 #   `register_slate_post_tick_callback`, а запускать надо БЕЗ `-NullRHI` и через `-ExecCmds="py …"`:
 #
-#   UnrealEditor-Cmd.exe <проект> -ExecCmds="py @@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/asda_gacha_render_check.py"
+#   UnrealEditor-Cmd.exe <проект> -ExecCmds="py D:/game/Newfolder2/AstoryClient/Tools/asda_gacha_render_check.py"
 #                        -unattended -nopause -nosplash -nosound -stdout -abslog=<лог>
 #
 # Что проверяем:
@@ -17,7 +17,7 @@
 #   3) проекция Bone19 совпадает с положением 3D-шара по клипам (в 1/2 шар спрятан, в 3/4 виден).
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 LEVEL = "/Temp/L_GachaRenderCheck"
 MACHINES = 2                 # столько записей в premium_gatya_data.bin
 

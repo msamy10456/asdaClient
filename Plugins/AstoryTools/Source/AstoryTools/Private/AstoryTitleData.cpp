@@ -442,8 +442,8 @@ FString FAstoryTitleData::ResolveServerFameInfo()
 	//   Первым пробуем живой сервер, затем локальные копии.
 	static const TCHAR* Candidates[] =
 	{
-		TEXT("//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2/GameServer/ConfigSet/FameInfo.txt"),
-		TEXT("@@ASTORY_DEV_ROOT_FWD@@/Donors/GameServer_stock/ConfigSet/FameInfo.txt")
+		TEXT("//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2/GameServer/ConfigSet/FameInfo.txt"),
+		TEXT("D:/game/Newfolder2/Donors/GameServer_stock/ConfigSet/FameInfo.txt")
 	};
 	IFileManager& FM = IFileManager::Get();
 	for (const TCHAR* C : Candidates)

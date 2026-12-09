@@ -21,7 +21,7 @@ import asda_maps as _MAPS
 
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
-CONTENT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content"
+CONTENT = r"D:/game/Newfolder2/AstoryClient/Content"
 TEX_DIR = "/Game/AsdaAssets/Textures/Util"
 TEX_NAME = "T_TerrainColormapEmpty"
 MASTER = "/Game/Materials/M_AsdaTerrainLit"

@@ -95,11 +95,11 @@ import asda_ledger as _LG   # ★ дедуп №2 В2 Т8: общий читат
 #   модуль порта `asda_item_dedup` (им же пользуются генераторы JSON/CSV и точечная правка боевых файлов).
 import asda_item_dedup as _DD
 
-DEFAULT_BBZ = r'@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz'
-DEFAULT_OUT = r'@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\ItemDB'
+DEFAULT_BBZ = r'D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz'
+DEFAULT_OUT = r'D:\game\Newfolder2\AstoryClient\RawAssets\Data\ItemDB'
 # Ведомость серверного оверлея коробок (см. ★★★ в шапке): её наличие проверяется после
 # регенерации item_list, чтобы 316 записей не потерялись молча.
-OVERLAY_MANIFEST = r'@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\ItemDB\_server_union_overlay.csv'
+OVERLAY_MANIFEST = r'D:\game\Newfolder2\AstoryClient\RawAssets\ItemDB\_server_union_overlay.csv'
 
 # ---------------------------------------------------------------------------
 # ★★★ 2026-09-25 (волна tablesA, план `Reports/tables_full_audit.md` §14). ВЕДОМОСТИ ОБЪЕДИНЕНИЯ.
@@ -113,7 +113,7 @@ OVERLAY_MANIFEST = r'@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\ItemDB\_server_u
 #   Ведомости строит `Tools/build_itemdb_ledgers.py` (хвосты) и `asda_hairtable_sync.py --apply` (цены).
 #   Ведомости лежат ВНЕ Content (иначе движок принимает .csv за импортируемую таблицу).
 #   Выключить наложение (чистый декод 1:1 с архивом, нужен аудиту) — ключ `--no-ledgers`.
-LEDGER_ROOT      = r'@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\ItemDB'
+LEDGER_ROOT      = r'D:\game\Newfolder2\AstoryClient\RawAssets\ItemDB'
 TAIL_LEDGER_DIR  = os.path.join(LEDGER_ROOT, '_tail_append')    # дозапись в хвост
 VALUE_LEDGER_DIR = os.path.join(LEDGER_ROOT, '_value_overlay')  # замена значений (было → стало)
 # Колонки ведомости значений: номер записи, колонка, значение в архиве, значение после, источник, почему.
@@ -520,7 +520,7 @@ REGISTRY = {
     note='LoadItemOptionValue2 (packed в Bin.bbz): id + 20 пар (Level=ступень, Value=значение опции) MED'),
  # loose-файл (НЕ в Bin.bbz) — диапазоны значений опций предметов (ItemOptionValue.BIN)
  'itemoptionrange.bin': dict(stride=20, md5=0, dec=None,
-    loose=r'@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\ItemOptionValue.BIN',
+    loose=r'D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\ItemOptionValue.BIN',
     cols=C((0,'i32','RowId'),(4,'i32','GroupId'),(8,'i32','OptionType'),(12,'i32','MinValue'),(16,'i32','MaxValue')),
     note='loose IPV (ItemOptionValue.BIN): OptionType=ItemOptionTable.OptionId; Min/MaxValue=сырой диапазон стата (сервер роллит) — всё HIGH'),
  # loose-файл (НЕ в Bin.bbz) — базовый диапазон стата shell-предмета по УРОВНЮ персонажа.
@@ -531,7 +531,7 @@ REGISTRY = {
  #   и [+20]/[+24], которые тултип-панель кладёт в строку 2360 «Эффект ЖК : min ~ max»
  #   (item_inventory.c:37284-37289) вместо баз `ItemRecord->gap_88`.
  'premiumleveltable.bin': dict(stride=28, md5=0, dec=None,
-    loose=r'@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\PremiumLevelTable.bin',
+    loose=r'D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\PremiumLevelTable.bin',
     cols=C((0,'i32','Level'),(4,'i32','ItemGrade'),(8,'i32','ItemType'),(12,'i32','UsageCategory'),
            (16,'i32','ItemSubType'),(20,'i32','StatMin'),(24,'i32','StatMax')),
     note='loose PremiumLevelTable.bin: ключ = (Level, ItemGrade, ItemType, UsageCategory|ItemSubType), значение = StatMin/StatMax (диапазон «Эффект ЖК» shell-предмета) — всё HIGH (подтверждено единственным консьюмером)'),
@@ -563,7 +563,7 @@ REGISTRY = {
  #                            значение уходит в `findRecordById16` (item_enhance.c:10172). −1 = нет.
  #   +124 i16  IdCopy       — дубль Id (у пустой записи 0 там −1, как и во всех её полях), +126 = 0.
  'making_recipe.bin': dict(stride=128, md5=0, dec=None,
-    loose=r'@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\NPC\making_recipe.BIN',
+    loose=r'D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\NPC\making_recipe.BIN',
     cols=C((0,'i16','Id'),(2,'s62','RecipeName'),(64,'i16','Pad64'),(66,'u8','Category'),
            (67,'u8','CraftLevel'),(68,'u8','Unk68'),(69,'u8','Unk69'),(70,'i16','Pad70'),
            (72,'i32','ResultCode'))
@@ -600,7 +600,7 @@ REGISTRY = {
  #   +36 i16×7 OutQty0..6     — количества исходов (= CraftRecipeMake кол.10…16); ссылок в срезе нет;
  #   +50 i16  Pad50           — 0.
  'making_rate.bin': dict(stride=52, md5=0, dec=None,
-    loose=r'@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\NPC\making_rate.BIN',
+    loose=r'D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\NPC\making_rate.BIN',
     cols=C((0,'u16','MakeId'),(2,'u8','Flag2'),(3,'u8','Pad3'),(4,'i32','BonusQtyChance'))
         +[(8 + 4*k, 'i32', f'OutItem{k}') for k in range(7)]
         +[(36 + 2*k, 'i16', f'OutQty{k}') for k in range(7)]
@@ -735,7 +735,7 @@ REGISTRY = {
  #   ★ Сервер требует СТРОГОЙ последовательности Idx: при `предыдущий+1 != текущий` он печатает
  #     «UpperRefineTable.txt Sync Error» и БРОСАЕТ загрузку таблицы целиком. Idx 0..993 без дыр.
  'refinehigh.bin': dict(stride=68, md5=0, dec=None,
-    loose=r'@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude\Data\NPC\RefineHigh.BIN',
+    loose=r'D:\game\Newfolder2\Donors\AsdaChroniclesInterlude\Data\NPC\RefineHigh.BIN',
     cols=gen_ints(17, names=['Idx','ResultRequiredLevel','RefineLevel','ResultItemType','ResultItemGrade','Reserved20',
         'Mat1Code','Mat1Qty','Mat1Price','Mat2Code','Mat2Qty','Mat2Price',
         'Mat3Code','Mat3Qty','Mat3Price','ConstField60','GoldCost']),
@@ -854,7 +854,7 @@ REGISTRY = {
  #   <FC=FF006500,FB>'possessed',</F>`, пробел ЕСТЬ. То есть это дефект РУССКОГО перевода
  #   (Фантазиум), а не оригинала и не нашего импортёра: CSV совпадает с исходным .bin побайтно.
  'soulsoulmatetext.bin': dict(stride=204, md5=0, dec=None,
-    src_bbz=r'@@ASTORY_DEV_ROOT@@\Donors\Fantazium\Data\character\Bin.bbz',
+    src_bbz=r'D:\game\Newfolder2\Donors\Fantazium\Data\character\Bin.bbz',
     text_fixes=[(15, 'Text',
                  '\\n\\n Будучи<FC=FF006500,FB>одержимым,</F>',
                  '\\n\\n Будучи <FC=FF006500,FB>одержимым,</F>',
@@ -1289,7 +1289,7 @@ def _promote_stage(summary, stage, live_dir, blocked, accept_diff):
     и после бэкапа боевых CSV/JSON в _backup/<дата>_decode_itemdb/<время>/. CHECK (ведомость не легла)
     и таблицы с неналоженным слоем имён — не копируются никогда. Возвращает 0 или 1 (есть отказы)."""
     import datetime as _dt, shutil as _sh
-    bak = os.path.join(r'@@ASTORY_DEV_ROOT@@\_backup', _dt.date.today().strftime('%Y-%m-%d') + '_decode_itemdb',
+    bak = os.path.join(r'D:\game\Newfolder2\_backup', _dt.date.today().strftime('%Y-%m-%d') + '_decode_itemdb',
                        os.path.basename(stage))
     refused = 0
     print('\n=== ПЕРЕНОС В БОЕВОЙ КАТАЛОГ ===')

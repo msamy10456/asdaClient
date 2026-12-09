@@ -14,7 +14,7 @@
 #   отбрасывает. При обратной сборке эти байты берутся из исходного файла; всё остальное (сдвиги
 #   −43 у двух чисел и −1 у каждого байта имени) восстанавливается ИЗ ТАБЛИЦЫ.
 #
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_verify_raw_datatables.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_verify_raw_datatables.py
 import hashlib
 import os as _os
 import struct

@@ -24,7 +24,7 @@ import asda_login_guard as _LG       # ★ 16.09.2026 (обратный обхо
 MODE = os.environ.get("ASDA_FOG_SRGB_MODE", "dump").lower()
 _want = os.environ.get("ASDA_FOG_SRGB_MAPS", "")
 MAPS = [m for m in _MAPS.ALL_MAPS if not _want or m in _want.split("||")]
-OUT = os.environ.get("ASDA_FOG_SRGB_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/fog_srgb_dump.json")
+OUT = os.environ.get("ASDA_FOG_SRGB_OUT", r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/fog_srgb_dump.json")
 MIC_NAMES = ("MI_skydome", "MI_skyhorizon")
 TOL = 1e-5
 

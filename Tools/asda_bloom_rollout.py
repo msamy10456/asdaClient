@@ -16,7 +16,7 @@
 # ИДЕМПОТЕНТНОСТЬ: уровень, у которого обе ручки уже стоят с нужными числами и включёнными
 #   override-флагами, НЕ перезаписывается и НЕ сохраняется (второй прогон печатает «без изменений»).
 #
-# БЭКАП: копия .umap до правки со сверкой размера и MD5 — ★ Т3 (11.10.2026) в @@ASTORY_DEV_ROOT@@\_backup\<дата>_bloom_rollout\
+# БЭКАП: копия .umap до правки со сверкой размера и MD5 — ★ Т3 (11.10.2026) в D:\game\Newfolder2\_backup\<дата>_bloom_rollout\
 #   AstoryClient\Content\... (раскат 09.09 лежит в прежнем AstoryClient\_backup\2026-09-09_bloom_rollout — откат по умолчанию оттуда).
 #   Существующий бэкап не перетирается (первый прогон = состояние ДО раската).
 #
@@ -45,12 +45,12 @@ except ImportError:                       # режим отката запуск
     unreal = None
 
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# ★ Т3 (11.10.2026): НОВЫЕ копии — в единый корень, набор @@ASTORY_DEV_ROOT@@\_backup\<дата запуска>_bloom_rollout (make_backup).
+# ★ Т3 (11.10.2026): НОВЫЕ копии — в единый корень, набор D:\game\Newfolder2\_backup\<дата запуска>_bloom_rollout (make_backup).
 BACKUP_SET = "bloom_rollout"
 # Источник ОТКАТА (только чтение): по умолчанию прежний набор раската 09.09 — состояние ДО раската, старые наборы не
-#   переносятся; ASDA_BLOOM_REVERT_FROM=<папка набора> — откат из другого набора (в т.ч. нового формата, путь от @@ASTORY_DEV_ROOT@@).
+#   переносятся; ASDA_BLOOM_REVERT_FROM=<папка набора> — откат из другого набора (в т.ч. нового формата, путь от D:\game\Newfolder2).
 BACKUP = os.environ.get("ASDA_BLOOM_REVERT_FROM") or os.path.join(PROJ, "_backup", "2026-09-09_bloom_rollout")
-# Корень @@ASTORY_DEV_ROOT@@ — для наборов нового формата (путь копии внутри набора — от него)
+# Корень D:\game\Newfolder2 — для наборов нового формата (путь копии внутри набора — от него)
 AREA_ROOT = os.path.dirname(PROJ)                                       # <ROOT>
 INI = os.path.join(PROJ, "Config", "DefaultScalability.ini")
 LEVEL = 4                                 # ступень «уровень свечения = 4» = калибровка владельца
@@ -102,7 +102,7 @@ def read_step(level):
 
 def make_backup(umap):
     """Копия уровня ДО правки со сверкой размера и MD5 — `asda_headless_tool.backup_file(verify="md5")` (★ Т3, 11.10.2026):
-    набор @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата запуска>_bloom_rollout\\<путь от @@ASTORY_DEV_ROOT_ESC@@> (был прошитый
+    набор D:\\game\\Newfolder2\\_backup\\<дата запуска>_bloom_rollout\\<путь от D:\\game\\Newfolder2> (был прошитый
     AstoryClient\\_backup\\2026-09-09_bloom_rollout). Существующую копию не перетираем. Возвращает строку для журнала."""
     import asda_headless_tool as HT
     msgs = []
@@ -124,7 +124,7 @@ def revert():
                 continue
             src = os.path.join(root, fn)
             rel = os.path.relpath(src, BACKUP)
-            # ★ Т3: набор нового формата хранит путь от @@ASTORY_DEV_ROOT@@ (AstoryClient\Content\…), прежний — от проекта (Content\…)
+            # ★ Т3: набор нового формата хранит путь от D:\game\Newfolder2 (AstoryClient\Content\…), прежний — от проекта (Content\…)
             parts = rel.replace("/", os.sep).split(os.sep)
             low = [p.lower() for p in parts[:2]]
             if low == ["port", "asdareborn"]:             # набор прежней раскладки: port\AsdaReborn\Content\…

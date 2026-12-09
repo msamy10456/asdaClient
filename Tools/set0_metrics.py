@@ -12,7 +12,7 @@ import glob, json, os, re, sys
 import numpy as np
 from PIL import Image
 
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
 KEYS = ["alpen", "nightvalley", "flamion", "chess"]
 ROWS = ["ShadowDepths", "VirtualShadowMaps", "Shadows", "ShadowProjectionOnOpaque", "CapsuleShadows", "GTAO", "LightFunctionAtlasGeneration",
         "Lights", "BasePass", "PrePass", "PostProcessing", "TemporalSuperResolution", "Translucency",

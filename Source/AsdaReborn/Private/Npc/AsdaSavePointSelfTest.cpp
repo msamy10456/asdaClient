@@ -246,7 +246,7 @@ namespace AsdaSavePointSelfTest
 			const int32 OtherMap = (CurMap == 3) ? 0 : 3;   // точка сохранена на другой карте
 			for (const int32 Port : { 15601, 15621 })
 			{
-				Net->DebugFeedPacket(4055, Body4055(Uidx, OtherMap, "@@ASTORY_SERVER_WAN_IP@@", Port, SaveX, SaveZ, Hp, Mp, Exp));
+				Net->DebugFeedPacket(4055, Body4055(Uidx, OtherMap, "127.0.0.1", Port, SaveX, SaveZ, Hp, Mp, Exp));
 				Expect(Net->bPortalPending && Net->PortalTileX == SaveX && Net->PortalTileZ == SaveZ && Net->EnterMapId == OtherMap
 					&& Net->GameServerPort == Port,
 					FString::Printf(TEXT("F3: точка на карте %d, канал порта %d → переход: карта %d, тайл (%d,%d), сервер :%d"),

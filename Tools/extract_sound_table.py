@@ -7,7 +7,7 @@ extract_sound_table.py
 Reverse-engineers and extracts the original AsdaStory sound table CSoundFileTable
 (Data\\Sound\\SFT.BIN) into a CSV mapping: numeric id -> wav file name.
 
-Ground truth (etalon decompile @@ASTORY_DEV_ROOT_ESC@@\\RE\\etalon\\audio.c):
+Ground truth (etalon decompile D:\\game\\Newfolder2\\RE\\etalon\\audio.c):
   CSoundFileTable_Load @ 0xFA5FE0:
     - path = <cwd>\\Data\\Sound\\SFT.BIN
     - fread(header, 0x14 /*20*/, 1)      -> 20-byte header

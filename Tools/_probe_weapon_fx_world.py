@@ -10,7 +10,7 @@ r"""_probe_weapon_fx_world.py — МИРОВОЙ замер: где эмитте
                  центр квада = Xf.TransformPosition( PoUE ) ...        [billboard-ветка, если BillboardMode!=0]
 Критерий: расстояние центра эмиттера до ОСИ КЛИНКА (главная ось меша) ≤ нескольких юнитов.
 
-Запуск: Tools/run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_weapon_fx_world.py
+Запуск: Tools/run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_weapon_fx_world.py
 """
 import sys, os, math
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")

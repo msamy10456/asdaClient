@@ -11,7 +11,7 @@
 #   строк). Владелец играл именно в ту сборку и решил кольцо портировать и включить по умолчанию.
 #   Разбор и мотивировка — `Reports/npc_target_ring.md`.
 #
-# ИСТОЧНИК ФАЙЛОВ. Владелец назвал `@@ASTORY_DEV_ROOT@@\Donors\AsdaGlobal\data\Effect\Model\EffectModel.bnz`, но
+# ИСТОЧНИК ФАЙЛОВ. Владелец назвал `D:\game\Newfolder2\Donors\AsdaGlobal\data\Effect\Model\EffectModel.bnz`, но
 #   этот архив НЕ ZIP (сигнатура `MSPK` — контейнер сборки под Themida) и нашим кодом не читается.
 #   Тот же набор лежит ZIP-архивом у второго близнеца — `NEW\WorldOfDreams\...\EffectModel.bnz`
 #   (3166 записей); оттуда и берём. Извлечение делает САМ этот скрипт (шаг 1), чтобы прогон был

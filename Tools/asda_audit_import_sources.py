@@ -16,7 +16,7 @@
 #      false-negatives-method) и число строк, чтобы сразу видеть расхождение с настоящей таблицей.
 #
 # ★ ПРАВИЛО tools-no-import-side-effects: при импорте модуля НИЧЕГО не выполняется.
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_audit_import_sources.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_audit_import_sources.py
 import json
 import os
 import unreal

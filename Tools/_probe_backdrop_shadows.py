@@ -7,7 +7,7 @@
 # Запуск: python Tools/run_headless_safe.py Tools/_probe_backdrop_shadows.py --log <лог>
 import os, json
 
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_shadows/probe_backdrop_shadows.json")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:/game/Newfolder2/Reports/backdrop_shadows/probe_backdrop_shadows.json")
 
 # Флаги компонента примитива, влияющие на участие в тенях/проходах.
 COMP_PROPS = ["cast_shadow", "cast_dynamic_shadow", "cast_static_shadow", "cast_hidden_shadow", "cast_far_shadow",

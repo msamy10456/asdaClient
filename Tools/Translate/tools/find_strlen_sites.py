@@ -13,7 +13,7 @@ find_strlen_sites.py — поиск ВСЕХ мест, где загрузчик
 import struct, sys
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
-EXE = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\system\AsdaStory.exe"
+EXE = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\system\AsdaStory.exe"
 STRLEN = 0x93BB78
 
 def pe_map(data):

@@ -23,14 +23,14 @@
 #   и сравнение будет мерить анимацию, а не композит. Совпадение A1 и A2 (две съёмки подряд)
 #   печатается в лог как ДОКАЗАТЕЛЬСТВО заморозки.
 #
-# ЗАПУСК: Tools\run_headless_rhi_tick.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_gacha_live_composite.py
+# ЗАПУСК: Tools\run_headless_rhi_tick.bat D:\game\Newfolder2\AstoryClient\Tools\asda_gacha_live_composite.py
 #   (именно `_tick`: без тика редактора PIE не крутит кадры и скриншотов не будет).
 import glob
 import os
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d/live"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d/live"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 LEVEL = "/Game/Map/Login"
 
 WARMUP = 240        # прогрев PIE: шейдеры, стриминг, GameMode

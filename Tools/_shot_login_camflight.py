@@ -20,10 +20,10 @@
 #          --res 1600x900 --env ASDA_CF_TAG=before --env ASDA_CF_MODE=flight
 import os, glob, json, shutil, time, math
 
-OUTD = os.environ.get("ASDA_CF_DIR", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/login_camflight")
+OUTD = os.environ.get("ASDA_CF_DIR", r"D:/game/Newfolder2/Reports/login_camflight")
 TAG = os.environ.get("ASDA_CF_TAG", "before")
 MODE = os.environ.get("ASDA_CF_MODE", "flight")
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 # ★ Конец перелёта снимаем в 99.999, а НЕ в 100: конец диапазона воспроизведения ИСКЛЮЧЁН, прыжок ровно в 100
 #   секвенцию не вычисляет и поза остаётся от прошлого прыжка (замер 13.09: «f100» совпал с «f060»).
 FRAMES = [float(x) for x in os.environ.get("ASDA_CF_FRAMES", "0,30,60,99.999").split(",")]

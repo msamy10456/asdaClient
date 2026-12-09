@@ -10,8 +10,8 @@ REM   Строки проверок — «САМОТЕСТ-ОЧЕРЕДЬ», и�
 setlocal
 call "%~dp0asda_ue_engine.bat"
 set ENGINE=%ASDA_UE_EDITOR_CMD%
-set PROJECT=@@ASTORY_DEV_ROOT@@\AstoryClient\AsdaReborn.uproject
-set LOG=@@ASTORY_DEV_ROOT@@\Reports\msgqueue\headless_msgqueue_game.log
+set PROJECT=D:\game\Newfolder2\AstoryClient\AsdaReborn.uproject
+set LOG=D:\game\Newfolder2\Reports\msgqueue\headless_msgqueue_game.log
 set EXTRA=%~1
 "%ENGINE%" "%PROJECT%" "/Game/Map/alpen/alpen?game=/Script/AsdaReborn.AsdaWorldGameMode" -game -AsdaNoNet -RenderOffscreen -unattended -nopause -nosplash -nosound -ResX=1280 -ResY=800 -stdout -FullStdOutLogOutput -abslog="%LOG%" -ExecCmds="%EXTRA%asda.MsgBox.SelfTest delay=8 quit"
 echo === Готово. Код выхода: %ERRORLEVEL%. Лог: %LOG% ===

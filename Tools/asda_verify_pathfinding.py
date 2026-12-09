@@ -3,7 +3,7 @@
 #   игровом коде: маршруты по alpen с заведомыми препятствиями + замер производительности.
 # Каждый маршрут печатает: число узлов, длину ломаной, отношение к прямой, стоимость, развёрнутые узлы,
 #   время поиска и КОНТРОЛЬ ОБХОДА — «узлов в стене» и «перекрытых отрезков» обязаны быть 0.
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_verify_pathfinding.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_verify_pathfinding.py
 import unreal, time
 
 MAP = "alpen"

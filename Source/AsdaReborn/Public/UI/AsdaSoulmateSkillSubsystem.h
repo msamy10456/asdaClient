@@ -81,7 +81,7 @@ class UAsdaNetSubsystem;
 // ★★★ ТАБЛИЦЫ НАВЫКОВ ДРУЖБЫ БЕРУТСЯ ИЗ ОБЩЕГО КОНВЕЙЕРА ItemDB — СВОИХ СТРУКТУР НЕТ.
 //   Один источник правды на файл: `soulmateskill.ssi` → `FAsdaSoulmateskillRow` / `DT_soulmateskill`,
 //   `soulmateskilltable.bin` → `FAsdaSoulmateskilltableRow` / `DT_soulmateskilltable`.
-//   Раскладка живёт в реестре `@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB\decode_item_db.py`; поля ApplyBranch(+43),
+//   Раскладка живёт в реестре `D:\game\Newfolder2\AstoryClient\Tools\ItemDB\decode_item_db.py`; поля ApplyBranch(+43),
 //   CooldownMs(+46), PartnerCooldown(+85), GroupId(+88) ДОБАВЛЕНЫ туда 2026-08-31 по этому реверсу.
 //   Соответствие имён: agent.SkillId → Id, Name → DisplayName, IconName → SkillName, Description → Text.
 

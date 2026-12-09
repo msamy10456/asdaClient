@@ -4,7 +4,7 @@
 """
 unpack_bbz.py — распаковщик CPackFile-контейнеров AsdaStory (.bbz).
 
-РЕВЕРС (эталон @@ASTORY_DEV_ROOT_ESC@@\\RE\\ida\\export\\AsdaStory_game.c):
+РЕВЕРС (эталон D:\\game\\Newfolder2\\RE\\ida\\export\\AsdaStory_game.c):
   CPackFile_Mount @0x11CE910      — ищет EOCD-сигнатуру "PK\\x05\\x06" с конца,
                                     читает Central Directory (offset/size из EOCD+12).
   CPackFile_GetEntryStream @11CEAF0 — линейно идёт по CD-записям (46 байт заголовок +

@@ -5,7 +5,7 @@
 import os, io, json
 import unreal
 
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/login_scale/login_actors.json")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:/game/Newfolder2/Reports/login_scale/login_actors.json")
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 

@@ -13,7 +13,7 @@ import asda_maps as _MAPS
 
 MAP = os.environ.get("ASDA_MAP", "t_castle_of_chess")
 POINTS = os.environ.get("ASDA_POINTS", "")
-OUTDIR = os.environ.get("ASDA_OUTDIR", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/map_children_transforms/shots")
+OUTDIR = os.environ.get("ASDA_OUTDIR", r"D:/game/Newfolder2/Reports/map_children_transforms/shots")
 TAG = os.environ.get("ASDA_TAG", "before")
 WAIT_TICKS = 240          # прогрев стриминга/шейдеров перед каждым кадром
 

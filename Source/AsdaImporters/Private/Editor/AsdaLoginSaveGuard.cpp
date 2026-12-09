@@ -759,31 +759,31 @@ namespace AsdaLoginSaveGuard
 		// Набор строк ревизии 15.09 + прежние признаки и граничные случаи разбора -ExecCmds.
 		const FCmdLineCase SelfTestCases[] =
 		{
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\""), false },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -log -skipcompile"), false },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps\""), false },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"py script.py\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps,py x.py\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -EXEC=cmds.txt"), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -AutomatedTests"), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\""), false },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -log -skipcompile"), false },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps\""), false },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"py script.py\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps,py x.py\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -EXEC=cmds.txt"), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -AutomatedTests"), true },
 			// Дополнительно: несколько команд без Python, Python вторым ключом, «Automation», слово-двойник, прежние признаки.
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat unit, r.ScreenPercentage 50\" -log"), false },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps\" -ExecCmds=\"py x.py\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps, py.exec x\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"Automation RunTests Asda;Quit\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"pyramid 1\""), false },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=py"), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecutePythonScript=\"D:/x.py\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -run=pythonscript -script=x.py"), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -RenderOffscreen"), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -nullrhi"), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat unit, r.ScreenPercentage 50\" -log"), false },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps\" -ExecCmds=\"py x.py\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps, py.exec x\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"Automation RunTests Asda;Quit\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"pyramid 1\""), false },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=py"), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecutePythonScript=\"D:/x.py\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -run=pythonscript -script=x.py"), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -RenderOffscreen"), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -nullrhi"), true },
 			// ★ 16.09.2026 (ревизия М5): исполнители файлов команд.
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"EXECFILE D:/cmds.txt\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps, exec cmds.txt\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"execfile\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps\" -ExecCmds=\"Exec 'x y.txt'\""), true },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"execute_thing 1\""), false },
-			{ TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"EXECFILEX 1, executor\""), false },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"EXECFILE D:/cmds.txt\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps, exec cmds.txt\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"execfile\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"stat fps\" -ExecCmds=\"Exec 'x y.txt'\""), true },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"execute_thing 1\""), false },
+			{ TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" -ExecCmds=\"EXECFILEX 1, executor\""), false },
 		};
 
 		// Самотест отказа запуска коммандлетов С1 на наборе {Login}: каждая строка — «ok/FAIL», возвращает пройденные/всего.
@@ -799,7 +799,7 @@ namespace AsdaLoginSaveGuard
 			}
 			Maps.Add(Login);
 
-			const FString P = TEXT("\"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject\" ");
+			const FString P = TEXT("\"D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject\" ");
 			const FString Content = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir()); // D:/…/Content/
 			const FString ContentWin = Content.Replace(TEXT("/"), TEXT("\\"));
 			const FString Drive = Content.Left(2);

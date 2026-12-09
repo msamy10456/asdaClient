@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 import unreal
-SRC=r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Sounds\UI\S_e_button09.wav"
+SRC=r"D:\game\Newfolder2\AstoryClient\RawAssets\Sounds\UI\S_e_button09.wav"
 DEST="/Game/AsdaAssets/Sounds/UI"; FULL=DEST+"/S_e_button09"
 def log(m): unreal.log("[ui_sound] "+str(m))
 

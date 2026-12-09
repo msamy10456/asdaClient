@@ -4,7 +4,7 @@
 #   Скрипт НЕ импортирует `asda_ui_geometry_bake`: он заново читает ассеты и сверяет числа с
 #   ОЖИДАНИЯМИ, выписанными из дампа ДО правки и из снятого C++-кода. Плюс прогоняет
 #   `asda_ui_post_import.check_handmade()` — сторожа обязаны быть на месте.
-# Запуск: Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_geometry_bake.py
+# Запуск: Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_geometry_bake.py
 import importlib.util
 import os
 

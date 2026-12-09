@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 import unreal, os
-out=r"@@ASTORY_DEV_ROOT_FWD@@/Reports"
+out=r"D:/game/Newfolder2/Reports"
 
 
 def main():

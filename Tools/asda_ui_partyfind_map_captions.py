@@ -44,7 +44,7 @@
 #     (`Private/UI/AsdaPartyFindSubsystem.cpp`, ветка в `SetupControls`).
 #
 #   ЗАПУСК: автоматически из `asda_ui_post_import.py` (шаг в `STEPS`), либо вручную:
-#     Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_partyfind_map_captions.py
+#     Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_partyfind_map_captions.py
 #   ⚠ Шаг ОБЯЗАН быть в `STEPS`: перегенерация окна из `.JUI` вернёт тёмные цвета из данных.
 import os
 import sys

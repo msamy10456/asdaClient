@@ -28,7 +28,7 @@
 #   python Tools/run_headless_safe.py Tools/asda_build_login_flight_sequence.py --marker "LS_LoginFlight готов"
 import os, re, math, unreal
 
-INL = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Source/AsdaReborn/Private/Login/AsdaLoginFlightTrack.inl"
+INL = r"D:/game/Newfolder2/AstoryClient/Source/AsdaReborn/Private/Login/AsdaLoginFlightTrack.inl"
 LEVEL = "/Game/Map/Login"
 PKG = "/Game/AsdaAssets/Cinematics"
 MODE = os.environ.get("ASDA_LOGIN_FLIGHT_MODE", "camera").strip().lower()

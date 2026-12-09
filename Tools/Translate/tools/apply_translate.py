@@ -11,10 +11,10 @@ apply_translate.py — сборка и применение перевода в 
 """
 import os, sys, shutil, struct, zipfile, hashlib
 
-T    = r"@@ASTORY_DEV_ROOT@@\Donors\TRANSLATE_unpacked"
+T    = r"D:\game\Newfolder2\Donors\TRANSLATE_unpacked"
 OUT  = os.path.join(T, "out_client")
 OUT_BBZ = os.path.join(OUT, "_bbz_entries")
-CLIENT  = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE"
+CLIENT  = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE"
 ORIG_BBZ = os.path.join(CLIENT, "Data", "Character", "Bin.bbz")
 NEW_BBZ  = os.path.join(OUT, "Data", "Character", "Bin.bbz")
 

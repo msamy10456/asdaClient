@@ -43,7 +43,7 @@
 # `--verify` собирает из разобранных строк исходные байты ОБРАТНО (включая MD5 из файла, сдвиги
 #   +43 и +1) и сверяет md5 с сырым файлом. Совпадение = разбор полный и без потерь.
 #
-# Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_import_war_shop.py
+# Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_import_war_shop.py
 #   без UE: python asda_import_war_shop.py --json-only
 #   сверка: python asda_import_war_shop.py --verify
 import os as _os

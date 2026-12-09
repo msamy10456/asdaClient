@@ -27,7 +27,7 @@
 #   есть, запись не дублируется.
 #
 # ЗАПУСК: автоматически из `asda_ui_post_import.py` (шаг в `STEPS`), либо вручную:
-#   Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_jui_missing_drag_handles.py
+#   Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_jui_missing_drag_handles.py
 #
 # ★★★ ДОПОЛНЕНИЕ 2026-08-26. У таблицы появился ВТОРОЙ класс записей — `added_by_port=True`:
 #   ручка, которой в оригинале НЕ БЫЛО ВООБЩЕ (EVS нет ни одного во всём поддереве окна И у

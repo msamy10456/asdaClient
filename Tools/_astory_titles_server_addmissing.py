@@ -14,7 +14,7 @@ _astory_titles_server_addmissing.py — достройка серверной Fa
 
 Живой сервер только ЧИТАЕТСЯ. Побочных эффектов при импорте нет.
 
-Запуск:  Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_astory_titles_server_addmissing.py
+Запуск:  Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_astory_titles_server_addmissing.py
 """
 import unreal
 

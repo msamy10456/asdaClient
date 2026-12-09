@@ -5,7 +5,7 @@
 #   Причина разбора: StaticMeshSceneProxy.cpp:427 — bCastShadow = bCastShadow && bAnySectionCastsShadows.
 import os, json
 
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_shadows/probe_backdrop_sections.json")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:/game/Newfolder2/Reports/backdrop_shadows/probe_backdrop_sections.json")
 MESHES = ["/Game/AsdaAssets/Models/Backdrop/SM_m102", "/Game/AsdaAssets/Models/Backdrop/SM_m000",
           "/Game/AsdaAssets/Models/Backdrop/SM_m001", "/Game/AsdaAssets/Models/Backdrop/SM_m631"]
 

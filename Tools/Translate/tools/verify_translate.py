@@ -10,9 +10,9 @@ verify_translate.py — проверка результата merge_translate.py
 """
 import os, sys, struct, hashlib
 
-sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB")
+sys.path.insert(0, r"D:\game\Newfolder2\AstoryClient\Tools\ItemDB")
 import decode_item_db as D
-sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\Translate\tools")
+sys.path.insert(0, r"D:\game\Newfolder2\AstoryClient\Tools\Translate\tools")
 from merge_translate import (BBZ_SPECS, LOOSE_SPECS, ORIG_BBZ_DIR, OUT_BBZ, OUT,
                              ORIG_CLIENT, parse_records, parse_loose, decoded_body, read_cstr)
 

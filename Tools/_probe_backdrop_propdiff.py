@@ -5,7 +5,7 @@
 #   НИЧЕГО не сохраняется. Нужен, т.к. в -game даже Cube+DefaultMaterial на компоненте bg_102 тени не дал.
 import os, json
 
-OUT = os.environ.get("ASDA_PROBE_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_shadows/probe_backdrop_propdiff.json")
+OUT = os.environ.get("ASDA_PROBE_OUT", r"D:/game/Newfolder2/Reports/backdrop_shadows/probe_backdrop_propdiff.json")
 
 
 def main():

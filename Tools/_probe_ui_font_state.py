@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UI_ROOT = "/Game/AsdaAssets/UI"
 EAL = unreal.EditorAssetLibrary
 OUT = os.environ.get("ASDA_FONTPROBE_OUT",
-                     r"@@ASTORY_DEV_ROOT@@\Reports\ui_font_state.tsv")
+                     r"D:\game\Newfolder2\Reports\ui_font_state.tsv")
 
 
 def _login_blocked(path):

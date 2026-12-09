@@ -19,10 +19,10 @@ import csv
 
 import unreal
 
-CSV_DIR = r'@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\ItemDB'
+CSV_DIR = r'D:\game\Newfolder2\AstoryClient\RawAssets\Data\ItemDB'
 # ★ Манифест вне Content (иначе редактор предлагает импортировать его как DataTable).
-OVERLAY = r'@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\ItemDB\_server_union_overlay.csv'
-OUT     = r'@@ASTORY_DEV_ROOT@@\Reports\dt_reimport_union_lookup.json'
+OVERLAY = r'D:\game\Newfolder2\AstoryClient\RawAssets\ItemDB\_server_union_overlay.csv'
+OUT     = r'D:\game\Newfolder2\Reports\dt_reimport_union_lookup.json'
 BASE    = '/Game/AsdaAssets/Data/ItemDB/'
 
 

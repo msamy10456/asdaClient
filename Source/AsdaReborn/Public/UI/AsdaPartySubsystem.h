@@ -552,6 +552,19 @@ public:
 	/** Строка, помеченная «общая цель» (эталонный `g_nPartySelIdx`). −1 = никто. */
 	int32 GetSharedTargetSlot() const { return SharedTargetSlot; }
 
+	// ═══ VOICE / HEADPHONE MUTE TOGGLE PER PARTY MEMBER ═══
+	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnAsdaPartyMemberMuteChanged, int32 /*CharId*/, bool /*bMuted*/);
+	FOnAsdaPartyMemberMuteChanged OnMemberMuteChanged;
+
+	UFUNCTION(BlueprintCallable, Category = "Asda|Party")
+	bool IsMemberMuted(int32 CharId) const { return MutedMemberCharIds.Contains(CharId); }
+
+	UFUNCTION(BlueprintCallable, Category = "Asda|Party")
+	void SetMemberMuted(int32 CharId, bool bMuted);
+
+	UFUNCTION(BlueprintCallable, Category = "Asda|Party")
+	void ToggleMemberMuted(int32 CharId);
+
 	// ═══ ★ 25.10.2026 [ОРИГИНАЛ] ГОРЯЧИЕ КЛАВИШИ И ЭМОЦИИ ОТРЯДА (баг игроков «клавиши действий не работают») ═══
 	/** `UI_DispatchTargetContextMenu@0xC532D0` категория 1 (ui_core.c:32105-32157): 0 «пригласить» (`!g_nInputControlState` →
 	 *  окно 2250 цели), 1 «выйти» (в отряде → 5098 режим 0 своим именем, БЕЗ окна роспуска), 2 «выгнать» (не глава → 1089;
@@ -668,6 +681,8 @@ private:
 		// ★ «Он выбран целью» — `Party_TargetShare{NN}` (2288…2293). Эталон показывает именно его
 		//   (`partyUI_ShowSelectedSlot@0xB97F30` → `apTargetShare`, `CParty+0x3C`).
 		TObjectPtr<UImage>     TargetShare = nullptr;
+		TObjectPtr<UButton>    VoiceBtn    = nullptr;   // headphones mute/unmute button next to Name
+		TObjectPtr<UImage>     VoiceIcon   = nullptr;   // headphones icon (open / muted)
 		TObjectPtr<UWidget>    StateRoot = nullptr;   // `PARTY_ICONBACK{NN}_grp`
 		TArray<TObjectPtr<UImage>> StateIcons;        // 28 штук `PARTY_STATE_ICON{N}{ii}_*_0`
 		// ★ 30.10.2026: что нарисовано в иконке `i` (упаковано подряд, как `aStateIconId` эталона) — для подсказки при
@@ -755,6 +770,13 @@ private:
 
 	bool  EnsureRosterWidget();
 	void  SetupRosterControls();
+	void  EnsureVoiceTextures();
+	void  OnVoiceMuteClicked(int32 Slot);
+	void  UpdateRowVoiceIcon(int32 Slot);
+
+	UPROPERTY(Transient) TObjectPtr<class UTexture2D> TexVoiceOpen  = nullptr;
+	UPROPERTY(Transient) TObjectPtr<class UTexture2D> TexVoiceMuted = nullptr;
+	TSet<int32> MutedMemberCharIds;
 	// ★★★ 22.10.2026 (баг игроков «Team HUD occasionally disappears»). У ОРИГИНАЛА окно 2200 — постоянный контрол
 	//   `CParty::m_pMemberWin`: его гасят ТОЛЬКО роспуск/выход (`partyDisbandAndClearMembers@0x9CC9F0` — 5099/5101/5103, 3226,
 	//   выход в выбор персонажа game_main.c:3351) и 6200 (`uiWndHideAndKillFocus`, network.c:712 — ★ ПРИЁМНИКА 6200

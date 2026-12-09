@@ -261,6 +261,7 @@ void UAsdaPartySubsystem::ResetSessionState(EAsdaSessionResetReason Reason)
 			AsdaSessionResetReasonName(Reason), Members.Num(), bRosterOpen ? TEXT("была видна") : TEXT("скрыта"));
 	}
 	Members.Reset();
+	MutedMemberCharIds.Reset();
 	bInParty = false;
 	bIsLeader = false;
 	PartyIndex = -1;

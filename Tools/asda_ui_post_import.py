@@ -14,7 +14,7 @@
 #   ПРАВИЛО. Любой скрипт, который ДОКЛАДЫВАЕТ узлы в импортированное окно, обязан быть в списке
 #   `STEPS` ниже. Раннер вызывается автоматически в конце `asda_jui_generic_umg.main()`, поэтому
 #   перегенерация теперь самолечится. Запускать вручную можно так:
-#       Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_post_import.py
+#       Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_post_import.py
 #
 #   ПОРЯДОК ШАГОВ ВАЖЕН:
 #     1) asda_setup_minimap_widget — создаёт `*_View`(0) / `*_Markers`(1) / `*_ClickArea`(последний);
@@ -701,7 +701,7 @@ def check_handmade(failed_steps=None):
             if lost:
                 unreal.log_error(
                     "[пост-импорт] %s: ПОТЕРЯНЫ РУЧНЫЕ УЗЛЫ %s. Из .JUI они не выводятся — "
-                    "восстанови ассет из @@ASTORY_DEV_ROOT_ESC@@\\_backup\\UI_* и НЕ перегенеривай это окно."
+                    "восстанови ассет из D:\\game\\Newfolder2\\_backup\\UI_* и НЕ перегенеривай это окно."
                     % (path, ", ".join(lost)))
         else:
             unreal.log("[пост-импорт] %s: ручные узлы на месте (%s)" % (path, ", ".join(names)))

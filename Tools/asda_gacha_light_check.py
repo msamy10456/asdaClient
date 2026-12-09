@@ -24,7 +24,7 @@
 #   редактор выходит раньше, чем колбэк успевает отработать).
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/gacha_3d"
+OUT_DIR = r"D:/game/Newfolder2/Reports/gacha_3d"
 LEVEL = "/Temp/L_GachaLight"
 MACHINES = 2
 WARMUP_TICKS = 420

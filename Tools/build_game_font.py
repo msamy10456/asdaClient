@@ -11,8 +11,8 @@ import io
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
-FONT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Donors/client_system/juidata/font"
-OUT_TTF  = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Fonts/AsdaUIFont.ttf"
+FONT_DIR = r"D:/game/Newfolder2/Donors/client_system/juidata/font"
+OUT_TTF  = r"D:/game/Newfolder2/AstoryClient/RawAssets/Fonts/AsdaUIFont.ttf"
 CELL = 14                 # высота глифа (px) — language 25
 UPM_PX = 128              # font-units на 1 пиксель (целые контуры)
 UPM = CELL * UPM_PX       # unitsPerEm = 1792 -> при size=14 px 1 пиксель = 1 px

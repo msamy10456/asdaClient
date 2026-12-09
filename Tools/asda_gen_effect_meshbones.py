@@ -14,7 +14,7 @@
 # Использование:  python asda_gen_effect_meshbones.py <map>    (по умолчанию alpen)
 import json, struct, os, sys, numpy as np
 
-RAW = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps"
+RAW = r"D:/game/Newfolder2/Data/Export/maps"
 
 def load_glb(p):
     f=open(p,'rb'); f.read(4); struct.unpack('<II',f.read(8))

@@ -23,12 +23,12 @@ import shutil
 import asda_login_guard as _LG
 
 # Корень проекта порта (справочно; резервные копии от него больше НЕ считаются — Т3, 11.10.2026)
-PROJECT_ROOT = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient"
+PROJECT_ROOT = r"D:/game/Newfolder2/AstoryClient"
 # ★ Т3 (11.10.2026, решение владельца): ЕДИНЫЙ корень резервных копий; AstoryClient\_backup для новых копий не используется
-BACKUP_ROOT = r"@@ASTORY_DEV_ROOT@@\_backup"
-# Корень, от которого считается путь файла внутри набора копий (как у всех наборов в @@ASTORY_DEV_ROOT@@\_backup)
-AREA_ROOT = r"@@ASTORY_DEV_ROOT@@"
-# Подпапка набора для файлов вне @@ASTORY_DEV_ROOT@@: `_outside\<диск>\<путь>` — путь однозначен
+BACKUP_ROOT = r"D:\game\Newfolder2\_backup"
+# Корень, от которого считается путь файла внутри набора копий (как у всех наборов в D:\game\Newfolder2\_backup)
+AREA_ROOT = r"D:\game\Newfolder2"
+# Подпапка набора для файлов вне D:\game\Newfolder2: `_outside\<диск>\<путь>` — путь однозначен
 OUTSIDE_DIR = "_outside"
 # Имя переменной окружения явного разрешения владельца на запись в Login.umap (из asda_login_guard)
 ALLOW_ENV = _LG.ALLOW_ENV
@@ -59,7 +59,7 @@ _md5 = md5_file   # прежнее внутреннее имя (зовут _veri
 
 
 def backup_rel_path(path, area_root=AREA_ROOT):
-    r"""Путь файла внутри набора копий: относительно @@ASTORY_DEV_ROOT@@; файл вне его — `_outside\<диск>\<путь>`
+    r"""Путь файла внутри набора копий: относительно D:\game\Newfolder2; файл вне его — `_outside\<диск>\<путь>`
     (однозначно: два файла с одним именем из разных мест не сольются в одну копию, как было с basename)."""
     ap = os.path.abspath(path)
     try:
@@ -100,8 +100,8 @@ def _copy_checked(src, dst, verify):
 def backup_file(path, set_name, date=None, root=BACKUP_ROOT, verify="size", reuse=True, set_dir=None, log=None):
     r"""★ ЕДИНАЯ резервная копия файла ДО правки (закон backup-before-edit; Т3 волны В0, 11.10.2026).
 
-    Куда: `<root>\<дата>_<set_name>\<путь относительно @@ASTORY_DEV_ROOT@@>` (файл вне @@ASTORY_DEV_ROOT@@ — `_outside\<диск>\<путь>`).
-      root     — корень наборов, по умолчанию единый `@@ASTORY_DEV_ROOT@@\_backup` (решение владельца; `AstoryClient\_backup`
+    Куда: `<root>\<дата>_<set_name>\<путь относительно D:\game\Newfolder2>` (файл вне D:\game\Newfolder2 — `_outside\<диск>\<путь>`).
+      root     — корень наборов, по умолчанию единый `D:\game\Newfolder2\_backup` (решение владельца; `AstoryClient\_backup`
                  для новых копий не используется). ⚠ До 11.10 параметр значил КОРЕНЬ ПРОЕКТА (копия шла в `<root>/_backup/…`);
                  вызывающих с этим параметром не было.
       date     — дата набора `ГГГГ-ММ-ДД`; None — день запуска.

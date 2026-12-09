@@ -17,13 +17,13 @@
 import os, glob, shutil, json
 
 TAG = os.environ.get("ASDA_FXBS_TAG", "b1")                                              # тег прогона (b1/b2 — до, a1 — после)
-OUTD = os.environ.get("ASDA_FXBS_OUTD", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/owner_1010/fx_blend_fix/shots")   # куда класть кадры
+OUTD = os.environ.get("ASDA_FXBS_OUTD", r"D:/game/Newfolder2/Reports/owner_1010/fx_blend_fix/shots")   # куда класть кадры
 RES = os.environ.get("ASDA_FXBS_RES", "1024x768")                                       # размер HighResShot
 DIST = os.environ.get("ASDA_FXBS_DIST", "700")                                          # дистанция стенда, юн
 DROP = os.environ.get("ASDA_FXBS_DROP", "150")                                          # пол стенда ниже камеры, юн
 TIMES = [float(x) for x in os.environ.get("ASDA_FXBS_TIMES", "0.4;1.0;1.8").split(";") if x.strip()]   # моменты кадров, с
 JEBS = [x.strip() for x in os.environ.get("ASDA_FXBS_JEBS", "").split(";") if x.strip()]              # эффекты
-PROJ = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient"                                                    # корень проекта (Saved*)
+PROJ = r"D:/game/Newfolder2/AstoryClient"                                                    # корень проекта (Saved*)
 
 
 def main():

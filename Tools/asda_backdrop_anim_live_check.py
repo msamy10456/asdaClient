@@ -16,7 +16,7 @@
 #
 # ЗАПУСК (нужен тик редактора → --exec-cmds):
 #   python Tools/run_headless_safe.py Tools/asda_backdrop_anim_live_check.py --exec-cmds \
-#          --log @@ASTORY_DEV_ROOT_FWD@@/Reports/backdrop_anim_live.log
+#          --log D:/game/Newfolder2/Reports/backdrop_anim_live.log
 import json
 import os
 

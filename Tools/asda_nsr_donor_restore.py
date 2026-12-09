@@ -35,7 +35,7 @@ if HERE not in sys.path:
 OUT = os.path.join(HERE, "data", "nsr_donor_scripts.json")
 RU_LEDGER = os.path.join(HERE, "data", "ru_dt_overrides.json")
 EN_LEDGER = os.path.join(HERE, "data", "loc", "en", "NpcNsrPage.json")
-DONORS = r"@@ASTORY_DEV_ROOT@@\Donors"
+DONORS = r"D:\game\Newfolder2\Donors"
 DT_PAGE = "/Game/AsdaAssets/Data/NPC/DT_NpcNsrPage"
 
 # Сценарий → донор (путь от Donors) и сверочные доноры (каркас страниц и записи обязаны совпасть).

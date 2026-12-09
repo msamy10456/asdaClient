@@ -24,7 +24,7 @@ DST_PKG, DST_NAME = "/Game/Temp", "L_LightTest"
 DST_LEVEL = DST_PKG + "/" + DST_NAME
 GRID_PATH = "/Game/Map/alpen/DA_WalkGrid.DA_WalkGrid"
 MAT_PKG, MAT_NAME = "/Game/Temp", "M_LT_Glow"
-OUTD = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05"
+OUTD = r"D:/game/Newfolder2/Reports/render_sets_2026-09-05"
 SUN_SCALE = float(os.environ.get("ASDA_LT_SUN_SCALE", "0.15"))
 SKY_SCALE = float(os.environ.get("ASDA_LT_SKY_SCALE", "0.3"))
 REBUILD = os.environ.get("ASDA_LT_REBUILD", "1") == "1"

@@ -18,8 +18,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-LEDGER = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/data/loc/en/GameText.json"                   # ведомость EN
-CSV_EN = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Text/L10N/en/DT_Loc_GameText_en.csv"     # источник оверлея
+LEDGER = r"D:/game/Newfolder2/AstoryClient/Tools/data/loc/en/GameText.json"                   # ведомость EN
+CSV_EN = r"D:/game/Newfolder2/AstoryClient/RawAssets/Text/L10N/en/DT_Loc_GameText_en.csv"     # источник оверлея
 DT_EN = "/Game/AsdaAssets/Text/L10N/en/DT_Loc_GameText_en"                                # ассет оверлея
 KEY = "8052"                                                                              # подпись третьей под-вкладки
 MARK = "EN 8052: ГОТОВО"                                                                  # маркер раннера

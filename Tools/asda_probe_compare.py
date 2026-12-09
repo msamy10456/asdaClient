@@ -10,7 +10,7 @@ import os, sys, glob
 import numpy as np
 from PIL import Image
 
-DIR = r"@@ASTORY_DEV_ROOT@@\RE\reports\matprobe"
+DIR = r"D:\game\Newfolder2\RE\reports\matprobe"
 TAGS = sys.argv[1:] or ["before"]
 BG_EPS = 2          # порог «фон» (чёрный фон сцены)
 BASE = "ObjectLit"                       # эталон «как было до правки прозрачности»

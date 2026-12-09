@@ -16,10 +16,10 @@
 # Выход:   Reports/alpha_fix/item207_before.png, item207_after.png
 import os
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/alpha_fix"
+OUT_DIR = r"D:/game/Newfolder2/Reports/alpha_fix"
 LEVEL = "/Temp/L_AlphaFixShot"
 TMP_PKG = "/Game/_AlphaCheck"                     # временная папка, удаляется в конце
-BEFORE_PNG = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Data/_alpha_check/itm207_before_rgb.png"
+BEFORE_PNG = r"D:/game/Newfolder2/AstoryClient/RawAssets/Data/_alpha_check/itm207_before_rgb.png"
 MESH = "/Game/AsdaAssets/Models/Items/itm1_n_98_othr207_00/StaticMeshes/itm1_n_98_othr207_00"
 MASTER = "/Game/Materials/M_AsdaObjectLit"
 

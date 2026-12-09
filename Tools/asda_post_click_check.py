@@ -18,7 +18,7 @@
 # Координаты кликов не выдумываются: их печатает `asda.Post.HitDump` (центр экранного
 #   прямоугольника контрола). Скрипт читает их из лога редактора между шагами.
 #
-# ЗАПУСК: Tools\run_headless_rhi_tick.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_post_click_check.py
+# ЗАПУСК: Tools\run_headless_rhi_tick.bat D:\game\Newfolder2\AstoryClient\Tools\asda_post_click_check.py
 
 LEVEL = "/Game/Map/Login"
 WARMUP = 240

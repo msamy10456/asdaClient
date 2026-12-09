@@ -31,8 +31,8 @@ import glob
 import os
 import shutil
 
-OUT_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/npc_dialog_live"
-SS_DIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+OUT_DIR = r"D:/game/Newfolder2/Reports/npc_dialog_live"
+SS_DIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 # Ian (npcId 3) стоит на карте mapId 3 = Альпия; там же rachel и десятки других NPC.
 LEVEL = "/Game/Map/alpen/alpen"
 

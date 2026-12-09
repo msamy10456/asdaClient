@@ -13,7 +13,7 @@ import json
 import math
 
 ROOT = "/Game/AsdaAssets/Models/NPC"
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\npc_talk_anim\ue_audit.json"
+OUT = r"D:\game\Newfolder2\Reports\npc_talk_anim\ue_audit.json"
 
 
 def main():

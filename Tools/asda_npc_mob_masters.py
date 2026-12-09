@@ -29,7 +29,7 @@
 #   отчёт «переведено N», а на диск не ложится НИЧЕГО. Нужны `mic.modify()` и
 #   `save_loaded_asset(mic, False)`.
 #
-# Запуск отдельно:  run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_npc_mob_masters.py
+# Запуск отдельно:  run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_npc_mob_masters.py
 #   ASDA_DRYRUN=1            — только показать «было → стало»;
 #   ASDA_ONLY_ROOTS=NPC,Mob  — ограничить корни (NPC | MobSkel | Mob).
 # Импортируется импортёрами (asda_import_skinned_models, asda_import_mob_skel,

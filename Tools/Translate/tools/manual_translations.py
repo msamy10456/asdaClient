@@ -14,11 +14,11 @@ manual_translations.py — применяет РУЧНЫЕ переводы (т�
 import os, io, sys, struct, zipfile, hashlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB")
+sys.path.insert(0, r"D:\game\Newfolder2\AstoryClient\Tools\ItemDB")
 import decode_item_db as D
 from merge_translate import BBZ_SPECS
 
-CLIENT_BBZ = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
+CLIENT_BBZ = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_MINE\Data\Character\Bin.bbz"
 
 PATCHED = {
     ("item_list.bin", "ItemName"), ("item_tooltip.bin", "Description"),

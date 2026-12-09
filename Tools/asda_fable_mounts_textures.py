@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # asda_fable_mounts_textures.py — текстуры НОВЫХ маунтов донора AsdaFableClassic → PNG для импорта в UE.
-# Донор: @@ASTORY_DEV_ROOT@@\Donors\AsdaFableClassic (отчёт Reports/fable_mounts/FABLE_MOUNTS.md).
+# Донор: D:\game\Newfolder2\Donors\AsdaFableClassic (отчёт Reports/fable_mounts/FABLE_MOUNTS.md).
 # Берёт из Data\Character\Texture\Texture.btz донора ТОЛЬКО <модель>_t.tex моделей itm1_n_96_vehicle_0053…0080
 # (эталон SetParts_RidingSystem@0x9EC900 п.7: транспорт носит одну текстуру <ModelEntry>_t во всех подсетках)
 # и пишет PNG в RawAssets/Textures/Data/Character/Texture — туда же, где лежат _t прежних 52 моделей,

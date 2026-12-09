@@ -13,7 +13,7 @@
 //   Источник импорта: оригинальный system/OPset.bin (см. AsdaOpSet.h), импортёр
 //   Tools/asda_build_server_list_dt.py. Ключ строки = порядковый номер записи (1-based).
 // ★ Рантайм БОЛЬШЕ НЕ читает OPset.bin с диска: путь был абсолютным хардкодом в каталог оригинальной
-//   игры («@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude_MINE/system/OPset.bin»), которого у игрока нет, а .bin
+//   игры («D:/game/Newfolder2/Donors/AsdaChroniclesInterlude_MINE/system/OPset.bin»), которого у игрока нет, а .bin
 //   в Content/ кукер в пак не пакует. IP поверх таблицы перекрывается адресом из поля ввода (GConfig).
 USTRUCT(BlueprintType)
 struct FAsdaServerListRow : public FTableRowBase

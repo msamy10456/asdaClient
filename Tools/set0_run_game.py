@@ -46,7 +46,7 @@ def main():
     if not os.path.isfile(script):
         print("нет скрипта", script)
         return 2
-    log = a.log or (r"@@ASTORY_DEV_ROOT_FWD@@/Reports/render_sets_2026-09-05/game_%s.log"
+    log = a.log or (r"D:/game/Newfolder2/Reports/render_sets_2026-09-05/game_%s.log"
                     % os.path.splitext(os.path.basename(script))[0])
     if os.path.isfile(log):
         os.remove(log)

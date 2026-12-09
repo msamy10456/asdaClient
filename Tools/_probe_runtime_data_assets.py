@@ -12,9 +12,9 @@ import struct
 
 import unreal
 
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\runtime_data_assets_probe.txt"
-RIDE_BIN = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Character\Ride_effect_table.bin"
-PLUS_BIN = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Character\PlusPackageTable.BIN"
+OUT = r"D:\game\Newfolder2\Reports\runtime_data_assets_probe.txt"
+RIDE_BIN = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Character\Ride_effect_table.bin"
+PLUS_BIN = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Character\PlusPackageTable.BIN"
 OPSET = [_P.OPSET_BIN,
          _P.OPSET_BIN_ORIG]
 

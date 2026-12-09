@@ -5,7 +5,7 @@
 #   Config/DefaultScalability.ini [AsdaShadow@N] Light.ShadowBudget с shadow_budget_by_level того же JSON.
 #   Обычный python, без UE (закон tools-no-import-side-effects: при импорте ничего не делает).
 #
-#   python Tools/asda_gen_render_settings_ini.py            — переписать секцию (бэкап DefaultGame.ini → @@ASTORY_DEV_ROOT@@\_backup\<дата>_rendersettings\AstoryClient\Config\)
+#   python Tools/asda_gen_render_settings_ini.py            — переписать секцию (бэкап DefaultGame.ini → D:\game\Newfolder2\_backup\<дата>_rendersettings\AstoryClient\Config\)
 #   python Tools/asda_gen_render_settings_ini.py --check    — только сверить (код 0 = совпадает, 3 = расхождение) — гейт после правок в редакторе:
 #                                                            Project Settings → Asda → Render пишет в тот же DefaultGame.ini; расхождение =
 #                                                            владелец поправил в редакторе → перенести число в JSON (или наоборот) руками.
@@ -283,8 +283,8 @@ def main(argv):
         print("DefaultScalability.ini ключи [AsdaShadow@N] / [AsdaQuality@N] / [AsdaGlow] (источник — сам ini): %s" % ("совпадает" if not lbad else "РАСХОЖДЕНИЕ"))
         return 0 if (same and not bad and not lbad) else 3
     # запись: бэкап → замена/добавление секции (BOM сохраняем — DefaultGame.ini проекта с BOM)
-    # ★ Т3 (11.10.2026): бэкап — asda_headless_tool.backup_file, набор @@ASTORY_DEV_ROOT@@\_backup\<дата>_rendersettings\<путь от
-    #   @@ASTORY_DEV_ROOT@@> (был AstoryClient\_backup\<дата>_rendersettings\Config\, и повторная запись в тот же день ПЕРЕЗАПИСЫВАЛА
+    # ★ Т3 (11.10.2026): бэкап — asda_headless_tool.backup_file, набор D:\game\Newfolder2\_backup\<дата>_rendersettings\<путь от
+    #   D:\game\Newfolder2> (был AstoryClient\_backup\<дата>_rendersettings\Config\, и повторная запись в тот же день ПЕРЕЗАПИСЫВАЛА
     #   копию уже изменённым ini; теперь первая копия дня — исходник до правки — не трогается). Сверка размера.
     if TOOLS_DIR not in sys.path:
         sys.path.insert(0, TOOLS_DIR)

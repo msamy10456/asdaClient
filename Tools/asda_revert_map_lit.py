@@ -16,7 +16,7 @@ import asda_maps as _MAPS                                  # ★ единый с
 import asda_ue_paths as _U   # ★ волна 2 п. 7 (14.09.2026): корни и правила путей — реестр (Tools/data/asda_asset_paths.json)
 EAL=unreal.EditorAssetLibrary; MEL=unreal.MaterialEditingLibrary
 ar=unreal.AssetRegistryHelpers.get_asset_registry()
-MAP=os.environ.get("ASDA_MAP","alpen"); RAW=os.environ.get("ASDA_RAW",r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+MAP=os.environ.get("ASDA_MAP","alpen"); RAW=os.environ.get("ASDA_RAW",r"D:/game/Newfolder2/Data/Export/maps")
 OBJ="/Game/Materials/M_AsdaObject"; TER="/Game/Materials/M_AsdaTerrain"
 
 def read_scene(path):

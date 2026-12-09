@@ -34,7 +34,7 @@ asda_item_drop_tex.py — ОБЩАЯ ПОЛИТИКА «какая тексту�
 """
 import csv, os, collections
 
-PROJECT  = r"@@ASTORY_DEV_ROOT@@\AstoryClient"
+PROJECT  = r"D:\game\Newfolder2\AstoryClient"
 ITEMDB   = os.path.join(PROJECT, "RawAssets", "Data", "ItemDB")
 
 # itemSubType → префикс модели оружия (эталон §3)

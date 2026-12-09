@@ -47,14 +47,14 @@ import struct
 import sys
 import io
 
-AREA        = r'@@ASTORY_DEV_ROOT@@'
+AREA        = r'D:\game\Newfolder2'
 PROJECT     = os.path.join(AREA, "AstoryClient")
 # Оригинальная таблица призов клиента (та же, что серверная PrimiumGaChaTable.txt).
 ORIG_BIN    = os.path.join(AREA, 'Donors', 'TRANSLATE_unpacked', 'tables_orig', 'Data', 'Character', 'premium_gatya.bin')
 # Оригинальная таблица цен клиента (та же, что серверная PrimiumGaChaPriceTable.txt).
 ORIG_PRICE  = os.path.join(AREA, 'Donors', 'AsdaChroniclesInterlude', 'Data', 'premium_gatya_data.bin')
 # Живой пул сервера — ТОЛЬКО ЧТЕНИЕ, база для дописывания слота 1.
-LIVE_TABLE  = r'\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\ItemTable_Info\PrimiumGaChaTable.txt'
+LIVE_TABLE  = r'\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\ItemTable_Info\PrimiumGaChaTable.txt'
 CSV_PATH    = os.path.join(PROJECT, 'RawAssets', 'Data', 'ItemDB', 'premium_gatya.csv')
 OUT_DIR     = os.path.join(AREA, 'Reports', 'gacha_slot2_fix')
 

@@ -9,7 +9,7 @@ import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 CASES_F = os.path.join(HERE, "_out", "mount_phase_ue_cases.json")
 RAW_F = os.path.join(HERE, "_out", "mount_phase_ue_raw.json")
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\mount_phase_ue.json"
+OUT = r"D:\game\Newfolder2\Reports\mount_phase_ue.json"
 VEH_GLB = os.path.join(HERE, "..", "RawAssets", "Models", "Vehicle")
 SIT_GLB = os.path.join(HERE, "..", "RawAssets", "Models", "Skeletal", "Characters", "sit")
 VEH_UE = "/Game/AsdaAssets/Models/Skeletal/Vehicle/%s/SkeletalMeshes/%sanim_%02d"

@@ -39,7 +39,7 @@ import collections
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))                 # Tools/ проекта
 PROJ = os.path.dirname(TOOLS_DIR)                                       # AstoryClient
-AREA = os.path.dirname(PROJ)                                            # @@ASTORY_DEV_ROOT_FWD@@ (<ROOT>)
+AREA = os.path.dirname(PROJ)                                            # D:/game/Newfolder2 (<ROOT>)
 CONFIG_DIR = os.path.join(PROJ, "Config")                               # проектные ini
 DE_INI = os.path.join(CONFIG_DIR, "DefaultEngine.ini")                  # [SystemSettings] + RendererSettings
 DS_INI = os.path.join(CONFIG_DIR, "DefaultScalability.ini")             # проектные уровни качества
@@ -541,19 +541,19 @@ def gameserver_dir(p):
 
 
 def collect_server_paths():
-    """Абсолютные пути к серверу в C++ (Source/Plugins) и Tools/*.py рядом с упоминанием @@ASTORY_SERVER_HOSTNAME@@ (E13)."""
+    """Абсолютные пути к серверу в C++ (Source/Plugins) и Tools/*.py рядом с упоминанием DESKTOP-JR1PC97 (E13)."""
     found = []
     roots = [os.path.join(PROJ, "Source"), os.path.join(PROJ, "Plugins"), TOOLS_DIR]
     for path in walk_files(roots, (".cpp", ".h", ".py")):
         if path.endswith(".py") and os.path.dirname(path) != TOOLS_DIR:
             continue
         src = read_text(path)
-        if not re.search(r'@@ASTORY_SERVER_HOSTNAME@@', src, re.I):
+        if not re.search(r'DESKTOP-JR1PC97', src, re.I):
             continue
         is_cpp = path.endswith((".cpp", ".h"))
         code = blank_comments(src)[0] if is_cpp else src
         idx = line_index(src)
-        anchor_lines = [line_of(idx, m.start()) for m in re.finditer(r'@@ASTORY_SERVER_HOSTNAME@@', code, re.I) if (not is_cpp or code[m.start()] != " ")]
+        anchor_lines = [line_of(idx, m.start()) for m in re.finditer(r'DESKTOP-JR1PC97', code, re.I) if (not is_cpp or code[m.start()] != " ")]
         if not anchor_lines:
             continue
         for m in PATH_LIT_RE.finditer(code):
@@ -563,7 +563,7 @@ def collect_server_paths():
             if not any(abs(ln - a) <= 15 for a in anchor_lines):
                 continue
             p = norm_server_path(m.group(2))
-            if not re.search(r'@@ASTORY_SERVER_HOSTNAME@@|Astory', p):
+            if not re.search(r'DESKTOP-JR1PC97|Astory', p):
                 continue
             found.append({"file": path, "line": ln, "raw": m.group(2), "norm": p, "gameserver": gameserver_dir(p)})
     paths_py = os.path.join(TOOLS_DIR, "asda_paths.py")
@@ -925,7 +925,7 @@ def build_registry(args):
               "наборы каталогов в C++ сейчас совпадают (%s), но записаны %d копиями" % (", ".join(next(iter(cpp_sets.values()))), len(cpp_sets)),
               "свести в одну функцию/реестр путей (S3), чтобы не разошлись снова")
     unc_spellings = sorted({re.match(r'^//[^/]+/[^/]+', sp["norm"]).group(0) for sp in server_paths if sp["norm"].startswith("//") and re.match(r'^//[^/]+/[^/]+', sp["norm"])})
-    raw_spellings = sorted({"%s\\%s" % (mm.group(1), mm.group(2)) for sp in server_paths for mm in [re.search(r'(@@ASTORY_SERVER_HOSTNAME@@)[\\/]+([^\\/]+)', sp["raw"], re.I)] if mm})
+    raw_spellings = sorted({"%s\\%s" % (mm.group(1), mm.group(2)) for sp in server_paths for mm in [re.search(r'(DESKTOP-JR1PC97)[\\/]+([^\\/]+)', sp["raw"], re.I)] if mm})
     if len(server_paths):
         py_files = sorted({rel(sp["file"]) for sp in server_paths if sp["file"].endswith(".py")})
         F.add("е", SEV_INFO, WHO_OWNER, "UNC сервера", "C++: %d файлов, Tools: %d файлов" % (len(cpp_sets), len(py_files)),

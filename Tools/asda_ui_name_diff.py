@@ -15,8 +15,8 @@
 #   ЗАПУСК (обычный python, редактор не нужен):
 #       python Tools\asda_ui_name_diff.py <дерево_A> <дерево_B> [--json out.json]
 #   например
-#       python Tools\asda_ui_name_diff.py @@ASTORY_DEV_ROOT@@\_backup\UI_before_drag_2026-08-06\UI ^
-#                                         @@ASTORY_DEV_ROOT@@\AstoryClient\Content\AsdaAssets\UI
+#       python Tools\asda_ui_name_diff.py D:\game\Newfolder2\_backup\UI_before_drag_2026-08-06\UI ^
+#                                         D:\game\Newfolder2\AstoryClient\Content\AsdaAssets\UI
 #   Выводит по каждому окну имена, которые есть в A и пропали в B (потери), и наоборот (добавления).
 import argparse
 import json

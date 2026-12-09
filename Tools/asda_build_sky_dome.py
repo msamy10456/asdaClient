@@ -99,7 +99,7 @@ def parse_mapraw_fog(path):
 def ensure_star_texture():
     # звёздная текстура ОДНА на все карты: system/space11_0.nds (переименованный BMP 2048²) → /Game/Sky/T_StarSky
     if EAL.does_asset_exist("/Game/Sky/T_StarSky"): return
-    src = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/star_sky.png"
+    src = r"D:/game/Newfolder2/Data/Export/star_sky.png"
     if not os.path.isfile(src):
         unreal.log_warning("[SKY] нет star_sky.png — звёзды пропущены"); return
     import shutil

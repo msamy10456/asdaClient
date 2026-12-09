@@ -59,7 +59,7 @@
 #   он ТОЛЬКО по решению владельца: в таблице стоит цвет ИЗ ДАННЫХ. Единственное отступление —
 #   склад (`WAREKEEP_2BUT`), где владелец уже потребовал тёмно-серый `ff4c4c4c` вместо `ff808080`.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_tabbar_captions.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_tabbar_captions.py
 #   Сухой прогон: set ASDA_TABCAP_DRYRUN=1
 import os
 import re

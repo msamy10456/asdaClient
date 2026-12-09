@@ -6,7 +6,7 @@
 #   СОХРАНЯЕТ /Game/Map/Login или меняет в нём акторы, обязан первым делом позвать forbid_login_write().
 #   Без явного ASDA_ALLOW_LOGIN_WRITE=1 инструмент останавливается ДО загрузки уровня.
 #   Защищённые копии уровня: AstoryClient/_backup/2026-09-13_OWNER_LOGIN_LIGHT/Login.umap и
-#   @@ASTORY_DEV_ROOT_FWD@@/_backup/OWNER_LOGIN_LIGHT_20260913/Login.umap (md5 346b104673371d9baea5d4c67d9fcc01).
+#   D:/game/Newfolder2/_backup/OWNER_LOGIN_LIGHT_20260913/Login.umap (md5 346b104673371d9baea5d4c67d9fcc01).
 #   Закон tools-no-import-side-effects: при импорте модуль ничего не делает.
 #   ★ 16.09.2026 (раздел 17): список пакетов логина — Tools/data/asda_login_packages.json (общий с C++-сторожем); при импорте
 #   модуль только читает этот файл (без лога и записи).

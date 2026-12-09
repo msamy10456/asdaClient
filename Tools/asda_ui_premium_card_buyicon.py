@@ -22,7 +22,7 @@
 #   узла-образца `..._BUT0i_<idx>_0` и геометрией `L9 T6 11×11` из `.JUI`.
 #   Заодно печатает в журнал, есть ли у самой кнопки кисть скина (диагностика «оранжевая или нет»).
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_premium_card_buyicon.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_premium_card_buyicon.py
 #   Сухой прогон: set ASDA_BUYICON_DRYRUN=1
 import os
 import sys

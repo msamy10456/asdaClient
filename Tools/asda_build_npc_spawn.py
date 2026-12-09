@@ -16,7 +16,7 @@ import asda_ue_paths as _U
 import asda_maps as _MAPS
 
 MAP_NAME = os.environ.get("ASDA_MAP", "alpen")
-RAW_DIR  = os.environ.get("ASDA_RAW", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW_DIR  = os.environ.get("ASDA_RAW", r"D:/game/Newfolder2/Data/Export/maps")
 NPC_ROOT = _U.G_MODELS_NPC
 NPC_TAG  = "AsdaNPC"
 

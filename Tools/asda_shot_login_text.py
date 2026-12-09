@@ -17,8 +17,8 @@ import shutil
 
 import unreal
 
-DEST = r"@@ASTORY_DEV_ROOT_FWD@@/Reports/alpha_fix/login_text.png"
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+DEST = r"D:/game/Newfolder2/Reports/alpha_fix/login_text.png"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 SHOT_TICK = 900          # виджеты логина строятся сильно позже прогрева сцены
 END_TICK = 1050
 

@@ -11,7 +11,7 @@ import asda_paths as _P
 import asda_bintable as _BT   # общий разбор .bin: записи, C-строки, pick_enc (волна 2)
 
 DATA = _P.DATA
-OUT  = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Text"
+OUT  = r"D:/game/Newfolder2/AstoryClient/RawAssets/Text"
 
 def decode(b, enc):
     """Строка до NUL. enc='auto' -> кодировка выбирается по содержимому (см. pick_enc)."""
@@ -62,7 +62,7 @@ TABLES = [
     #   False,[("id",0,'h'),("name",2,'s')])`). Здесь бралось только имя рецепта, а рабочие поля
     #   записи (код результата +72, шесть кодов сырья +76…+99, количества +100, под-рецепты +112)
     #   в общий текстовый USTRUCT `FAsdaTextRow` не помещаются. Таблица целиком переехала в ОБЩИЙ
-    #   реестр форматов `@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\ItemDB\decode_item_db.py` (запись `making_recipe.bin`, `loose`) →
+    #   реестр форматов `D:\game\Newfolder2\AstoryClient\Tools\ItemDB\decode_item_db.py` (запись `making_recipe.bin`, `loose`) →
     #   `DT_making_recipe` в `/Game/AsdaAssets/Data/ItemDB`, имя рецепта там в колонке `RecipeName`.
     #   Два парсера одного игрового файла держать нельзя (закон `check-existing-before-creating`).
     #   Старый ассет `/Text/Craft/DT_making_recipe` числится орфаном в `import_text_tables.py`.
@@ -171,9 +171,9 @@ def read_val(rec, off, typ, enc, maxlen=0):
     return ""
 
 # ★ 09.10.2026: таблицы, чей файл в RU-клиенте подменён чужим — читаются из EN-оригинала той же сборки
-#   (`@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude`, id/раскладка 1:1); русский текст даёт ведомость значений (OVERLAYS).
+#   (`D:\game\Newfolder2\Donors\AsdaChroniclesInterlude`, id/раскладка 1:1); русский текст даёт ведомость значений (OVERLAYS).
 SOURCE_OVERRIDE = {
-    "Tutorial_middle_category.bin": r"@@ASTORY_DEV_ROOT_FWD@@/Donors/AsdaChroniclesInterlude/Data/Tutorial_middle_category.bin",
+    "Tutorial_middle_category.bin": r"D:/game/Newfolder2/Donors/AsdaChroniclesInterlude/Data/Tutorial_middle_category.bin",
 }
 
 def extract(fn, cat, stride, layoutB, fields):

@@ -17,7 +17,7 @@
 #
 # Переменные окружения:
 #   ASDA_FXF1_KEY      alpen | nightvalley (обязательно)
-#   ASDA_FXF1_OUT      папка кадров (дефолт @@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/frames)
+#   ASDA_FXF1_OUT      папка кадров (дефолт D:/game/Newfolder2/Reports/fx_f1/frames)
 #   ASDA_FXF1_TAG      суффикс имён (дефолт пусто; для прогона с включённым затуханием — "soft")
 #   ASDA_FXF1_ROW      ряд множителей помимо before/after (дефолт "2,5,10"; пусто = только before/after)
 #   ASDA_FXF1_HERO     1 = поднять своего персонажа и снять навык/удар/свечение оружия (дефолт 1)
@@ -38,7 +38,7 @@ import asda_fx_boost as FXB   # таблица «семейство → буст
 import asda_map_registry as _MREG   # ★ дедуп №2 В1 Т14: уровень и id карты — из реестра карт (только чтение)
 
 KEY = os.environ.get("ASDA_FXF1_KEY", "alpen")
-OUTD = os.environ.get("ASDA_FXF1_OUT", r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/frames")
+OUTD = os.environ.get("ASDA_FXF1_OUT", r"D:/game/Newfolder2/Reports/fx_f1/frames")
 TAG = os.environ.get("ASDA_FXF1_TAG", "")
 ROW = [float(x) for x in os.environ.get("ASDA_FXF1_ROW", "2,5,10").split(",") if x.strip()]
 HERO = os.environ.get("ASDA_FXF1_HERO", "1") == "1"
@@ -49,7 +49,7 @@ RES = os.environ.get("ASDA_FXF1_RES", "2560x1440")
 #   габариты эффекта, а они у живой анимации кадр к кадру гуляют на единицы процентов — без этого
 #   «до» и «после» из РАЗНЫХ запусков сняты с чуть разных точек.
 CAMS_IN = os.environ.get("ASDA_FXF1_CAMS", "")
-SSDIR = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Saved/Screenshots"
+SSDIR = r"D:/game/Newfolder2/AstoryClient/Saved/Screenshots"
 # ★ 09.09.2026 (волна калибровки bloom): добавлена сцена ЛОГИНА — там кристалл (`cre_creation01-a_00`)
 #   и кольца создания (`eft_creation0N-a_00`) получили множитель ×3, и владелец смотрит именно на них.
 #   У логина нет ни .mapraw, ни сетки проходимости, ни героя — камера берётся ШТАТНАЯ (см. LOGIN_CAM).
@@ -247,7 +247,7 @@ def main():
           «Failed to find property 'effect_name' … on 'AsdaEffectActor'» (в редакторе то же чтение
           работает). Имена размещённых акторов приходят из ассета уровня и совпадают в обоих режимах."""
         try:
-            with open(r"@@ASTORY_DEV_ROOT_FWD@@/Reports/fx_f1/fx_map_actors.json", encoding="utf-8") as f:
+            with open(r"D:/game/Newfolder2/Reports/fx_f1/fx_map_actors.json", encoding="utf-8") as f:
                 rows = json.load(f)
             m = {r["actor"]: r["jeb"] for r in rows if r["map"] == KEY}
             log("карта имён акторов: %d записей" % len(m))

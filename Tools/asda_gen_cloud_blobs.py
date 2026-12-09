@@ -8,7 +8,7 @@ import numpy as np, random, math, os
 from skimage import measure
 import pygltflib as g
 
-OUT = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/cloud_blobs"
+OUT = r"D:/game/Newfolder2/Data/Export/cloud_blobs"
 
 def gen_blob(seed):
     # МУЛЬТЯШНЫЙ КУЧЕВОЙ (фидбек юзера: не «гладко-овальные лепестки»): круглая грудка из крупных долей

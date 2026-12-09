@@ -7,7 +7,7 @@ import sys as _sys_dtc  # noqa: E402
 _sys_dtc.path.insert(0, _os_dtc.path.dirname(_os_dtc.path.abspath(__file__)))
 import asda_dt_common as _DTC  # noqa: E402
 AT = unreal.AssetToolsHelpers.get_asset_tools(); EAL = unreal.EditorAssetLibrary
-CSV = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Sound/sound_table.csv"
+CSV = r"D:/game/Newfolder2/AstoryClient/RawAssets/Sound/sound_table.csv"
 PKG = "/Game/AsdaAssets/Sound"
 NAME = "DT_SoundTable"
 full = "%s/%s" % (PKG, NAME)

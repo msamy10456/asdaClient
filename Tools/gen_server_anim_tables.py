@@ -12,7 +12,7 @@
 #   Клиент обязан считать длительность ТАК ЖЕ, как сервер, поэтому таблицы переносятся байт в байт, с md5 источника.
 #
 # ЗАПУСК: python Tools/gen_server_anim_tables.py [--src <папка Ani>] [--out <путь .inl>] [--check]
-#   --src   по умолчанию — dev-сервер `//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2/NpcServer/Ani` (ТОЛЬКО ЧТЕНИЕ)
+#   --src   по умолчанию — dev-сервер `//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2/NpcServer/Ani` (ТОЛЬКО ЧТЕНИЕ)
 #   --out   по умолчанию — Source/AsdaReborn/Private/World/AsdaServerAnimTables.inl
 #   --check только сверить существующий .inl с источником (код 0 — совпало, 1 — нет)
 #
@@ -24,7 +24,7 @@ import os
 import struct
 import sys
 
-DEFAULT_SRC = "//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2/NpcServer/Ani"
+DEFAULT_SRC = "//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2/NpcServer/Ani"
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_OUT = os.path.join(TOOLS_DIR, "..", "Source", "AsdaReborn", "Private", "World", "AsdaServerAnimTables.inl")
 COMBO_SIZE = 504          # i16[2][18][7]

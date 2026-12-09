@@ -23,8 +23,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asda_ledger as _L  # noqa: E402  ★ дедуп №2 В2 Т8: одно чтение ведомостей, одна семантика ячейки, одна точечная заливка DT
 
-LEDGER = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/data/warrank_ru_overrides.json"           # ведомость
-JSON_PATH = r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Data/Character/WarRank.json"       # источник таблицы
+LEDGER = r"D:/game/Newfolder2/AstoryClient/Tools/data/warrank_ru_overrides.json"           # ведомость
+JSON_PATH = r"D:/game/Newfolder2/AstoryClient/RawAssets/Data/Character/WarRank.json"       # источник таблицы
 DT_PATH = "/Game/AsdaAssets/Data/Character/DT_WarRank"                                 # ассет
 
 

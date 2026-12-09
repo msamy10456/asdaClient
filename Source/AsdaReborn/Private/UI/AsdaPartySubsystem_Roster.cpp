@@ -270,6 +270,24 @@ void UAsdaPartySubsystem::SetupRosterControls()
 			const FString Pref = FString::Printf(TEXT("PARTY_STATE_ICON%d%02d_"), R, I);
 			Row.StateIcons[I] = Cast<UImage>(AsdaUi::FindNodeByPrefix(RosterWidget, *Pref));
 		}
+
+		// Bind designer-placed mic buttons (Button_0 .. Button_4) without altering name box or button visuals.
+		if (R < 5)
+		{
+			const FString MicBtnName = FString::Printf(TEXT("Button_%d"), R);
+			for (UWidget* W : All)
+			{
+				if (UButton* B = Cast<UButton>(W))
+				{
+					if (B->GetName() == MicBtnName)
+					{
+						Row.VoiceBtn = B;
+						break;
+					}
+				}
+			}
+		}
+
 		if (Row.Root) { Row.Root->SetVisibility(ESlateVisibility::Collapsed); }
 	}
 
@@ -296,6 +314,13 @@ void UAsdaPartySubsystem::SetupRosterControls()
 	Bind(BtnLeave,  2260, [this](int32) { OnLeaveClicked(); });
 	Bind(BtnBanish, 2262, [this](int32) { OnBanishClicked(); });
 	Bind(BtnMini,   2280, [this](int32) { ToggleRosterCollapsed(); });
+	for (int32 R = 0; R < Rows.Num(); ++R)
+	{
+		if (Rows[R].VoiceBtn)
+		{
+			Bind(Rows[R].VoiceBtn, 2295 + R, [this, R](int32) { OnVoiceMuteClicked(R); });
+		}
+	}
 	if (BtnLeaveText)  { BtnLeaveText->SetText(FText::FromString(Loc(PartyLoc::kBtnLeave))); }
 	if (BtnBanishText) { BtnBanishText->SetText(FText::FromString(Loc(PartyLoc::kBtnBanish))); }
 
@@ -411,6 +436,7 @@ void UAsdaPartySubsystem::RefreshRoster()
 		HideAll(Row.Root);
 		HideAll(Row.LeaderIcon); HideAll(Row.Select);
 		HideAll(Row.Sword); HideAll(Row.Bow); HideAll(Row.Staff);
+		HideAll(Row.VoiceBtn);
 		Row.MemberIdx = INDEX_NONE;
 	}
 
@@ -451,6 +477,11 @@ void UAsdaPartySubsystem::RefreshRoster()
 		SetVis(Row.Staff, (C >= 23 && C <= 26));
 		// ★ ЗНАЧОК ГЛАВЫ — только у слота 0 и только когда глава НЕ я (эталон `social.c:2964`).
 		SetVis(Row.LeaderIcon, (S == 0) && Mem.bLeader && !bIsLeader);
+		if (Row.VoiceBtn)
+		{
+			Row.VoiceBtn->SetVisibility(ESlateVisibility::Visible);
+			UpdateRowVoiceIcon(S);
+		}
 		++Shown;
 	}
 
@@ -530,6 +561,11 @@ void UAsdaPartySubsystem::TickRosterMouse()
 	{
 		const FAsdaPartyRowUi& Row = Rows[S];
 		if (Row.MemberIdx == INDEX_NONE || !Row.Root) { continue; }
+		if (Row.VoiceBtn && Row.VoiceBtn->GetVisibility() == ESlateVisibility::Visible
+			&& AsdaUi::IsCursorOverWidget(Row.VoiceBtn))
+		{
+			continue; // Let UButton handle headphones mute/unmute click without targeting row
+		}
 		if (!AsdaUi::IsCursorOverWidget(Row.Root)) { continue; }
 		if (RosterMouse.bRmbDown) { OpenRowMenu(S); }
 		else                      { ClickRow(S); }
@@ -680,4 +716,42 @@ void UAsdaPartySubsystem::OnLeaveClicked()
 	const bool bOk = Net->SendPartyLeave5098(PartyIndex, 0, MyName);
 	UE_LOG(LogAsdaParty, Log, TEXT("[отряд] 2260 «Выход»: 5098 (partyIndex=%d, режим 0, «%s») -> %s"),
 		PartyIndex, *MyName, bOk ? TEXT("отправлен") : TEXT("НЕ отправлен"));
+}
+
+void UAsdaPartySubsystem::EnsureVoiceTextures() {}
+
+void UAsdaPartySubsystem::UpdateRowVoiceIcon(int32 /*Slot*/) {}
+
+void UAsdaPartySubsystem::OnVoiceMuteClicked(int32 Slot)
+{
+	if (!Rows.IsValidIndex(Slot)) { return; }
+	const int32 M = Rows[Slot].MemberIdx;
+	if (!Members.IsValidIndex(M)) { return; }
+	const int32 CharId = Members[M].CharId;
+	const FString MemberName = Members[M].Name;
+	ToggleMemberMuted(CharId);
+
+	const bool bNowMuted = IsMemberMuted(CharId);
+	const FString Msg = bNowMuted
+		? FString::Printf(TEXT("You have muted %s. You will not hear them."), *MemberName)
+		: FString::Printf(TEXT("You have unmuted %s. You can hear them again."), *MemberName);
+	AsdaNotice::ChatText(GetGameInstance(), EAsdaMsgCategory::Social, Msg);
+}
+
+void UAsdaPartySubsystem::SetMemberMuted(int32 CharId, bool bMuted)
+{
+	if (CharId <= 0) { return; }
+	const bool bWasMuted = MutedMemberCharIds.Contains(CharId);
+	if (bWasMuted == bMuted) { return; }
+	if (bMuted) { MutedMemberCharIds.Add(CharId); }
+	else        { MutedMemberCharIds.Remove(CharId); }
+
+	OnMemberMuteChanged.Broadcast(CharId, bMuted);
+	UE_LOG(LogAsdaParty, Log, TEXT("[отряд] voice mute CharId=%d -> %s"),
+		CharId, bMuted ? TEXT("MUTED") : TEXT("OPEN"));
+}
+
+void UAsdaPartySubsystem::ToggleMemberMuted(int32 CharId)
+{
+	SetMemberMuted(CharId, !IsMemberMuted(CharId));
 }

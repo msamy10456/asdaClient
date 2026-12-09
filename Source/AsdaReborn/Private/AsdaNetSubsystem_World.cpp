@@ -419,6 +419,15 @@ bool UAsdaNetSubsystem::SendCampWarSelfId6749(int32 SelfCharId, int32 FactionId)
 	return TrackSend(bOk);
 }
 
+bool UAsdaNetSubsystem::SendPkModeReq6750(uint8 Mode)
+{
+	FAsdaPacketWriter W(1);
+	W.U8(0, Mode);
+	const bool bOk = SendSecured(6750, W.Data(), W.Num());
+	UE_LOG(LogAsdaNet, Log, TEXT("-> 6750 PK Mode Req: mode=%u -> %s"), (uint32)Mode, bOk ? TEXT("OK") : TEXT("FAIL"));
+	return TrackSend(bOk);
+}
+
 // ★ 30.10.2026 (выбор армии) — 6700 и 6702. Раскладка и обоснование — в объявлениях в .h.
 //   Эталон `Clan_Send_Op6700@0xCA21A0`: `payload[0] = this[2228]` (charId), `LOBYTE(payload[1]) = a2` → 5 б, конверт 24 + 5 = 29.
 bool UAsdaNetSubsystem::SendCampWarMainInfo6700(int32 SelfCharId, uint8 Mode)

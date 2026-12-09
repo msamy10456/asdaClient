@@ -18,7 +18,7 @@ import unreal
 
 args = [a for a in sys.argv if not a.lower().endswith(".py")]
 TAG = args[0] if args else "run"
-OUTDIR = r"@@ASTORY_DEV_ROOT@@\RE\reports\matprobe"
+OUTDIR = r"D:\game\Newfolder2\RE\reports\matprobe"
 
 # ★ Варианты задаются ПАРАМЕТРАМИ одного мастера, а не отдельными материалами: у скалярных
 #   параметров ОДНА шейдер-перестановка ⇒ сравнение не зависит от того, успел ли скомпилироваться

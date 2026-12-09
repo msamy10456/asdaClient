@@ -168,11 +168,11 @@ ar=unreal.AssetRegistryHelpers.get_asset_registry()
 #       НЕ создаётся, существующий выключается), power 3 (ГД §4 «Слой 3»); "r,g,b,strength,power" — явные числа. В режимах light/all/color ключ
 #       тоже действует (после основной работы). Уровень read-only (P4) → снимается, путь в _backup/2026-09-05_setD/_readonly_list.txt.
 MAP=os.environ.get("ASDA_MAP","alpen")
-RAW=os.environ.get("ASDA_RAW",r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps")
+RAW=os.environ.get("ASDA_RAW",r"D:/game/Newfolder2/Data/Export/maps")
 MODE=os.environ.get("ASDA_LIT_MODE","light").lower()       # light | all | color | shadow | rim | df | sky
 RIM=os.environ.get("ASDA_RIM","off").lower()                      # ★ сет D: off | auto | "r,g,b,strength,power"
 RIM_MAX,RIM_MX_NIGHT,RIM_MX_DAY,RIM_POWER=0.35,0.19,0.32,3.0       # ГД §4: nightvalley 0.35 при mx 0.19; день (mx ≥ 0.32) → 0
-RIM_READONLY_LIST=r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/_backup/2026-09-05_setD/_readonly_list.txt"
+RIM_READONLY_LIST=r"D:/game/Newfolder2/AstoryClient/_backup/2026-09-05_setD/_readonly_list.txt"
 # ★ Сет B «тени» (см. шапку)
 CONTACT=os.environ.get("ASDA_CONTACT")                            # None = не трогать; "0.02" = переписать на Sun_<map>
 SUNANGLE=os.environ.get("ASDA_SUNANGLE")                          # None = не трогать; "1.5"
@@ -215,7 +215,7 @@ LOWER_K=_env_num("ASDA_LOWERK",0.6)                               # lower_hemisp
 INTENSITY_KEYS=[k for k in ("ASDA_SKYK","ASDA_SKYLUX","ASDA_SUNLUX") if k in os.environ]
 COLOR_ALLOW_INTENSITY=os.environ.get("ASDA_COLOR_ALLOW_INTENSITY","")=="1"
 SKYK_EXPLICIT=(("ASDA_SKYK" in os.environ) or ("ASDA_SKYLUX" in os.environ)) and COLOR_ALLOW_INTENSITY  # сила Sky в color — только явно разрешённая
-GC_PATH=os.environ.get("ASDA_GROUND_COLORS", r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps/ground_colors.json")
+GC_PATH=os.environ.get("ASDA_GROUND_COLORS", r"D:/game/Newfolder2/Data/Export/maps/ground_colors.json")
 GC_SCHEMA_MIN=2
 SUN_LUX=float(os.environ.get("ASDA_SUNLUX","2.6"))   # сила направленного (множится на max(ambient) карты)
 SKY_K=float(os.environ.get("ASDA_SKYK","0.5"))       # SkyLight = SKY_K · max(ambient) карты (см. шапку)
@@ -771,7 +771,7 @@ def rim_values(MAP, rec, mx):
 
 def _level_writable(LVL):
     """Файл уровня read-only от Perforce → снять и записать путь для reconcile (память p4v-revert-wiped-assets)."""
-    f=r"@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Content/"+LVL[len("/Game/"):]+".umap"
+    f=r"D:/game/Newfolder2/AstoryClient/Content/"+LVL[len("/Game/"):]+".umap"
     if _os.path.isfile(f) and not _os.access(f,_os.W_OK):
         import stat as _st
         _os.chmod(f,_st.S_IWRITE|_st.S_IREAD)

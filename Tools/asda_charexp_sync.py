@@ -26,7 +26,7 @@
 #   --server PATH — другой источник (по умолчанию живой сервер, ★ ТОЛЬКО ЧТЕНИЕ).
 # После `--apply` таблицу надо переимпортировать в `DT_charexp`:
 #   $env:ASDA_TABLES='charexp'; $env:ASDA_DIFF_COLS='CumExp,Zero2,ExpToNext'
-#   Tools\run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_import_one_itemdb_table.py
+#   Tools\run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_import_one_itemdb_table.py
 #
 # ⚠ ЗАКОН `tools-no-import-side-effects`: при импорте модуля скрипт НИЧЕГО не делает.
 # ⚠ Живой сервер открываем ТОЛЬКО НА ЧТЕНИЕ; серверный файл не правим отсюда никогда.

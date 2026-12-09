@@ -8,7 +8,7 @@
 #     • текст непустой и равен `fix_text(EXS TextContent)`;
 #     • цвет = `EXS TextColor`;
 #     • узел НЕ ловит мышь (иначе съест клики по кнопке под ним).
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\_probe_missing_text_nodes.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\_probe_missing_text_nodes.py
 import importlib.util
 import os
 import traceback

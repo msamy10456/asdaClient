@@ -13,7 +13,7 @@ import asda_ue_paths as _U
 import asda_maps as _MAPS
 
 MAP_NAME = os.environ.get("ASDA_MAP", "alpen")
-MANIFEST = r"@@ASTORY_DEV_ROOT_FWD@@/Data/Export/maps/%s/mob_manifest.json" % MAP_NAME
+MANIFEST = r"D:/game/Newfolder2/Data/Export/maps/%s/mob_manifest.json" % MAP_NAME
 SKEL_ROOT   = _U.G_MODELS_MOBSKEL
 STATIC_ROOT = _U.G_MODELS_MOB
 MOB_SCALE = 0.01   # glTF метрами (как NPC) → см. ★ Статик-фолбэк В ТЕХ ЖЕ единицах (замерено)

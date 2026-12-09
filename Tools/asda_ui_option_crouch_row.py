@@ -51,7 +51,7 @@ import asda_headless_tool as HT         # единая резервная коп
 EAL = unreal.EditorAssetLibrary
 B = unreal.AsdaUmgBuilder
 DRYRUN_ENV = "ASDA_OPTCROUCH_DRYRUN"   # ключ сухого прогона (его включает и `asda_ui_post_import --dry-run`)
-BACKUP_SET = "crouch_option"           # набор бэкапа: @@ASTORY_DEV_ROOT@@\_backup\<дата>_crouch_option\<путь>
+BACKUP_SET = "crouch_option"           # набор бэкапа: D:\game\Newfolder2\_backup\<дата>_crouch_option\<путь>
 
 TAG = "I4"                                # тег строки (вкладка «Настройки игры», строка 4)
 N = 9620                                  # база номеров планов строки

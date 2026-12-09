@@ -4,8 +4,8 @@
 #   (неформатированный) стиль rich-текста; форматированные сегменты рисует UAsdaRichDecorator.
 #   Запуск (редактор ЗАКРЫТ):
 #     "D:/Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" \
-#       "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/AsdaReborn.uproject" \
-#       -ExecutePythonScript="@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/Tools/make_richtext_style.py" \
+#       "D:/game/Newfolder2/AstoryClient/AsdaReborn.uproject" \
+#       -ExecutePythonScript="D:/game/Newfolder2/AstoryClient/Tools/make_richtext_style.py" \
 #       -unattended -nopause -nosplash -nosound -NullRHI -stdout
 import unreal, json
 import os as _os_dtc  # noqa: E402  ★ дедуп №2 В2 Т4: общий шаг «заливка → сохранение» DataTable

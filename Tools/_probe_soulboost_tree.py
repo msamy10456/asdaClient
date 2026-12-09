@@ -7,7 +7,7 @@
 import unreal
 
 WBP = "/Game/AsdaAssets/UI/Player_UI/HUD/WBP_MINISTATE_WIN"
-OUT = r"@@ASTORY_DEV_ROOT@@\Reports\_soulboost_tree.txt"
+OUT = r"D:\game\Newfolder2\Reports\_soulboost_tree.txt"
 PREFIXES = ("Soul_Boost", "soul_boost", "SOULBar", "SOUL_1", "SOUL_2", "SOUL_3",
             "Text_burst", "Text_gaurder", "BLACKCIRCLE", "BOLT")
 

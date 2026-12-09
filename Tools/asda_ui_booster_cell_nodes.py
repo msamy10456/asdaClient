@@ -33,7 +33,7 @@
 #      правилами, что и у ячейки 00 (префикс `BOOSTER_Stamp_Base` и шаблон `BOOSTER_Stamp<цифра>`).
 #   Геометрия и кисти берутся ИЗ ЯЧЕЙКИ 00 (образец), ничего не выдумывается.
 #
-# Запуск: run_headless.bat @@ASTORY_DEV_ROOT@@\AstoryClient\Tools\asda_ui_booster_cell_nodes.py
+# Запуск: run_headless.bat D:\game\Newfolder2\AstoryClient\Tools\asda_ui_booster_cell_nodes.py
 #   Сухой прогон: set ASDA_BOOSTERCELL_DRYRUN=1
 import os
 import sys
